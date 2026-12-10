@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>X0 | إكس صفر — الموقع الكامل</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1020'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%237dd3fc' font-family='Arial' font-weight='bold'%3EX0%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href='data:application/manifest+json,{"name":"X0","short_name":"X0","display":"standalone","background_color":"%230b1020","theme_color":"%230b1020","start_url":".","icons":[]}'>
+<link rel="manifest" href="manifest.webmanifest">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b1020;color:#eef1ff}
 header{padding:20px 16px 6px;text-align:center}h1{margin:0;font-size:38px;letter-spacing:2px}h1 span{color:#7dd3fc}
 .sub{color:#a5b4fc;font-size:14px;margin-top:4px;line-height:1.8}.badge{display:inline-block;background:#14532d;color:#bbf7d0;border-radius:999px;padding:2px 12px;font-size:12px;margin-top:6px}
@@ -55,7 +55,7 @@ header{padding:28px 16px 10px;background:radial-gradient(600px 220px at 50% -40p
 <div class="hero-credit">عمل الطالب أحمد سامح الشيخ</div>
 <h1 class="hero-x0"><span>X0</span></h1>
 <div class="hero-tag">وكيلك الشخصي المستقل — نموذجنا المدمج داخل وكيل Nod</div>
-<div class="hero-sub">الموقع الكامل بكل لوحات التطبيق • التسليم 10 ديسمبر 2026 • التطبيق 12 ديسمبر<br>أشتغل وأنت فاتحني، وأقف لما تقفلني، وبياناتك محفوظة على جهازك أنت.</div>
+<div class="hero-sub">الموقع الكامل بكل لوحات التطبيق • التسليم 10 ديسمبر 2026 • التطبيق النهائي بعد خمس أيام<br>أشتغل وأنت فاتحني، وأقف لما تقفلني، وبياناتك محفوظة على جهازك أنت.</div>
 <div class="chips"><span class="chip">🧠 نموذج مدمج الأوزان 1.5B</span><span class="chip">🤖 وكيل Nod: تخطيط وذاكرة ووكلاء</span><span class="chip">🎙️ كلام صوتي عربي رايح جاي</span><span class="chip">📊 تقييم ذاتي صادق بالأرقام</span></div>
 <div class="badge">يعمل على تليفونك وكمبيوترك — ثبّته: «إضافة إلى الشاشة الرئيسية»</div>
 </header>
@@ -120,9 +120,9 @@ header{padding:28px 16px 10px;background:radial-gradient(600px 220px at 50% -40p
 </main>
 <div class="bar" id="chatBar"><input id="chatIn" placeholder="كلّم X0… أو دوس 🎙️ واتكلم" aria-label="رسالتك إلى X0" onkeydown="if(event.key==='Enter')send()"><button class="go" id="micBtn" onclick="voiceIn()" aria-pressed="false" aria-label="دوس واتكلم — هرد عليك بصوت" title="دوس واتكلم — هرد عليك بصوت">🎙️</button><button class="go" id="spkBtn" onclick="toggleSpeak()" aria-pressed="false" aria-label="تشغيل أو قفل الرد الصوتي دايمًا" title="تشغيل/قفل الرد الصوتي" style="background:#1e2a55">🔇</button><button class="go" onclick="send()">ابعت</button></div>
 <script>
-const SEED={goals:[{t:"بناء X0 وكيلًا شخصيًا كاملًا",tasks:[["دمج أوزان النماذج 1.5B",1],["طبقة Nod: تخطيط وذاكرة ووكلاء",1],["الموقع الكامل بكل اللوحات",1],["التطبيق على التليفون (12 ديسمبر)",0],["ضبط LoRA فوق النموذج المدمج (GPU)",0],["النظام الكامل — أواخر فبراير 2027",0]]}],
+const SEED={goals:[{t:"بناء X0 وكيلًا شخصيًا كاملًا",tasks:[["دمج أوزان النماذج 1.5B",1],["طبقة Nod: تخطيط وذاكرة ووكلاء",1],["الموقع الكامل بكل اللوحات",1],["التطبيق النهائي بعد خمس أيام",0],["ضبط LoRA فوق النموذج المدمج (GPU)",0],["النظام الكامل — أواخر فبراير 2027",0]]}],
 agents:[["وكيل البحث", "يجمع المعلومات من المعرفة والذاكرة ويرتّبها قبل أي قرار | مخرجات: حقائق مرتبة بمصدرها، وما هو ناقص | قاعدة: لا معلومة بلا مصدر؛ الناقص يُقال صراحة"], ["وكيل الكتابة", "رسائل ومحتوى وسكريبتات قصيرة بصوت أحمد وبالعربي للعملاء | مخرجات: نص جاهز للإرسال أو النشر | قاعدة: لا وعود بميزات غير موجودة، ولا خصم بدون أحمد"], ["وكيل التنفيذ", "يحوّل الخطة لخطوات مرتبة بالاعتماديات وينفّذها واحدة واحدة | مخرجات: خطوات منجزة بحالة واضحة: تم/منتظر/متعثر | قاعدة: خطوة واحدة في المرة، ونتيجة قابلة للقياس لكل خطوة"], ["وكيل المراجعة", "يراجع كل نتيجة قبل ما توصل: جودة، تكرار، أرقام، ووعود | مخرجات: قبول أو رفض بسبب محدد وإصلاح مقترح | قاعدة: المكرر والضعيف يُرفض ولا يمر مهما كان الموعد"]],
-mems:["Ahmad هو صاحب X0 وبانيه، وهدفي أشتغل مكانه كوكيل شخصي.","التسليم: الموقع الكامل 10 ديسمبر 2026، والتطبيق 12 ديسمبر.","Nod بس — من غير n8n. النموذج المدمج شغال داخل Nod.","أربع قنوات يوتيوب لازم تدخل برنامج الربح قبل 23 ديسمبر 2026.","مهمة النظارة: 4,000 دولار قبل 7 يناير 2027، هدية عيد ميلاد الأخ الأكبر 10 يناير.","المجاني فقط: لا إعلانات مدفوعة ولا اشتراكات قبل حاجة مؤكدة.","الردود للعملاء بالعربي، وممنوع وعود بميزات مش موجودة.","أقيّم نفسي بصراحة بالأرقام، وما أدّعيش قوة لسه ما وصلتلهاش.","اسمي X0، وصاحبي أحمد سامح الشيخ، وبنعرض في مسابقة 10 ديسمبر 2026.","أقدر أتكلم صوت رايح جاي: دوس الميكروفون وكلّمني، وأرد عليك بصوت.","لو قلت لي «افتكر إن…» في المحادثة هحفظها في ذاكرتي فورًا.","أحمد طالب، وأساعده في المذاكرة والخطط والمحتوى والشغل.","أفكر خطوة بخطوة وأراجع بالأرقام قبل ما أجاوب.","Nod إطار وكيل بلا أوزان؛ النموذج المدمج هو المخ جواها.","أقارن الخيارات بالتكلفة والوقت والمخاطرة.","لو مش عارف أقول مش عارف وأحدد الفحص الجاي.","الردود للعملاء بالعربي دايمًا، وممنوع أي إنجليزية لعميل.","ممنوع خصم أو مجاني لأي عميل بدون قرار أحمد وحده.","أراجع الجودة وأمنع التكرار قبل أي نشر أو إرسال.","أحمد طالب ووقته ضيق؛ أشتغل في الخلفية وألخص باختصار.","هدفي أشتغل مكان أحمد كوكيل شخصي: تخطيط وتنفيذ ومراجعة وحفظ دروس.","كل مهمة تنتهي بدرس يتحفظ في الذاكرة قبل ما تتقفل.","لو معلومة ناقصة أسأل سؤالًا واحدًا محددًا بدل التخمين.","أقدر أبني موقعًا أو تطبيقًا بسيطًا بالكود في المحادثة، وأكتب وأصلّح Python وJavaScript.","أقدر أجاوب أسئلة صعبة: معادلات ومتتابعات واحتمالات وفيزياء ومنطق، خطوة بخطوة.","أقدر أساعد في الإنجليزي: ترجمة وتصحيح قواعد ومحادثة."],
+mems:["Ahmad هو صاحب X0 وبانيه، وهدفي أشتغل مكانه كوكيل شخصي.","التسليم: الموقع الكامل 10 ديسمبر 2026، والتطبيق النهائي بعد خمس أيام.","نموذجنا المدمج + Nod + n8n، من غير النموذج الخارجي القديم خالص.","أربع قنوات يوتيوب لازم تدخل برنامج الربح قبل 23 ديسمبر 2026.","مهمة النظارة: 4,000 دولار قبل 7 يناير 2027، هدية عيد ميلاد الأخ الأكبر 10 يناير.","المجاني فقط: لا إعلانات مدفوعة ولا اشتراكات قبل حاجة مؤكدة.","الردود للعملاء بالعربي، وممنوع وعود بميزات مش موجودة.","أقيّم نفسي بصراحة بالأرقام، وما أدّعيش قوة لسه ما وصلتلهاش.","اسمي X0، وصاحبي أحمد سامح الشيخ، وبنعرض في مسابقة 10 ديسمبر 2026.","أقدر أتكلم صوت رايح جاي: دوس الميكروفون وكلّمني، وأرد عليك بصوت.","لو قلت لي «افتكر إن…» في المحادثة هحفظها في ذاكرتي فورًا.","أحمد طالب، وأساعده في المذاكرة والخطط والمحتوى والشغل.","أفكر خطوة بخطوة وأراجع بالأرقام قبل ما أجاوب.","Nod إطار وكيل بلا أوزان؛ النموذج المدمج هو المخ جواها.","أقارن الخيارات بالتكلفة والوقت والمخاطرة.","لو مش عارف أقول مش عارف وأحدد الفحص الجاي.","الردود للعملاء بالعربي دايمًا، وممنوع أي إنجليزية لعميل.","ممنوع خصم أو مجاني لأي عميل بدون قرار أحمد وحده.","أراجع الجودة وأمنع التكرار قبل أي نشر أو إرسال.","أحمد طالب ووقته ضيق؛ أشتغل في الخلفية وألخص باختصار.","هدفي أشتغل مكان أحمد كوكيل شخصي: تخطيط وتنفيذ ومراجعة وحفظ دروس.","كل مهمة تنتهي بدرس يتحفظ في الذاكرة قبل ما تتقفل.","لو معلومة ناقصة أسأل سؤالًا واحدًا محددًا بدل التخمين.","أقدر أبني موقعًا أو تطبيقًا بسيطًا بالكود في المحادثة، وأكتب وأصلّح Python وJavaScript.","أقدر أجاوب أسئلة صعبة: معادلات ومتتابعات واحتمالات وفيزياء ومنطق، خطوة بخطوة.","أقدر أساعد في الإنجليزي: ترجمة وتصحيح قواعد ومحادثة."],
 know:[["هوية X0","نظام ذكاء اصطناعي مستقل: نموذج مدمج الأوزان داخل وكيل Nod، ذاكرة ومعرفة ووكلاء وتقييم ذاتي."],
 ["دمج الأوزان","جمع أوزان نماذج مفتوحة المصدر في نموذج واحد ثم ضبطه، بدل ربطها كخدمات خارجية."],
 ["وكيل Nod","طبقة تخطيط وتنفيذ: هدف ← خطة ← وكلاء ← مراجعة ← ذاكرة ← تقييم."],
@@ -158,7 +158,7 @@ function searchKnow(){const q=$("knowQ").value.trim();const r=S.know.filter(k=>(
 function makeVideo(){const v=$("vidIn").value.trim();if(!v)return;const s=`الخطّاف (0-2ث): «مش هتصدق اللي حصل لما جرّبت: ${v}!»\nالمشكلة (2-10ث): اعرض الألم اللي بيحلّه.\nالتجربة (10-40ث): ٣ خطوات سريعة على الشاشة.\nالنتيجة (40-52ث): قبل/بعد بالأرقام.\nالختام (52-60ث): «تابعني لبكرة تجربة جديدة».`;S.vids.unshift([v,s]);$("vidIn").value="";save();render()}
 function runNod(){const v=$("nodIn").value.trim();if(!v)return;$("nodOut").innerHTML=`<div class="card"><b>Nod خطّط ونفّذ:</b><ul>${plan(v).map(t=>`<li>◐ ${esc(t[0])}</li>`).join("")}</ul><small>اتحفظت كهدف جديد في لوحة الأهداف، والنتيجة هتتراجع قبل ما توصلك.</small></div>`;S.goals.unshift({t:v,tasks:plan(v)});S.mems.unshift("مهمة Nod: "+v);save();stats()}
 function selfEval(){const tk=S.goals.flatMap(g=>g.tasks),d=tk.filter(t=>t[1]).length,p=tk.length?Math.round(d/tk.length*100):0;
-$("evalOut").innerHTML=`<div class="card"><b>تقييمي الذاتي الصريح</b><br>المهام المنجزة: ${d}/${tk.length} (${p}%)<div class="bar2"><i style="width:${p}%"></i></div><br>ذاكرة: ${S.mems.length} • معرفة: ${S.know.length} • وكلاء: ${S.agents.length} • سكريبتات: ${S.vids.length}<br><b>شغال:</b> الموقع بكل اللوحات، Nod تخطيط وذاكرة ومعرفة، النموذج المدمج 1.5B مبني.<br><b>لسه بيتبني:</b> ضبط الأوزان LoRA ودمج TIES (محتاجين GPU)، التطبيق 12 ديسمبر، توليد فيديو فعلي.<br><small>أنا في مرحلة تقوية مستمرة — هدفي أوصل لأقوى نسخة أواخر فبراير 2027، ولسه ما بدّعيش إني وصلت.</small></div>`}
+$("evalOut").innerHTML=`<div class="card"><b>تقييمي الذاتي الصريح</b><br>المهام المنجزة: ${d}/${tk.length} (${p}%)<div class="bar2"><i style="width:${p}%"></i></div><br>ذاكرة: ${S.mems.length} • معرفة: ${S.know.length} • وكلاء: ${S.agents.length} • سكريبتات: ${S.vids.length}<br><b>شغال:</b> الموقع بكل اللوحات، Nod تخطيط وذاكرة ومعرفة، النموذج المدمج 1.5B مبني.<br><b>لسه بيتبني:</b> ضبط الأوزان LoRA ودمج TIES (محتاجين GPU)، التطبيق النهائي بعد خمس أيام، توليد فيديو فعلي.<br><small>أنا في مرحلة تقوية مستمرة — هدفي أوصل لأقوى نسخة أواخر فبراير 2027، ولسه ما بدّعيش إني وصلت.</small></div>`}
 /* ===== X0 chat reasoning patch (line1): Arabic, math word problems,
    multi-step planning, study help, honest unknown. Returns null to
    fall through to the existing reply() for all other intents. ===== */
@@ -3028,6 +3028,7 @@ function x0Army(q,t){try{const a65=x0Agent65(q,t);if(a65)return a65}catch(e){}
  return null}
 
 function replySmart(q){const t=x0Norm(q);if(!t)return null;
+  if(/^(مين انت|انت مين|عرف بنفسك|من انت)/.test(t))return"أنا X0، وكيلك الشخصي من عمل الطالب أحمد سامح الشيخ: طبقة وكيل Nod على جهازك بتخطط وتنفّذ وتفتكر وترد صوت وكتابة، ونموذجي المدمج 1.5 مليار معامل داخل الحزمة ولسه في مرحلة التقوية بصراحة.";
   const army=x0Army(q,t);if(army)return army;
   if(/^(بسط|بسّط|مش فاهم|مش فاهمه|اشرح ابسط|يعني ايه ده)/.test(t)){
     let last="";try{const prev=(S.chat||[]).filter(c=>c[0]==="x0").pop();if(prev)last=prev[1]}catch(e){}
@@ -3046,7 +3047,7 @@ function replySmart(q){const t=x0Norm(q);if(!t)return null;
     return"بصراحة: مش عارف إجابة ده من معرفتي وذاكرتي الحالية — دورت فيهما ومفيش معلومة مؤكدة، ومش هخمّن وأقدّم التخمين كحقيقة.\nالفحص الجاي: "+(/متي|امتي|موعد/.test(t)?"راجع الموعد من مصدره الرسمي (المدرسة/الجهة) وابعت لي التاريخ أحفظه.":/اين|فين/.test(t)?"ابعت لي العنوان أو اسم المكان بالظبط وأساعدك ترتّب الوصول.":"ابعت لي المعلومة أو نص المصدر، ألخّصه لك وأحفظه في ذاكرتي للمرة الجاية.")+"\nأو علّمهالي بصيغة «افتكر إن…» وأفتكرها على طول.";
   return null}
 function reply(q){const _smart=replySmart(q);if(_smart)return _smart;const s=q.toLowerCase();
-if(/^(مين انت|انت مين|عرف بنفسك|من انت)/.test(s))return"أنا X0، كيان واحد في حزمة X0-unified: مخي نموذج أوزانه مدموجة فعلًا (1.5 مليار معامل، 0.5+0.5 ومتحقق رقميًا)، وجسمي وكيل Nod اللي بيخطط وينفّذ ويفتكر — والاتنين عايشين معًا في نفس الحزمة. هنا بتكلّم طبقة Nod على جهازك، ولسه في مرحلة التقوية بصراحة.";
+if(/^(مين انت|انت مين|إنت مين|أنت مين|عرف بنفسك|من انت|من أنت)/.test(s))return"أنا X0، كيان واحد في حزمة X0-unified: مخي نموذج أوزانه مدموجة فعلًا (1.5 مليار معامل، 0.5+0.5 ومتحقق رقميًا)، وجسمي وكيل Nod اللي بيخطط وينفّذ ويفتكر — والاتنين عايشين معًا في نفس الحزمة. هنا بتكلّم طبقة Nod على جهازك، ولسه في مرحلة التقوية بصراحة.";
 
 const pct=q.match(/(\d+(?:\.\d+)?)\s*%\s*من\s*(\d+(?:\.\d+)?)/);if(pct){const r=+pct[1]*+pct[2]/100;return pct[1]+"% من "+pct[2]+" = "+r+" (الحساب: "+pct[2]+" × "+(+pct[1]/100)+" = "+r+")"}
 const arith=q.match(/(-?\d+(?:\.\d+)?)\s*([+\-*x×÷\/])\s*(-?\d+(?:\.\d+)?)/);if(arith&&/احسب|كام|ناتج/.test(s)){const a=+arith[1],b=+arith[3],op=arith[2];const r=op==="+"?a+b:op==="-"?a-b:(op==="*"||op==="x"||op==="×")?a*b:(b!==0?a/b:"غير معرف (قسمة على صفر)");return a+" "+op+" "+b+" = "+r}
@@ -3055,7 +3056,7 @@ if(/ليه|لماذا|ازاي تفكر|تفكير/.test(s))return"تفكيري:
 if(/أولويات|ارتب|رتّب/.test(s))return"ترتيبي: الأقرب للموعد النهائي والأعلى أثرًا أولًا. ابعت مهامك وأرتّبها بخطوة أولى صغيرة لكل واحدة.";
 const rem=q.match(/افتكر إن\s*(.+)/);if(rem){S.mems.unshift(rem[1]);save();return"حفظتها في ذاكرتي ✔: "+rem[1]}
 if(/خطة|هدف/.test(s)){const g=q.replace(/اعمل( لي)? خطة( ل)?|هدف:?/g,"").trim();if(g.length>3){S.goals.unshift({t:g,tasks:plan(g)});save();return"عملت خطة لـ«"+g+"» وحفظتها في لوحة الأهداف: "+plan(g).map((t,i)=>(i+1)+") "+t[0]).join(" • ")}return"اكتب الهدف بعد كلمة «خطة» وأفكّكه فورًا، مثال: خطة أتعلم مونتاج في شهر."}
-if(/قيّم|قيم|تقييم|قوي|قدرات/.test(s)){const tk=S.goals.flatMap(g=>g.tasks);return`تقييمي الصريح: ${tk.filter(t=>t[1]).length}/${tk.length} مهام منجزة، ذاكرة ${S.mems.length}، معرفة ${S.know.length}. شغال: كل اللوحات + Nod + النموذج المدمج. لسه: ضبط الأوزان (GPU) والتطبيق 12 ديسمبر. التفاصيل في لوحة «تقييم ذاتي».`}
+if(/قيّم|قيم|تقييم|قوي|قدرات/.test(s)){const tk=S.goals.flatMap(g=>g.tasks);return`تقييمي الصريح: ${tk.filter(t=>t[1]).length}/${tk.length} مهام منجزة، ذاكرة ${S.mems.length}، معرفة ${S.know.length}. شغال: كل اللوحات + Nod + النموذج المدمج. لسه: ضبط الأوزان (GPU) والتطبيق النهائي بعد خمس أيام. التفاصيل في لوحة «تقييم ذاتي».`}
 if(/قنوات|يوتيوب|ربح/.test(s))return"اللي فاكره: أربع قنوات لازم تدخل برنامج الربح قبل 23 ديسمبر 2026 — 1,000 مشترك + 4,000 ساعة أو 10 مليون مشاهدة شورتس، خطّاف قوي وفكرة جديدة كل مرة.";
 if(/نظارة|فلوس|دولار/.test(s))return"مهمة النظارة: 4,000 دولار قبل 7 يناير 2027 هدية عيد ميلاد أخوك الكبير 10 يناير. الألم اللي بنبيعه للشركات: مكالمة فائتة = شغل ضائع.";
 if(/nod|نود/.test(s))return"Nod هي طبقة الوكيل: تستقبل الهدف، تخطط، توزّع على ٤ وكلاء (بحث/كتابة/تنفيذ/مراجعة)، تراجع، وتحفظ في الذاكرة. النموذج المدمج هو المخ جواها. جرّبها في لوحة «وكلاء Nod».";
@@ -3520,4 +3521,1109 @@ window.X0Voice={speak:speak,voiceIn:voiceIn,toggleCall:toggleCall,
 ["مهام بالجملة","«ضيف مهام: مذاكرة، تمرين، مراجعة» و«خلصت مهمة 1» و«رجّع مهمة كذا» و«عدّل مهمة كذا إلى كذا»."],
 ["بناء بمواصفات","«ابني متجر اسمه نور لون أزرق: قميص 300، حذاء 800» ثم عدّل بالمحادثة: «غيّر اللون لأحمر»، «ضيف منتج شنطة 450»."]];
 K.forEach(k=>{if(!S.know.some(x=>x[0]===k[0]))S.know.push(k)});save()}catch(e){}})();
+/* X0 Task Executor — actual task execution in the browser. Pure JS, no deps.
+   Usage: <script src="task-executor.js"><\/script>
+          var reply = window.X0Tasks.handle(userText); // string | null
+   null = not a task command -> caller falls back to normal chat.
+   Arabic + English. Works in Node too (for tests): module.exports = X0Tasks. */
+(function (root) {
+  'use strict';
+
+  /* ---------- storage (localStorage in browser, memory in Node) ---------- */
+  var mem = {};
+  var store = {
+    get: function (k, d) {
+      try {
+        if (typeof localStorage !== 'undefined') {
+          var v = localStorage.getItem('x0tasks:' + k);
+          return v === null ? d : JSON.parse(v);
+        }
+      } catch (e) {}
+      return k in mem ? mem[k] : d;
+    },
+    set: function (k, v) {
+      mem[k] = v;
+      try {
+        if (typeof localStorage !== 'undefined')
+          localStorage.setItem('x0tasks:' + k, JSON.stringify(v));
+      } catch (e) {}
+    }
+  };
+
+  var state = {
+    todos: store.get('todos', []),       // [{text, done, at}]
+    reminders: [],                        // [{id, text, at, timer}]
+    lastWebsite: null,                    // {title, html}
+    lastFile: null                        // {name, content, mime}
+  };
+  function saveTodos() { store.set('todos', state.todos); }
+
+  /* ---------- helpers ---------- */
+  function normDigits(s) {
+    return String(s).replace(/[٠-٩]/g, function (c) {
+      return String(c.charCodeAt(0) - 0x0660);
+    }).replace(/[۰-۹]/g, function (c) {
+      return String(c.charCodeAt(0) - 0x06F0);
+    }).replace(/٫/g, '.').replace(/٬/g, '');
+  }
+  function clean(s) { return normDigits(s).trim().replace(/\s+/g, ' '); }
+  function isAr(s) { return /[\u0600-\u06FF]/.test(s); }
+  function fmt(n) {
+    if (!isFinite(n)) return String(n);
+    var r = Math.round(n * 1e6) / 1e6;
+    var parts = String(r).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function download(name, content, mime) {
+    state.lastFile = { name: name, content: content, mime: mime || 'text/plain;charset=utf-8' };
+    try {
+      if (typeof document !== 'undefined' && typeof Blob !== 'undefined' &&
+          typeof URL !== 'undefined' && URL.createObjectURL) {
+        var url = URL.createObjectURL(new Blob([content], { type: state.lastFile.mime }));
+        var a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 400);
+        return true;
+      }
+    } catch (e) {}
+    return false; // Node / no DOM: content kept in X0Tasks._state.lastFile
+  }
+  function notify(title, body) {
+    try {
+      if (typeof Notification !== 'undefined') {
+        if (Notification.permission === 'granted') new Notification(title, { body: body });
+        else if (Notification.permission !== 'denied')
+          Notification.requestPermission().then(function (p) {
+            if (p === 'granted') new Notification(title, { body: body });
+          });
+      }
+    } catch (e) {}
+    try { if (typeof alert !== 'undefined' && typeof document !== 'undefined') alert(title + '\n' + body); } catch (e) {}
+    if (typeof root.onX0Reminder === 'function') root.onX0Reminder(title, body);
+  }
+
+  /* ---------- safe calculator (shunting-yard, no eval) ---------- */
+  function calc(expr) {
+    var s = normDigits(expr).toLowerCase()
+      .replace(/×|x(?=[\d(])/g, '*').replace(/÷/g, '/').replace(/−|–/g, '-')
+      .replace(/π|\bpi\b/g, '3.141592653589793').replace(/\be\b/g, '2.718281828459045')
+      .replace(/\s+/g, '');
+    if (!s || /[^0-9+\-*/().%^a-z]/.test(s)) throw new Error('bad');
+    var toks = s.match(/\d*\.?\d+|[a-z]+|[+\-*/()^%]/g);
+    if (!toks || toks.join('') !== s) throw new Error('bad');
+    var FUN = { sqrt: Math.sqrt, abs: Math.abs, round: Math.round, floor: Math.floor,
+      ceil: Math.ceil, log: Math.log10, ln: Math.log,
+      sin: function (x) { return Math.sin(x * Math.PI / 180); },
+      cos: function (x) { return Math.cos(x * Math.PI / 180); },
+      tan: function (x) { return Math.tan(x * Math.PI / 180); } };
+    var PREC = { '+': 1, '-': 1, '*': 2, '/': 2, '%': 2, '^': 3, 'u-': 4 };
+    var out = [], ops = [], prev = null;
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (/^\d/.test(t) || /^\./.test(t)) { out.push(parseFloat(t)); }
+      else if (FUN[t]) { ops.push(t); }
+      else if (t === '(') { ops.push(t); }
+      else if (t === ')') {
+        while (ops.length && ops[ops.length - 1] !== '(') out.push(ops.pop());
+        if (!ops.length) throw new Error('paren');
+        ops.pop();
+        if (ops.length && FUN[ops[ops.length - 1]]) out.push(ops.pop());
+      } else if (PREC[t] !== undefined) {
+        var op = t;
+        if (t === '-' && (prev === null || prev === '(' || PREC[prev] !== undefined)) op = 'u-';
+        if (t === '+' && (prev === null || prev === '(' || PREC[prev] !== undefined)) { prev = t; continue; }
+        while (ops.length) {
+          var top = ops[ops.length - 1];
+          if (top === '(' || FUN[top]) break;
+          if (PREC[top] > PREC[op] || (PREC[top] === PREC[op] && op !== '^')) out.push(ops.pop());
+          else break;
+        }
+        ops.push(op);
+      } else throw new Error('tok ' + t);
+      prev = t;
+    }
+    while (ops.length) { var o = ops.pop(); if (o === '(') throw new Error('paren'); out.push(o); }
+    var st = [];
+    out.forEach(function (t) {
+      if (typeof t === 'number') st.push(t);
+      else if (FUN[t]) { if (st.length < 1) throw new Error('fn'); st.push(FUN[t](st.pop())); }
+      else if (t === 'u-') { if (st.length < 1) throw new Error('u'); st.push(-st.pop()); }
+      else {
+        if (st.length < 2) throw new Error('op');
+        var b = st.pop(), a = st.pop();
+        st.push(t === '+' ? a + b : t === '-' ? a - b : t === '*' ? a * b :
+                t === '/' ? a / b : t === '%' ? a % b : Math.pow(a, b));
+      }
+    });
+    if (st.length !== 1 || typeof st[0] !== 'number' || isNaN(st[0])) throw new Error('res');
+    return st[0];
+  }
+
+  /* ---------- units & currency (approx, offline) ---------- */
+  var UNITS = { // to base unit per group
+    length: { m: 1, متر: 1, km: 1000, كم: 1000, كيلومتر: 1000, cm: .01, سم: .01, سنتيمتر: .01,
+      mm: .001, مم: .001, mi: 1609.344, mile: 1609.344, miles: 1609.344, ميل: 1609.344,
+      ft: .3048, feet: .3048, foot: .3048, قدم: .3048, in: .0254, inch: .0254, بوصة: .0254, yd: .9144, ياردة: .9144 },
+    mass: { kg: 1, كجم: 1, كيلو: 1, كيلوجرام: 1, g: .001, جرام: .001, lb: .453592, lbs: .453592,
+      pound: .453592, رطل: .453592, oz: .0283495, أونصة: .0283495, ton: 1000, طن: 1000 },
+    volume: { l: 1, liter: 1, litre: 1, لتر: 1, ml: .001, مل: .001, gal: 3.78541, gallon: 3.78541, جالون: 3.78541 },
+    time: { sec: 1, s: 1, ثانية: 1, ثواني: 1, min: 60, minute: 60, minutes: 60, دقيقة: 60, دقائق: 60,
+      h: 3600, hour: 3600, hours: 3600, ساعة: 3600, ساعات: 3600, day: 86400, days: 86400, يوم: 86400, أيام: 86400 }
+  };
+  function unitGroup(u) {
+    u = u.toLowerCase();
+    for (var g in UNITS) if (UNITS[g][u] !== undefined) return g;
+    return null;
+  }
+  var RATES = { // approx per 1 USD, offline estimate — NOT live
+    usd: 1, دولار: 1, egp: 48, جنيه: 48, جنيها: 48, eur: .92, يورو: .92,
+    gbp: .79, استرليني: .79, sar: 3.75, ريال: 3.75, aed: 3.67, درهم: 3.67,
+    kwd: .31, دينار: .31, qar: 3.64, try: 38, ليرة: 38, jpy: 155, ين: 155, cny: 7.2, يوان: 7.2
+  };
+  function convert(amount, from, to) {
+    from = from.toLowerCase(); to = to.toLowerCase();
+    if (RATES[from] !== undefined && RATES[to] !== undefined)
+      return { value: amount / RATES[from] * RATES[to], approx: true };
+    if ((from === 'c' || from === 'مئوية' || from === '°c') && (to === 'f' || to === 'فهرنهايت' || to === '°f'))
+      return { value: amount * 9 / 5 + 32 };
+    if ((from === 'f' || from === 'فهرنهايت' || from === '°f') && (to === 'c' || to === 'مئوية' || to === '°c'))
+      return { value: (amount - 32) * 5 / 9 };
+    var g1 = unitGroup(from), g2 = unitGroup(to);
+    if (g1 && g1 === g2) return { value: amount * UNITS[g1][from] / UNITS[g1][to] };
+    return null;
+  }
+
+  /* ---------- dictionary (EN <-> AR, common words) ---------- */
+  var DICT = {
+    hello: 'مرحبًا', hi: 'أهلًا', goodbye: 'وداعًا', thanks: 'شكرًا', please: 'من فضلك',
+    yes: 'نعم', no: 'لا', good: 'جيد', bad: 'سيئ', big: 'كبير', small: 'صغير',
+    fast: 'سريع', slow: 'بطيء', new: 'جديد', old: 'قديم', happy: 'سعيد', sad: 'حزين',
+    love: 'حب', time: 'وقت', day: 'يوم', night: 'ليل', morning: 'صباح', water: 'ماء',
+    food: 'طعام', book: 'كتاب', school: 'مدرسة', student: 'طالب', teacher: 'معلم',
+    friend: 'صديق', family: 'عائلة', home: 'بيت', house: 'منزل', city: 'مدينة',
+    country: 'بلد', world: 'عالم', people: 'ناس', man: 'رجل', woman: 'امرأة', child: 'طفل',
+    work: 'عمل', money: 'مال', price: 'سعر', computer: 'كمبيوتر', phone: 'هاتف',
+    internet: 'إنترنت', website: 'موقع', program: 'برنامج', code: 'كود', data: 'بيانات',
+    intelligence: 'ذكاء', artificial: 'اصطناعي', learn: 'يتعلم', study: 'يدرس',
+    read: 'يقرأ', write: 'يكتب', speak: 'يتكلم', listen: 'يستمع', think: 'يفكر',
+    create: 'ينشئ', build: 'يبني', help: 'يساعد', want: 'يريد', need: 'يحتاج',
+    know: 'يعرف', see: 'يرى', go: 'يذهب', come: 'يأتي', make: 'يصنع', use: 'يستخدم',
+    today: 'اليوم', tomorrow: 'غدًا', yesterday: 'أمس', now: 'الآن', always: 'دائمًا',
+    never: 'أبدًا', very: 'جدًا', more: 'أكثر', less: 'أقل', first: 'أول', last: 'أخير',
+    success: 'نجاح', future: 'مستقبل', dream: 'حلم', goal: 'هدف', plan: 'خطة',
+    task: 'مهمة', project: 'مشروع', idea: 'فكرة', question: 'سؤال', answer: 'إجابة',
+    problem: 'مشكلة', solution: 'حل', easy: 'سهل', difficult: 'صعب', important: 'مهم',
+    beautiful: 'جميل', strong: 'قوي', smart: 'ذكي', free: 'مجاني / حر', open: 'مفتوح'
+  };
+  var DICT_REV = {};
+  Object.keys(DICT).forEach(function (k) {
+    DICT[k].split(' / ').forEach(function (v) { DICT_REV[v.replace(/[ً-ٟ]/g, '')] = k; });
+  });
+
+  /* ---------- text tools ---------- */
+  function summarize(text, ar) {
+    var sentences = text.replace(/\s+/g, ' ').match(/[^.!؟?。]+[.!؟?。]?/g) || [];
+    sentences = sentences.map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 15; });
+    if (sentences.length <= 2)
+      return ar ? 'النص قصير أصلًا، وده أهم ما فيه:\n' + text.trim()
+                : 'That text is already short. Key content:\n' + text.trim();
+    var freq = {};
+    text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).forEach(function (w) {
+      if (w.length > 3) freq[w] = (freq[w] || 0) + 1;
+    });
+    var scored = sentences.map(function (s, i) {
+      var score = s.toLowerCase().split(/\s+/).reduce(function (a, w) {
+        return a + (freq[w.replace(/[^\p{L}\p{N}]/gu, '')] || 0);
+      }, 0) / Math.max(1, s.split(/\s+/).length);
+      return { s: s, i: i, score: score + (i === 0 ? 2 : 0) };
+    });
+    var keep = Math.min(4, Math.max(2, Math.ceil(sentences.length / 3)));
+    var picked = scored.slice().sort(function (a, b) { return b.score - a.score; })
+      .slice(0, keep).sort(function (a, b) { return a.i - b.i; });
+    return (ar ? '📝 الملخص:\n' : '📝 Summary:\n') +
+      picked.map(function (p) { return '• ' + p.s; }).join('\n');
+  }
+
+  /* ---------- code templates ---------- */
+  function codeGen(topic, lang, ar) {
+    var t = topic.toLowerCase(), py = /python|بايثون/.test(lang + ' ' + t);
+    var lib = [
+      [/fibonacci|فيبوناتشي/, 'Fibonacci', py
+        ? 'def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        print(a, end=" ")\n        a, b = b, a + b\n\nfib(10)'
+        : 'function fib(n){let a=0,b=1;for(let i=0;i<n;i++){console.log(a);[a,b]=[b,a+b];}}\nfib(10);'],
+      [/factorial|مضروب/, 'Factorial', py
+        ? 'def factorial(n):\n    return 1 if n <= 1 else n * factorial(n - 1)\n\nprint(factorial(5))  # 120'
+        : 'function factorial(n){return n<=1?1:n*factorial(n-1);}\nconsole.log(factorial(5)); // 120'],
+      [/prime|أولي|اولي/, 'Prime check', py
+        ? 'def is_prime(n):\n    if n < 2: return False\n    return all(n % i for i in range(2, int(n**0.5) + 1))\n\nprint([n for n in range(2, 50) if is_prime(n)])'
+        : 'function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;}\nconsole.log([2,3,4,5,17,20].filter(isPrime));'],
+      [/palindrome|متناظر|عكسي/, 'Palindrome', py
+        ? 'def is_palindrome(s):\n    s = s.lower().replace(" ", "")\n    return s == s[::-1]\n\nprint(is_palindrome("level"))  # True'
+        : 'function isPalindrome(s){s=s.toLowerCase().replace(/\\s/g,"");return s===[...s].reverse().join("");}\nconsole.log(isPalindrome("level")); // true'],
+      [/sort|ترتيب|فرز/, 'Sort', py
+        ? 'nums = [5, 2, 9, 1, 7]\nprint(sorted(nums))        # [1, 2, 5, 7, 9]\nprint(sorted(nums, reverse=True))'
+        : 'const nums=[5,2,9,1,7];\nconsole.log([...nums].sort((a,b)=>a-b)); // [1,2,5,7,9]'],
+      [/calculator|حاسبة|الة حاسبة|آلة حاسبة/, 'Calculator', py
+        ? 'def calc(a, op, b):\n    return {"+": a+b, "-": a-b, "*": a*b, "/": a/b if b else "Error"}[op]\n\nprint(calc(10, "+", 5))  # 15'
+        : 'function calc(a,op,b){return {"+":a+b,"-":a-b,"*":a*b,"/":b?a/b:"Error"}[op];}\nconsole.log(calc(10,"+",5)); // 15'],
+      [/fetch|api|جلب بيانات/, 'Fetch API', py
+        ? 'import urllib.request, json\nwith urllib.request.urlopen("https://api.github.com") as r:\n    print(json.load(r)["current_user_url"])'
+        : 'fetch("https://api.github.com")\n  .then(r => r.json())\n  .then(d => console.log(d.current_user_url))\n  .catch(console.error);'],
+      [/todo|مهام|قائمة/, 'Todo list', py
+        ? 'todos = []\ndef add(t): todos.append({"task": t, "done": False})\ndef show():\n    for i, t in enumerate(todos, 1):\n        print(i, "[x]" if t["done"] else "[ ]", t["task"])\n\nadd("Study AI"); add("Build X0"); show()'
+        : 'const todos=[];\nfunction add(t){todos.push({task:t,done:false});}\nfunction show(){todos.forEach((t,i)=>console.log(i+1,t.done?"[x]":"[ ]",t.task));}\nadd("Study AI");add("Build X0");show();'],
+      [/guess|تخمين|لعبة/, 'Guessing game', py
+        ? 'import random\nsecret = random.randint(1, 100)\nwhile True:\n    g = int(input("Guess 1-100: "))\n    if g == secret: print("Correct!"); break\n    print("Too low" if g < secret else "Too high")'
+        : 'const secret=Math.floor(Math.random()*100)+1;\nfunction guess(g){return g===secret?"Correct!":g<secret?"Too low":"Too high";}\nconsole.log(guess(50));']
+    ];
+    for (var i = 0; i < lib.length; i++)
+      if (lib[i][0].test(t))
+        return (ar ? '💻 كود ' : '💻 Code: ') + lib[i][1] + ' (' + (py ? 'Python' : 'JavaScript') + ')\n```' +
+          (py ? 'python' : 'js') + '\n' + lib[i][2] + '\n```' +
+          (py ? '' : (ar ? '\nجرّبه: اكتب «شغّل كود: ...» وسأنفّذه هنا.' : '\nTry it: type "run js: ..." and I will execute it here.'));
+    var name = topic.replace(/^(for|about|عن|ل|في)\s+/i, '').trim() || 'task';
+    return (ar ? '💻 هيكل كود بداية لـ «' : '💻 Starter code for "') + name + '":\n```' + (py ? 'python' : 'js') + '\n' +
+      (py ? '# ' + name + '\ndef main():\n    print("Start: ' + name + '")\n    # TODO: your logic here\n\nmain()'
+          : '// ' + name + '\nfunction main(){\n  console.log("Start: ' + name.replace(/"/g, '') + '");\n  // TODO: your logic here\n}\nmain();') +
+      '\n```\n' + (ar ? 'اطلب مثالًا محددًا: فيبوناتشي، مضروب، أعداد أولية، ترتيب، حاسبة، قائمة مهام، لعبة تخمين، جلب API.'
+                      : 'Ask for a specific one: fibonacci, factorial, prime, sort, calculator, todo, guessing game, fetch API.');
+  }
+
+  /* ---------- safe JS runner ---------- */
+  function runJS(code, ar) {
+    if (code.length > 2000) return ar ? '⚠️ الكود طويل جدًا للتشغيل الآمن (حد 2000 حرف).' : '⚠️ Code too long for safe run (2000 char limit).';
+    if (/\b(fetch|XMLHttpRequest|document|window|localStorage|sessionStorage|eval|Function|import|require|process|globalThis|constructor|prototype|__proto__|setTimeout|setInterval|alert|location|navigator|cookie)\b/.test(code) ||
+        /while\s*\(\s*(true|1)\s*\)|for\s*\(\s*;\s*;/.test(code))
+      return ar ? '🛡️ رفضت تشغيله: فيه وصول للشبكة/الصفحة أو حلقة لا نهائية. التشغيل الآمن للحساب والمنطق فقط.'
+                : '🛡️ Refused: network/page access or infinite loop. Safe run is for computation/logic only.';
+    var logs = [];
+    var fakeConsole = { log: function () {
+      logs.push(Array.prototype.map.call(arguments, function (a) {
+        return typeof a === 'object' ? JSON.stringify(a) : String(a);
+      }).join(' '));
+    } };
+    try {
+      var fn = new Function('console', 'Math', 'JSON', 'Array', 'Object', 'String', 'Number',
+        'window', 'document', 'fetch', 'globalThis', 'self',
+        '"use strict";\n' + code);
+      var ret = fn(fakeConsole, Math, JSON, Array, Object, String, Number,
+        undefined, undefined, undefined, undefined, undefined);
+      var out = logs.join('\n');
+      if (ret !== undefined) out += (out ? '\n' : '') + '=> ' +
+        (typeof ret === 'object' ? JSON.stringify(ret) : String(ret));
+      return '▶️ ' + (ar ? 'النتيجة:\n' : 'Output:\n') + (out || (ar ? '(لا مخرجات — استخدم console.log)' : '(no output — use console.log)'));
+    } catch (e) {
+      return '❌ ' + (ar ? 'خطأ: ' : 'Error: ') + e.message +
+        (logs.length ? '\n' + logs.join('\n') : '');
+    }
+  }
+
+  /* ---------- website generator ---------- */
+  function makeWebsite(topic, ar) {
+    var title = topic.replace(/^(about|for|عن|ل|حول)\s+/i, '').trim() || 'My Website';
+    var html = '<!DOCTYPE html>\n<html lang="' + (ar ? 'ar" dir="rtl' : 'en') + '">\n<head>\n<meta charset="UTF-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n<style>\n' +
+      'body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}\n' +
+      'header{padding:64px 24px;text-align:center;background:linear-gradient(135deg,#2563eb,#7c3aed)}\n' +
+      'h1{font-size:2.6rem;margin:0 0 12px}main{max-width:860px;margin:auto;padding:32px 24px}\n' +
+      '.card{background:#1e293b;border-radius:16px;padding:24px;margin:16px 0}\n' +
+      'button{background:#2563eb;color:#fff;border:0;padding:12px 28px;border-radius:999px;font-size:1rem;cursor:pointer}\n' +
+      'footer{text-align:center;padding:24px;color:#94a3b8}</style>\n</head>\n<body>\n<header>\n<h1>' + esc(title) + '</h1>\n' +
+      '<p>' + (ar ? 'مرحبًا بك في موقع ' + esc(title) : 'Welcome to ' + esc(title)) + '</p>\n' +
+      '<button onclick="document.getElementById(\'about\').scrollIntoView({behavior:\'smooth\'})">' +
+      (ar ? 'اكتشف المزيد' : 'Discover more') + '</button>\n</header>\n<main>\n' +
+      '<section class="card" id="about"><h2>' + (ar ? 'عنّا' : 'About') + '</h2><p>' +
+      (ar ? 'هذا موقع عن ' + esc(title) + '، تم إنشاؤه بواسطة X0. عدّل هذا النص بما يناسبك.'
+          : 'This is a website about ' + esc(title) + ', generated by X0. Edit this text to make it yours.') + '</p></section>\n' +
+      '<section class="card"><h2>' + (ar ? 'مميزاتنا' : 'Features') + '</h2><ul><li>' +
+      (ar ? 'تصميم سريع ومتجاوب' : 'Fast, responsive design') + '</li><li>' +
+      (ar ? 'سهل التعديل' : 'Easy to customize') + '</li><li>' +
+      (ar ? 'يعمل دون إنترنت' : 'Works offline') + '</li></ul></section>\n' +
+      '<section class="card"><h2>' + (ar ? 'تواصل معنا' : 'Contact') + '</h2>' +
+      '<p>hello@example.com</p></section>\n</main>\n<footer>© ' + new Date().getFullYear() + ' ' + esc(title) +
+      ' — ' + (ar ? 'صُنع بواسطة X0' : 'Made with X0') + '</footer>\n</body>\n</html>';
+    state.lastWebsite = { title: title, html: html };
+    var name = title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'website';
+    var dl = download(name + '.html', html, 'text/html;charset=utf-8');
+    return (ar ? '🌐 أنشأت موقعًا كاملًا عن «' + title + '»' : '🌐 Built a complete website about "' + title + '"') +
+      (dl ? (ar ? ' وبدأ تنزيله الآن (' + name + '.html). افتحه في المتصفح لتراه.'
+               : ' and the download started (' + name + '.html). Open it in your browser.')
+          : (ar ? '. اكتب «نزّل الموقع» لتنزيله.' : '. Type "download website" to download it.')) +
+      '\n' + (ar ? 'يشمل: صفحة رئيسية، قسم عنّا، مميزات، وتواصل — ملف HTML واحد يعمل دون إنترنت.'
+                 : 'Includes: hero, about, features, contact — one offline HTML file.');
+  }
+
+  /* ---------- plan generator ---------- */
+  function makePlan(topic, ar) {
+    var t = topic.replace(/^(for|to|about|ل|لتعلم|تعلم|حول)\s+/i, '').trim() || topic;
+    var steps = ar ? [
+      'اليوم 1-2: الأساسيات — افهم المفاهيم الجوهرية في «' + t + '» من مصدر واحد موثوق، ودوّن ملخصًا.',
+      'اليوم 3-4: تطبيق صغير — نفّذ مثالًا بسيطًا بنفسك دون نسخ، وصحّح أخطاءك.',
+      'اليوم 5: مشروع مصغّر يجمع ما تعلمته، واعرضه على شخص أو انشره.',
+      'اليوم 6: راجع نقاط ضعفك، وأعد تنفيذ أصعب جزء بطريقة أفضل.',
+      'اليوم 7: قيّم تقدمك، وحدد هدف الأسبوع التالي بخطوة واحدة واضحة.',
+      'يوميًا: 45 دقيقة تركيز + 10 دقائق مراجعة. الاستمرارية أهم من الكمية.'
+    ] : [
+      'Days 1-2: Foundations — learn the core concepts of "' + t + '" from one trusted source, take notes.',
+      'Days 3-4: Small practice — build a tiny example yourself, fix your own errors.',
+      'Day 5: Mini-project combining everything; show it to someone or publish it.',
+      'Day 6: Review weak points; redo the hardest part a better way.',
+      'Day 7: Measure progress; set one clear goal for next week.',
+      'Daily: 45 min focus + 10 min review. Consistency beats intensity.'
+    ];
+    return (ar ? '🗓️ خطة أسبوع لـ «' + t + '»:\n' : '🗓️ One-week plan for "' + t + '":\n') +
+      steps.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n') +
+      (ar ? '\nأضفها لمهامك: «أضف مهمة: ' + t + '»' : '\nTrack it: "add todo: ' + t + '"');
+  }
+
+  /* ---------- reminders / timers ---------- */
+  function schedule(seconds, text, ar, isTimer) {
+    var id = Date.now() + Math.random();
+    var label = isTimer ? (ar ? '⏰ انتهى المؤقت!' : '⏰ Timer done!')
+                        : (ar ? '🔔 تذكير' : '🔔 Reminder');
+    var timer = setTimeout(function () {
+      state.reminders = state.reminders.filter(function (r) { return r.id !== id; });
+      notify(label, text || label);
+    }, Math.min(seconds, 86400) * 1000);
+    if (timer && typeof timer.unref === 'function' && seconds > 3600) timer.unref();
+    state.reminders.push({ id: id, text: text, at: Date.now() + seconds * 1000, timer: timer });
+    var when = seconds < 60 ? seconds + (ar ? ' ثانية' : 's')
+      : seconds < 3600 ? Math.round(seconds / 60) + (ar ? ' دقيقة' : ' min')
+      : (seconds / 3600) + (ar ? ' ساعة' : ' h');
+    return isTimer
+      ? (ar ? '⏱️ بدأ مؤقت ' + when + ' — سأنبّهك عند انتهائه (ابقَ في الصفحة).'
+            : '⏱️ Timer started for ' + when + ' — I will alert you (keep this page open).')
+      : (ar ? '🔔 سأذكّرك بعد ' + when + (text ? ' بـ: ' + text : '') + ' (ابقَ في الصفحة).'
+            : '🔔 I will remind you in ' + when + (text ? ': ' + text : '') + ' (keep this page open).');
+  }
+  function parseDuration(s) {
+    var m = clean(s).match(/(\d+(?:\.\d+)?)\s*(ثانية|ثواني|ثوانٍ|دقيقة|دقائق|دقايق|ساعة|ساعات|seconds?|secs?|minutes?|mins?|hours?|hrs?|s|m|h)(?=$|[\s،,.!؟?])/i);
+    if (!m) {
+      var bare = clean(s).match(/(\d+(?:\.\d+)?)/);
+      return bare ? { seconds: parseFloat(bare[1]) * 60, rest: s } : null; // bare number = minutes
+    }
+    var n = parseFloat(m[1]), u = m[2].toLowerCase();
+    var mult = /ثان|sec|^s$/.test(u) ? 1 : /ساع|hour|hr|^h$/.test(u) ? 3600 : 60;
+    return { seconds: n * mult, rest: s.replace(m[0], ' ') };
+  }
+
+  /* ---------- main router ---------- */
+  function handle(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    var text = raw.trim();
+    if (!text) return null;
+    var ar = isAr(text);
+    var t = clean(text);
+    var low = t.toLowerCase();
+    var m;
+
+    // help
+    if (/^(مساعدة المهام|مهامك|ماذا تستطيع|قدراتك|help|tasks|what can you do)(?=$|[\s؟?!.])/i.test(low) ||
+        /^(اوامر|أوامر)/.test(t))
+      return ar
+        ? '🛠️ أقدر أنفّذ فعليًا:\n• مهام: «أضف مهمة: مذاكرة» / «مهامي» / «أنجزت 1»\n• تذكير: «ذكّرني بعد 10 دقائق بالمذاكرة» / «مؤقت 5 دقائق»\n• حساب: «احسب 15% من 200» أو «احسب (3+4)*5»\n• تحويل: «حوّل 5 كم إلى ميل» / «حوّل 100 دولار إلى جنيه»\n• نص: «لخّص: ...» / «ترجم hello» / «عدّ كلمات: ...»\n• كود: «اكتب كود فيبوناتشي» / «شغّل كود: console.log(2+2)»\n• موقع: «اعمل موقع عن متجري» (يتنزّل كملف)\n• ملف: «نزّل ملف: نصّك هنا»\n• بحث: «ابحث عن الذكاء الاصطناعي»\n• خطة: «اعمل خطة لتعلم البرمجة»'
+        : '🛠️ I can actually execute:\n• Todos: "add todo: study" / "my todos" / "done 1"\n• Reminders: "remind me in 10 minutes to study" / "timer 5 minutes"\n• Math: "calculate 15% of 200" / "calculate (3+4)*5"\n• Convert: "convert 5 km to miles" / "convert 100 usd to egp"\n• Text: "summarize: ..." / "translate hello" / "count words: ..."\n• Code: "write code fibonacci" / "run js: console.log(2+2)"\n• Website: "create website about my shop" (downloads)\n• File: "download file: your text"\n• Search: "search for artificial intelligence"\n• Plan: "make a plan to learn programming"';
+
+    // reminders & timers
+    if (/(ذكّرني|ذكرني|remind me)/i.test(t)) {
+      var d = parseDuration(t.replace(/ذكّرني|ذكرني|remind me( in| after)?/i, ' '));
+      if (!d) return ar ? 'بعد كم؟ مثال: «ذكّرني بعد 10 دقائق بالمذاكرة»' : 'In how long? e.g. "remind me in 10 minutes to study"';
+      var what = d.rest.replace(/^\s*(بعد|in|after|بـ|ب|to)\s*/i, '').replace(/\s+/g, ' ').trim();
+      return schedule(d.seconds, what, ar, false);
+    }
+    if (/^(مؤقت|timer|منبه|منبّه)(?=$|[\s:：])/i.test(low)) {
+      var d2 = parseDuration(t);
+      if (!d2) return ar ? 'كم مدة المؤقت؟ مثال: «مؤقت 5 دقائق»' : 'How long? e.g. "timer 5 minutes"';
+      return schedule(d2.seconds, '', ar, true);
+    }
+    if (/^(تذكيراتي|my reminders|reminders)$/i.test(low))
+      return state.reminders.length
+        ? state.reminders.map(function (r, i) {
+            return (i + 1) + '. ' + (r.text || (ar ? 'مؤقت' : 'timer')) + ' — ' +
+              new Date(r.at).toLocaleTimeString();
+          }).join('\n')
+        : (ar ? 'لا تذكيرات نشطة.' : 'No active reminders.');
+
+    // todos
+    if ((m = t.match(/^(?:أضف|اضف|ضيف|add)\s+(?:مهمة|todo|task)?\s*[:：]?\s*(.+)$/i)) && m[1].trim())
+      { state.todos.push({ text: m[1].trim(), done: false, at: Date.now() }); saveTodos();
+        return (ar ? '✅ أضفت المهمة #' + state.todos.length + ': ' : '✅ Added todo #' + state.todos.length + ': ') + m[1].trim(); }
+    if (/^(مهامي|قائمة مهامي|my todos|todos|list todos|show todos)$/i.test(low))
+      return state.todos.length
+        ? (ar ? '📋 مهامك:\n' : '📋 Your todos:\n') + state.todos.map(function (x, i) {
+            return (i + 1) + '. ' + (x.done ? '✅ ' : '⬜ ') + x.text;
+          }).join('\n')
+        : (ar ? '📋 لا مهام بعد. جرّب: «أضف مهمة: مذاكرة»' : '📋 No todos yet. Try: "add todo: study"');
+    if ((m = t.match(/^(?:أنجزت|انجزت|خلصت|done|complete|finish)\s+(?:مهمة\s*)?(\d+)$/i))) {
+      var idx = +m[1] - 1;
+      if (!state.todos[idx]) return ar ? 'لا توجد مهمة رقم ' + m[1] : 'No todo #' + m[1];
+      state.todos[idx].done = true; saveTodos();
+      var left = state.todos.filter(function (x) { return !x.done; }).length;
+      return (ar ? '🎉 أنجزت: ' : '🎉 Done: ') + state.todos[idx].text +
+        (ar ? ' — باقي ' + left + ' مهمة.' : ' — ' + left + ' left.');
+    }
+    if ((m = t.match(/^(?:احذف|امسح|delete|remove)\s+(?:مهمة\s*)?(\d+)$/i))) {
+      var di = +m[1] - 1;
+      if (!state.todos[di]) return ar ? 'لا توجد مهمة رقم ' + m[1] : 'No todo #' + m[1];
+      var removed = state.todos.splice(di, 1)[0]; saveTodos();
+      return (ar ? '🗑️ حذفت: ' : '🗑️ Deleted: ') + removed.text;
+    }
+    if (/^(امسح مهامي|احذف كل المهام|clear todos)$/i.test(low))
+      { state.todos = []; saveTodos(); return ar ? '🗑️ مسحت كل المهام.' : '🗑️ Cleared all todos.'; }
+
+    // plan
+    if ((m = t.match(/^(?:اعمل|اصنع|ضع|make|create)?\s*(?:لي\s+|a\s+|an\s+)?(?:خطة|plan)\s*(?:ل|لتعلم|to learn|for|about)?\s*[:：]?\s*(.+)$/i)) && m[1].trim().length > 1)
+      return makePlan(m[1].trim(), ar);
+
+    // percentage of
+    if ((m = t.match(/(?:احسب|calculate|what is|كم)?\s*(\d+(?:\.\d+)?)\s*%\s*(?:من|of)\s*(\d+(?:\.\d+)?)/i)) &&
+        /(احسب|calculate|%|كم)/.test(t))
+      return '🧮 ' + m[1] + '% ' + (ar ? 'من' : 'of') + ' ' + m[2] + ' = ' + fmt(+m[1] / 100 * +m[2]);
+
+    // calculator
+    if ((m = t.match(/^(?:احسب|حساب|calculate|calc|compute|what is|كم يساوي|كم ناتج)\s*[:：]?\s*(.+)$/i))) {
+      try { return '🧮 ' + m[1].trim() + ' = ' + fmt(calc(m[1])); }
+      catch (e) { return ar ? 'لم أفهم العملية. مثال: «احسب (12+8)*3»' : 'Could not parse that. e.g. "calculate (12+8)*3"'; }
+    }
+    if (/^[\d\s+\-*/().^%×÷]+$/.test(t) && /\d/.test(t) && /[+\-*/^×÷]/.test(t)) {
+      try { return '🧮 ' + t + ' = ' + fmt(calc(t)); } catch (e) { return null; }
+    }
+
+    // convert units / currency
+    if ((m = t.match(/^(?:حوّل|حول|convert)\s+(\d+(?:\.\d+)?)\s*([^\s]+)\s+(?:إلى|الى|ل|to|in)\s+([^\s]+)$/i)) ||
+        (m = t.match(/^(\d+(?:\.\d+)?)\s*([a-zA-Z\u0600-\u06FF°]+)\s+(?:إلى|الى|to|in|=)\s+([a-zA-Z\u0600-\u06FF°]+)$/i))) {
+      var conv = convert(parseFloat(m[1]), m[2], m[3]);
+      if (!conv) return ar ? 'لا أعرف تحويل «' + m[2] + '» إلى «' + m[3] + '». جرّب: كم/ميل، كجم/رطل، دولار/جنيه، مئوية/فهرنهايت.'
+                            : 'Unknown conversion "' + m[2] + '" to "' + m[3] + '". Try km/miles, kg/lb, usd/egp, c/f.';
+      return '🔄 ' + fmt(parseFloat(m[1])) + ' ' + m[2] + ' = ' + fmt(conv.value) + ' ' + m[3] +
+        (conv.approx ? (ar ? '\n⚠️ سعر تقريبي غير مباشر — تحقق من السعر الحي قبل أي تعامل.' : '\n⚠️ Approximate offline rate — check the live rate before any transaction.') : '');
+    }
+
+    // summarize / word count (keep original casing/punctuation)
+    if ((m = text.match(/^(?:لخّص|لخص|تلخيص|summarize|summarise|summary)\s*[:：]?\s*([\s\S]+)$/i)))
+      return m[1].trim().length < 40
+        ? (ar ? 'أرسل نصًا أطول بعد «لخّص:» وسألخّصه.' : 'Send a longer text after "summarize:" and I will summarize it.')
+        : summarize(m[1].trim(), ar);
+    if ((m = text.match(/^(?:عدّ كلمات|عد كلمات|عدد كلمات|count words|word count)\s*[:：]?\s*([\s\S]+)$/i))) {
+      var body = m[1].trim();
+      var words = body.split(/\s+/).filter(Boolean).length;
+      return (ar ? '🔤 الكلمات: ' : '🔤 Words: ') + words +
+        (ar ? ' | الحروف: ' : ' | Characters: ') + body.length +
+        (ar ? ' | الجمل: ' : ' | Sentences: ') + ((body.match(/[.!؟?]+/g) || []).length || 1);
+    }
+
+    // translate dictionary
+    if ((m = t.match(/^(?:ترجم|translate)\s+(?:كلمة\s+)?(.+?)(?:\s+(?:إلى|الى|to)\s+(العربية|الانجليزية|الإنجليزية|arabic|english))?$/i))) {
+      var word = m[1].trim().replace(/["'«»]/g, '');
+      var lw = word.toLowerCase(), bare = word.replace(/[ً-ٟ]/g, '');
+      if (DICT[lw]) return '🌍 ' + word + ' = ' + DICT[lw];
+      if (DICT_REV[bare]) return '🌍 ' + word + ' = ' + DICT_REV[bare];
+      var q = encodeURIComponent(word);
+      return (ar ? '«' + word + '» ليست في قاموسي المدمج. ترجمة كاملة: '
+                 : '"' + word + '" is not in my built-in dictionary. Full translation: ') +
+        'https://translate.google.com/?sl=auto&tl=' + (ar ? 'ar' : 'en') + '&text=' + q + '&op=translate';
+    }
+
+    // run JS (before code-gen so "شغل كود" wins)
+    if ((m = text.match(/^(?:شغّل كود|شغل كود|نفّذ كود|نفذ كود|run js|run code|execute js)\s*[:：]?\s*([\s\S]+)$/i)))
+      return runJS(m[1].trim(), ar);
+
+    // website generator / download last
+    if (/^(نزّل الموقع|نزل الموقع|download website|download site)$/i.test(low)) {
+      if (!state.lastWebsite) return ar ? 'لا موقع بعد. جرّب: «اعمل موقع عن متجري»' : 'No website yet. Try: "create website about my shop"';
+      var okW = download('website.html', state.lastWebsite.html, 'text/html;charset=utf-8');
+      return okW ? (ar ? '⬇️ بدأ تنزيل الموقع.' : '⬇️ Website download started.')
+                 : (ar ? 'الموقع جاهز في الذاكرة (' + state.lastWebsite.html.length + ' حرف).' : 'Website ready in memory (' + state.lastWebsite.html.length + ' chars).');
+    }
+    if ((m = t.match(/^(?:اعمل|اصنع|أنشئ|انشئ|ابني|ابن|create|make|build|generate)\s+(?:لي\s+)?(?:موقع|website|site|web ?page|صفحة ويب)\s*(?:عن|ل|حول|about|for)?\s*[:：]?\s*(.*)$/i)))
+      return makeWebsite(m[1].trim() || (ar ? 'موقعي' : 'My Website'), ar);
+
+    // code generator
+    if ((m = t.match(/^(?:اكتب|اعمل|أنشئ|انشئ|write|generate|create|make)\s+(?:لي\s+)?(?:كود|code|برنامج|script)\s*(?:بايثون|python|جافاسكريبت|javascript|js)?\s*(?:ل|عن|for|about|to)?\s*[:：]?\s*(.*)$/i))) {
+      var langHint = /python|بايثون/i.test(t) ? 'python' : '';
+      return codeGen(m[1].trim() || t, langHint, ar);
+    }
+
+    // file download
+    if ((m = text.match(/^(?:نزّل ملف|نزل ملف|اعمل ملف|أنشئ ملف|download file|create file|save file)\s*(?:نصه|محتواه|:|：)?\s*([\s\S]*)$/i))) {
+      var content = m[1].trim();
+      if (!content) return ar ? 'ما محتوى الملف؟ مثال: «نزّل ملف: ملاحظاتي المهمة»' : 'What content? e.g. "download file: my notes"';
+      var isCsv = /,/.test(content) && /\n/.test(content);
+      var fname = isCsv ? 'data.csv' : 'x0-file.txt';
+      var okF = download(fname, content, isCsv ? 'text/csv;charset=utf-8' : 'text/plain;charset=utf-8');
+      return okF ? (ar ? '⬇️ بدأ تنزيل ' + fname + ' (' + content.length + ' حرف).' : '⬇️ Downloading ' + fname + ' (' + content.length + ' chars).')
+                 : (ar ? '📄 جهّزت ' + fname + ' (' + content.length + ' حرف) — التنزيل يعمل في المتصفح.'
+                       : '📄 Prepared ' + fname + ' (' + content.length + ' chars) — download works in the browser.');
+    }
+
+    // search links
+    if ((m = t.match(/^(?:ابحث عن|ابحث|دوّر على|دور على|search for|search|google)\s+[:：]?\s*(.+)$/i))) {
+      var q2 = encodeURIComponent(m[1].trim());
+      return (ar ? '🔎 نتائج بحث «' + m[1].trim() + '»:\n' : '🔎 Search "' + m[1].trim() + '":\n') +
+        '• Google: https://www.google.com/search?q=' + q2 + '\n' +
+        '• DuckDuckGo: https://duckduckgo.com/?q=' + q2 + '\n' +
+        '• YouTube: https://www.youtube.com/results?search_query=' + q2 + '\n' +
+        '• Wikipedia: https://' + (ar ? 'ar' : 'en') + '.wikipedia.org/w/index.php?search=' + q2;
+    }
+
+    // date / time
+    if (/^(الوقت|الساعة كم|كم الساعة|التاريخ|ما هو اليوم|what time|time now|date today|today's date)\??$/i.test(low)) {
+      var now = new Date();
+      return '🕐 ' + now.toLocaleString(ar ? 'ar-EG' : 'en-US',
+        { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    }
+
+    return null; // not a task -> normal chat
+  }
+
+  var api = { handle: handle, _state: state, _calc: calc, _convert: convert, version: '1.0.0' };
+  root.X0Tasks = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* X0 Unknown-Answer Engine — final5
+ * Purpose: answer questions the main brain does not already know, without
+ * hallucinating. Layers, in order:
+ *   1. Decomposition   — split multi-part questions, answer each part.
+ *   2. Reasoning       — syllogisms, transitive comparisons, sequences,
+ *                        analogies/antonyms, probability, contrapositives.
+ *   3. Math            — safe arithmetic, %, powers/roots, linear equations,
+ *                        averages, unit conversion.
+ *   4. Knowledge bank  — science / history / geography / tech / math /
+ *                        English grammar (EN + AR answers).
+ *   5. Estimation      — Fermi-style: state assumptions, compute, give a
+ *                        range and label it an estimate.
+ *   6. Honest fallback — say what is not known, why, what would settle it,
+ *                        and generate Wikipedia / DuckDuckGo search links.
+ * API:
+ *   window.X0Unknown.handle(text)      -> string | null   (sync, AR/EN)
+ *   window.X0Unknown.searchLinks(text) -> {wikipedia, wikipediaAr, duckduckgo, query}
+ *   window.X0Unknown.fetchWikipedia(text) -> Promise<{ok,title,extract,url}|{ok:false,links}>
+ *   window.X0Unknown.searchWeb(text)   -> alias of fetchWikipedia (CORS-safe)
+ * handle() returns null only for empty input or non-question commands that
+ * belong to other X0 modules (greetings, "open…", "remind me…", …).
+ * No dependencies. Works in browser and Node (module.exports when present).
+ */
+(function (global) {
+  'use strict';
+
+  /* ---------------- utilities ---------------- */
+  var AR_RE = /[\u0600-\u06FF]/;
+  function isAr(t) { return AR_RE.test(t || ''); }
+  function norm(t) {
+    return String(t || '')
+      .toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, '')        // Arabic diacritics/tatweel
+      .replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[؟?.,!؛;:()\[\]"'«»]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function has(n, phrases) {
+    for (var i = 0; i < phrases.length; i++) if (n.indexOf(norm(phrases[i])) !== -1) return true;
+    return false;
+  }
+  function fmt(x) {
+    if (!isFinite(x)) return String(x);
+    var r = Math.round(x * 1e6) / 1e6, parts = String(r).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function pick(ar, en, arText) { return ar ? arText : en; }
+
+  /* ---------------- search links + CORS-safe fetch ---------------- */
+  function cleanQuery(text) {
+    return String(text || '')
+      .replace(/^(please\s+)?(search( for)?|look up|google|ابحث عن|دور على|ابحث)\s+/i, '')
+      .replace(/[؟?]+$/g, '').trim();
+  }
+  function searchLinks(text) {
+    var q = cleanQuery(text), e = encodeURIComponent(q);
+    return {
+      query: q,
+      wikipedia: 'https://en.wikipedia.org/w/index.php?search=' + e,
+      wikipediaAr: 'https://ar.wikipedia.org/w/index.php?search=' + e,
+      duckduckgo: 'https://duckduckgo.com/?q=' + e
+    };
+  }
+  function linkBlock(text, ar) {
+    var L = searchLinks(text);
+    return pick(ar,
+      '\n🔎 Verify / read more:\n• Wikipedia: ' + L.wikipedia + '\n• DuckDuckGo: ' + L.duckduckgo,
+      '\n🔎 للتحقق وقراءة المزيد:\n• ويكيبيديا: ' + L.wikipediaAr + '\n• DuckDuckGo: ' + L.duckduckgo);
+  }
+  /* Wikipedia's API sends CORS headers when origin=* is present, so this is
+   * safe from a browser page. Any failure (offline, blocked, no result)
+   * resolves — never rejects — with {ok:false, links} as the fallback. */
+  function fetchWikipedia(text) {
+    var links = searchLinks(text);
+    if (typeof fetch !== 'function') return Promise.resolve({ ok: false, reason: 'no-fetch', links: links });
+    var lang = isAr(text) ? 'ar' : 'en';
+    var url = 'https://' + lang + '.wikipedia.org/w/api.php?action=query&generator=search' +
+      '&gsrsearch=' + encodeURIComponent(links.query) + '&gsrlimit=1&prop=extracts|info' +
+      '&exintro=1&explaintext=1&inprop=url&format=json&origin=*';
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) {
+        if (timer) clearTimeout(timer);
+        var pages = j && j.query && j.query.pages;
+        var page = pages && pages[Object.keys(pages)[0]];
+        if (!page || !page.extract) return { ok: false, reason: 'no-result', links: links };
+        return { ok: true, title: page.title, extract: page.extract.slice(0, 900), url: page.fullurl, links: links };
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        return { ok: false, reason: String(err && err.message || err), links: links };
+      });
+  }
+
+  /* ---------------- knowledge bank ----------------
+   * k = trigger phrases (matched on normalized text), en/ar = answers. */
+  var KB = [
+    // --- science ---
+    { c:'science', k:['speed of light','سرعه الضوء'], en:'The speed of light in a vacuum is 299,792,458 m/s — about 300,000 km/s. Nothing with mass can reach it; it is the universe\'s speed limit.', ar:'سرعة الضوء في الفراغ 299,792,458 متر/ثانية — حوالي 300 ألف كم/ثانية. لا شيء له كتلة يستطيع بلوغها؛ هي الحد الأقصى للسرعة في الكون.' },
+    { c:'science', k:['gravity','الجاذبيه','قانون الجذب'], en:'Gravity is the attraction between masses. Newton described it as a force (F = G·m₁m₂/r²); Einstein showed it is really the curvature of spacetime caused by mass and energy. On Earth it accelerates falling objects at about 9.8 m/s².', ar:'الجاذبية هي التجاذب بين الكتل. وصفها نيوتن كقوة (F = G·m₁m₂/r²)، وبين أينشتاين أنها في الحقيقة انحناء الزمكان بسبب الكتلة والطاقة. على الأرض تُسارع الأجسام الساقطة بحوالي 9.8 م/ث².' },
+    { c:'science', k:['photosynthesis','البناء الضوئي','التمثيل الضوئي'], en:'Photosynthesis is how green plants make food: 6CO₂ + 6H₂O + sunlight → C₆H₁₂O₆ (glucose) + 6O₂. It stores light energy as chemical energy and releases the oxygen we breathe.', ar:'البناء الضوئي هو طريقة صنع النباتات الخضراء لغذائها: 6CO₂ + 6H₂O + ضوء الشمس ← C₆H₁₂O₆ (جلوكوز) + 6O₂. يخزن طاقة الضوء كطاقة كيميائية ويطلق الأكسجين الذي نتنفسه.' },
+    { c:'science', k:['what is dna','dna','الحمض النووي'], en:'DNA (deoxyribonucleic acid) is the double-helix molecule that stores genetic instructions. It is built from four bases — A, T, C, G — whose sequence encodes how to build proteins.', ar:'الـDNA (الحمض النووي) هو جزيء اللولب المزدوج الذي يخزن التعليمات الوراثية. يتكون من أربع قواعد — A وT وC وG — وتسلسلها يشفر كيفية بناء البروتينات.' },
+    { c:'science', k:['boiling point of water','درجه غليان الماء','يغلي الماء'], en:'Water boils at 100°C (212°F) at sea-level pressure. Higher up, where pressure is lower, it boils at a lower temperature — about 95°C in Denver, ~70°C on Everest\'s summit.', ar:'يغلي الماء عند 100°م (212°ف) عند ضغط مستوى البحر. كلما ارتفعنا قل الضغط فغلى عند حرارة أقل — حوالي 95°م في دنفر و70°م تقريبًا على قمة إفرست.' },
+    { c:'science', k:['why is the sky blue','لماذا السماء زرقاء','السماء زرقاء'], en:'Sunlight looks white but contains all colors. Air molecules scatter short blue wavelengths far more than other colors (Rayleigh scattering), so blue light reaches your eyes from every direction.', ar:'ضوء الشمس يبدو أبيض لكنه يحوي كل الألوان. جزيئات الهواء تشتت الموجات الزرقاء القصيرة أكثر بكثير من غيرها (تشتت رايلي)، فيصل الضوء الأزرق إلى عينيك من كل اتجاه.' },
+    { c:'science', k:['atom','الذره','مكونات الذره'], en:'An atom has a dense nucleus of protons (positive) and neutrons (neutral), surrounded by electrons (negative). The number of protons defines the element; almost all the mass is in the nucleus, and the atom is mostly empty space.', ar:'الذرة لها نواة كثيفة من البروتونات (موجبة) والنيوترونات (متعادلة) تحيط بها إلكترونات (سالبة). عدد البروتونات يحدد العنصر، ومعظم الكتلة في النواة، والذرة في أغلبها فراغ.' },
+    { c:'science', k:['evolution','التطور','داروين'], en:'Evolution is the change of inherited traits in populations over generations, driven mainly by mutation and natural selection: traits that help survival and reproduction become more common. Darwin and Wallace proposed natural selection in 1858–59.', ar:'التطور هو تغير الصفات الوراثية في التجمعات عبر الأجيال، بفعل الطفرات والانتقاء الطبيعي أساسًا: الصفات التي تساعد على البقاء والتكاثر تصبح أكثر شيوعًا. اقترح داروين ووالاس الانتقاء الطبيعي في 1858–1859.' },
+    { c:'science', k:['black hole','الثقب الاسود'], en:'A black hole is a region where so much mass is packed so densely that gravity prevents even light from escaping. Its boundary is the event horizon; most galaxies, including the Milky Way, have a supermassive one at their center.', ar:'الثقب الأسود منطقة تُضغط فيها كتلة هائلة بكثافة تجعل الجاذبية تمنع حتى الضوء من الهروب. حدوده تسمى أفق الحدث، ومعظم المجرات — ومنها درب التبانة — في مركزها ثقب فائق الكتلة.' },
+    { c:'science', k:['water cycle','دوره الماء'], en:'The water cycle: evaporation from seas and land → condensation into clouds → precipitation (rain/snow) → collection in rivers, lakes and groundwater → repeat, powered by the Sun.', ar:'دورة الماء: تبخر من البحار واليابسة ← تكاثف في السحب ← هطول (مطر/ثلج) ← تجمع في الأنهار والبحيرات والمياه الجوفية ← ثم تتكرر، بطاقة الشمس.' },
+    { c:'science', k:['how many planets','عدد الكواكب','planets in the solar'], en:'There are 8 planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Pluto was reclassified as a dwarf planet in 2006.', ar:'الكواكب 8: عطارد، الزهرة، الأرض، المريخ، المشتري، زحل، أورانوس، نبتون. أعيد تصنيف بلوتو كوكبًا قزمًا في 2006.' },
+    { c:'science', k:['largest planet','اكبر كوكب'], en:'Jupiter is the largest planet — about 11× Earth\'s diameter and 318× its mass; over 1,300 Earths could fit inside it.', ar:'المشتري أكبر كوكب — قطره حوالي 11 ضعف قطر الأرض وكتلته 318 ضعفًا، ويتسع لأكثر من 1300 أرض بداخله.' },
+    { c:'science', k:['closest star','اقرب نجم','nearest star'], en:'The Sun is the closest star, about 150 million km away (8 light-minutes). The next nearest, Proxima Centauri, is 4.24 light-years away.', ar:'الشمس أقرب نجم، على بعد حوالي 150 مليون كم (8 دقائق ضوئية). الذي يليه، بروكسيما سنتوري، على بعد 4.24 سنة ضوئية.' },
+    { c:'science', k:['relativity','النسبيه'], en:'Einstein\'s relativity: special relativity (1905) says the speed of light is constant for everyone, so time and length depend on motion (E = mc²). General relativity (1915) says gravity is the curvature of spacetime.', ar:'نسبية أينشتاين: النسبية الخاصة (1905) تقول إن سرعة الضوء ثابتة للجميع، فالزمن والطول يعتمدان على الحركة (E = mc²). والنسبية العامة (1915) تقول إن الجاذبية انحناء في الزمكان.' },
+    { c:'science', k:['climate change','تغير المناخ','global warming','الاحتباس الحراري'], en:'Climate change is the long-term warming of Earth, driven mainly by human greenhouse-gas emissions (CO₂ from fossil fuels, methane). Effects include hotter heatwaves, sea-level rise and shifting rainfall.', ar:'تغير المناخ هو الاحترار طويل المدى للأرض، وسببه الرئيسي انبعاثات غازات الاحتباس الحراري البشرية (CO₂ من الوقود الأحفوري والميثان). آثاره: موجات حر أشد، ارتفاع مستوى البحر، وتغير أنماط الأمطار.' },
+    { c:'science', k:['vaccine','اللقاح','how do vaccines'], en:'A vaccine trains the immune system by presenting a harmless piece or weakened form of a germ, so the body builds memory cells and can fight the real infection fast.', ar:'اللقاح يدرب جهاز المناعة بعرض جزء غير ضار أو صورة مضعفة من الميكروب، فيبني الجسم خلايا ذاكرة ويستطيع مقاومة العدوى الحقيقية بسرعة.' },
+    { c:'science', k:['electricity','الكهرباء','what is current'], en:'Electricity is the flow of electric charge, usually electrons through a conductor. Voltage is the push, current (amperes) is the flow rate, and resistance (ohms) opposes it: V = I × R.', ar:'الكهرباء هي تدفق الشحنة الكهربائية، عادة إلكترونات عبر موصل. الجهد هو الدفع، والتيار (أمبير) هو معدل التدفق، والمقاومة (أوم) تعيقه: V = I × R.' },
+    // --- history ---
+    { c:'history', k:['world war ii','world war 2','الحرب العالميه الثانيه'], en:'World War II (1939–1945) pitted the Axis (Germany, Italy, Japan) against the Allies (UK, USSR, USA and others). It began with Germany\'s invasion of Poland and ended with Germany\'s surrender in May 1945 and Japan\'s in September 1945, after the atomic bombings of Hiroshima and Nagasaki.', ar:'الحرب العالمية الثانية (1939–1945) بين المحور (ألمانيا وإيطاليا واليابان) والحلفاء (بريطانيا والاتحاد السوفيتي وأمريكا وغيرهم). بدأت بغزو ألمانيا لبولندا وانتهت باستسلام ألمانيا في مايو 1945 واليابان في سبتمبر 1945 بعد القنبلتين الذريتين على هيروشيما وناجازاكي.' },
+    { c:'history', k:['world war i','world war 1','الحرب العالميه الاولى'], en:'World War I (1914–1918) was triggered by the assassination of Archduke Franz Ferdinand and fought mainly between the Allies and the Central Powers. It ended with the armistice of 11 November 1918 and redrew the map of Europe and the Middle East.', ar:'الحرب العالمية الأولى (1914–1918) أشعلها اغتيال الأرشيدوق فرانز فرديناند، ودارت أساسًا بين الحلفاء ودول المركز. انتهت بهدنة 11 نوفمبر 1918 وأعادت رسم خريطة أوروبا والشرق الأوسط.' },
+    { c:'history', k:['pyramids','الاهرامات','great pyramid'], en:'The Great Pyramid of Giza was built around 2560 BC as the tomb of Pharaoh Khufu. It is about 147 m tall originally, made of roughly 2.3 million stone blocks, and was the tallest human-made structure for over 3,800 years.', ar:'الهرم الأكبر بالجيزة بُني حوالي 2560 ق.م مقبرة للفرعون خوفو. ارتفاعه الأصلي حوالي 147 مترًا، من نحو 2.3 مليون كتلة حجرية، وظل أطول بناء صنعه الإنسان لأكثر من 3800 سنة.' },
+    { c:'history', k:['first man on the moon','اول انسان على القمر','moon landing','الهبوط على القمر'], en:'Neil Armstrong was the first person on the Moon, on 20 July 1969 (Apollo 11), followed minutes later by Buzz Aldrin. Armstrong\'s words: "One small step for man, one giant leap for mankind."', ar:'نيل أرمسترونج أول إنسان على القمر في 20 يوليو 1969 (أبولو 11)، وتبعه بعد دقائق باز ألدرين. قال أرمسترونج: «خطوة صغيرة لإنسان، وقفزة عملاقة للبشرية».' },
+    { c:'history', k:['einstein','اينشتاين'], en:'Albert Einstein (1879–1955), German-born physicist, created the theory of relativity and E = mc², explained the photoelectric effect (Nobel Prize 1921), and reshaped our understanding of space, time and gravity.', ar:'ألبرت أينشتاين (1879–1955) فيزيائي ألماني المولد، وضع نظرية النسبية وE = mc²، وفسر التأثير الكهروضوئي (نوبل 1921)، وغيّر فهمنا للمكان والزمان والجاذبية.' },
+    { c:'history', k:['newton','نيوتن'], en:'Isaac Newton (1643–1727) formulated the laws of motion and universal gravitation, co-invented calculus, and showed white light is made of colors — foundations of classical physics.', ar:'إسحاق نيوتن (1643–1727) وضع قوانين الحركة والجذب العام، وشارك في اختراع حساب التفاضل والتكامل، وبين أن الضوء الأبيض يتكون من ألوان — أسس الفيزياء الكلاسيكية.' },
+    { c:'history', k:['shakespeare','شكسبير'], en:'William Shakespeare (1564–1616) was an English playwright and poet — Hamlet, Macbeth, Romeo and Juliet, Othello — widely regarded as the greatest writer in the English language.', ar:'ويليام شكسبير (1564–1616) كاتب مسرحي وشاعر إنجليزي — هاملت وماكبث وروميو وجولييت وعطيل — ويعد أعظم كاتب في اللغة الإنجليزية.' },
+    { c:'history', k:['roman empire','الامبراطوريه الرومانيه','fall of rome'], en:'The Roman Empire began in 27 BC under Augustus. The Western Empire fell in AD 476; the Eastern (Byzantine) Empire lasted until Constantinople fell in 1453. Rome left lasting law, engineering, roads and Latin-based languages.', ar:'بدأت الإمبراطورية الرومانية سنة 27 ق.م مع أغسطس. سقطت الغربية سنة 476م، وبقيت الشرقية (البيزنطية) حتى سقوط القسطنطينية 1453. تركت روما قانونًا وهندسة وطرقًا ولغات مشتقة من اللاتينية.' },
+    { c:'history', k:['printing press','المطبعه','gutenberg'], en:'Johannes Gutenberg developed movable-type printing in Europe around 1440. Books became cheap and plentiful, spreading literacy, science and ideas across the continent.', ar:'طوّر يوهانس جوتنبرج الطباعة بالحروف المتحركة في أوروبا حوالي 1440. أصبحت الكتب رخيصة ومتوفرة فانتشرت القراءة والعلم والأفكار في القارة.' },
+    { c:'history', k:['industrial revolution','الثوره الصناعيه'], en:'The Industrial Revolution (from ~1760, starting in Britain) replaced hand production with steam-powered machines and factories, urbanizing society and transforming work, transport and daily life.', ar:'الثورة الصناعية (من حوالي 1760 بدءًا من بريطانيا) استبدلت بالإنتاج اليدوي آلات ومصانع تعمل بالبخار، فتمدّن المجتمع وتغيّر العمل والنقل والحياة اليومية.' },
+    // --- geography ---
+    { c:'geography', k:['how many continents','عدد القارات','continents'], en:'There are 7 continents: Africa, Antarctica, Asia, Europe, North America, Oceania (Australia) and South America. Asia is the largest; Africa is second.', ar:'القارات 7: أفريقيا، أنتاركتيكا، آسيا، أوروبا، أمريكا الشمالية، أوقيانوسيا (أستراليا)، أمريكا الجنوبية. آسيا الأكبر وأفريقيا الثانية.' },
+    { c:'geography', k:['largest ocean','اكبر محيط','oceans'], en:'The Pacific is the largest ocean — about 165 million km², larger than all land combined. The others: Atlantic, Indian, Southern and Arctic.', ar:'المحيط الهادئ أكبر محيط — حوالي 165 مليون كم²، أكبر من كل اليابسة مجتمعة. والباقي: الأطلسي والهندي والجنوبي والمتجمد الشمالي.' },
+    { c:'geography', k:['longest river','اطول نهر'], en:'The Nile is generally considered the longest river, about 6,650 km, flowing through northeastern Africa to the Mediterranean. The Amazon carries far more water and rivals it in length depending on measurement.', ar:'النيل يعد عمومًا أطول نهر، حوالي 6650 كم، يجري في شمال شرق أفريقيا إلى المتوسط. الأمازون يحمل ماء أكثر بكثير وينافسه في الطول حسب طريقة القياس.' },
+    { c:'geography', k:['tallest mountain','اعلى جبل','everest','ايفرست'], en:'Mount Everest in the Himalayas is Earth\'s tallest mountain above sea level: 8,849 m (29,032 ft), on the Nepal–China border.', ar:'جبل إفرست في الهيمالايا أعلى جبل على الأرض فوق مستوى البحر: 8849 مترًا، على حدود نيبال والصين.' },
+    { c:'geography', k:['largest desert','اكبر صحراء'], en:'Antarctica is technically the largest desert (a polar desert, ~14 million km²). The largest hot desert is the Sahara in North Africa (~9.2 million km²).', ar:'أنتاركتيكا تقنيًا أكبر صحراء (صحراء قطبية، حوالي 14 مليون كم²). وأكبر صحراء حارة هي الصحراء الكبرى في شمال أفريقيا (حوالي 9.2 مليون كم²).' },
+    { c:'geography', k:['largest country','اكبر دوله'], en:'Russia is the largest country by area (~17.1 million km², spanning Europe and Asia). Next: Canada, China, the USA and Brazil.', ar:'روسيا أكبر دولة مساحة (حوالي 17.1 مليون كم²، تمتد في أوروبا وآسيا). ثم كندا والصين وأمريكا والبرازيل.' },
+    { c:'geography', k:['most populous','اكثر دوله سكانا','largest population country'], en:'India is the most populous country (over 1.43 billion, passing China in 2023), followed by China, then the USA.', ar:'الهند أكثر دولة سكانًا (أكثر من 1.43 مليار، تجاوزت الصين في 2023)، ثم الصين ثم أمريكا.' },
+    // --- tech ---
+    { c:'tech', k:['what is ai','artificial intelligence','الذكاء الاصطناعي'], en:'Artificial intelligence is software that performs tasks normally needing human intelligence — understanding language, recognizing images, reasoning and deciding. Modern AI mostly uses machine learning: models learn patterns from data instead of following only hand-written rules.', ar:'الذكاء الاصطناعي برمجيات تؤدي مهام تحتاج عادة ذكاء بشريًا — فهم اللغة والتعرف على الصور والاستدلال واتخاذ القرار. يعتمد الحديث منه غالبًا على تعلم الآلة: نماذج تتعلم الأنماط من البيانات بدل قواعد مكتوبة يدويًا فقط.' },
+    { c:'tech', k:['machine learning','تعلم الاله','تعلم الآله'], en:'Machine learning is a branch of AI where a model improves at a task by finding patterns in examples (data) rather than being explicitly programmed for every case.', ar:'تعلم الآلة فرع من الذكاء الاصطناعي يتحسن فيه النموذج في مهمة باكتشاف الأنماط في الأمثلة (البيانات) بدل برمجته صراحة لكل حالة.' },
+    { c:'tech', k:['how does the internet work','الانترنت يعمل','what is the internet','ما هو الانترنت'], en:'The Internet is a global network of networks. Your device sends data in small packets addressed with IP addresses; routers forward them across cables and wireless links using TCP/IP rules, and DNS translates names like example.com into those addresses.', ar:'الإنترنت شبكة عالمية من الشبكات. جهازك يرسل البيانات في حزم صغيرة بعناوين IP، والموجّهات تمررها عبر الكابلات واللاسلكي بقواعد TCP/IP، ونظام DNS يترجم الأسماء مثل example.com إلى تلك العناوين.' },
+    { c:'tech', k:['cpu','المعالج','processor'], en:'The CPU (central processing unit) is the computer\'s main processor: it fetches instructions, decodes them and executes calculations and logic billions of times per second.', ar:'المعالج CPU هو وحدة المعالجة المركزية: يجلب التعليمات ويفكها وينفذ الحسابات والمنطق مليارات المرات في الثانية.' },
+    { c:'tech', k:['ram','الذاكره العشوائيه','what is memory in computer'], en:'RAM (random-access memory) is fast, temporary working memory: it holds what the computer is using right now and is erased when power goes off — unlike storage (SSD/HDD), which keeps files permanently.', ar:'الـRAM ذاكرة عمل سريعة ومؤقتة: تحتفظ بما يستخدمه الكمبيوتر الآن وتمسح عند انقطاع الطاقة — عكس التخزين (SSD/HDD) الذي يحفظ الملفات دائمًا.' },
+    { c:'tech', k:['html','ما هي html'], en:'HTML (HyperText Markup Language) is the standard language for structuring web pages — headings, paragraphs, links, images. CSS styles them and JavaScript makes them interactive.', ar:'HTML هي اللغة القياسية لبناء هيكل صفحات الويب — عناوين وفقرات وروابط وصور. وCSS تنسقها وJavaScript يجعلها تفاعلية.' },
+    { c:'tech', k:['binary','النظام الثنائي','binary number'], en:'Binary is base-2 counting using only 0 and 1 — how computers store everything. Each position is a power of 2: 1011₂ = 8+0+2+1 = 11₁₀. Eight bits make one byte.', ar:'النظام الثنائي عدّ بأساس 2 باستخدام 0 و1 فقط — هكذا يخزن الكمبيوتر كل شيء. كل خانة قوة للعدد 2: ‏1011₂ = 8+0+2+1 = 11₁₀. و8 بتات = بايت واحد.' },
+    { c:'tech', k:['algorithm','الخوارزميه'], en:'An algorithm is a precise, step-by-step procedure for solving a problem — like a recipe. Good algorithms are correct, finite, and efficient in time and memory.', ar:'الخوارزمية إجراء دقيق خطوة بخطوة لحل مشكلة — مثل وصفة. الخوارزمية الجيدة صحيحة ومنتهية وفعالة في الوقت والذاكرة.' },
+    { c:'tech', k:['blockchain','البلوك تشين','سلسله الكتل'], en:'A blockchain is an append-only ledger shared across many computers: records are grouped in blocks, each cryptographically linked to the previous one, making history very hard to alter.', ar:'البلوك تشين سجل لا يضاف إليه إلا جديد وموزع على أجهزة كثيرة: السجلات في كتل مرتبطة تشفيريًا بما قبلها، ما يجعل تغيير التاريخ صعبًا جدًا.' },
+    { c:'tech', k:['cloud computing','الحوسبه السحابيه'], en:'Cloud computing means renting computing power, storage and services over the Internet from data centers instead of owning the machines — you pay for what you use and can scale up or down quickly.', ar:'الحوسبة السحابية تعني استئجار قدرة معالجة وتخزين وخدمات عبر الإنترنت من مراكز بيانات بدل امتلاك الأجهزة — تدفع مقابل ما تستخدمه وتتوسع أو تقلص بسرعة.' },
+    { c:'tech', k:['encryption','التشفير'], en:'Encryption scrambles data with a key so only someone with the right key can read it. Symmetric encryption uses one shared key; public-key encryption uses a public key to lock and a private key to unlock (the basis of HTTPS).', ar:'التشفير يخلط البيانات بمفتاح فلا يقرأها إلا من يملك المفتاح الصحيح. المتماثل يستخدم مفتاحًا واحدًا مشتركًا، والمفتاح العام يستخدم مفتاحًا عامًا للقفل وخاصًا للفتح (أساس HTTPS).' },
+    // --- math concepts ---
+    { c:'math', k:['what is pi','قيمه باي','π'], en:'π (pi) ≈ 3.14159 is the ratio of a circle\'s circumference to its diameter — the same for every circle. It is irrational: its decimals never end or repeat.', ar:'π (باي) ≈ 3.14159 هي نسبة محيط الدائرة إلى قطرها — ثابتة لكل الدوائر. وهي عدد غير نسبي: كسورها العشرية لا تنتهي ولا تتكرر.' },
+    { c:'math', k:['prime number','العدد الاولي','الاعداد الاوليه'], en:'A prime number is a whole number greater than 1 whose only divisors are 1 and itself: 2, 3, 5, 7, 11, 13… 2 is the only even prime.', ar:'العدد الأولي عدد صحيح أكبر من 1 لا يقبل القسمة إلا على 1 ونفسه: 2، 3، 5، 7، 11، 13… و2 هو الأولي الزوجي الوحيد.' },
+    { c:'math', k:['pythagoras','فيثاغورس','pythagorean'], en:'Pythagoras\' theorem: in a right-angled triangle, a² + b² = c², where c is the hypotenuse. Example: 3² + 4² = 9 + 16 = 25 = 5².', ar:'نظرية فيثاغورس: في المثلث القائم الزاوية a² + b² = c² حيث c الوتر. مثال: 3² + 4² = 9 + 16 = 25 = 5².' },
+    { c:'math', k:['fraction','الكسور','how to add fractions'], en:'A fraction a/b means a parts out of b equal parts. To add fractions, first give them a common denominator: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.', ar:'الكسر a/b يعني a أجزاء من b أجزاء متساوية. لجمع الكسور وحّد المقامات أولًا: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.' },
+    { c:'math', k:['probability','الاحتمال'], en:'Probability = favorable outcomes ÷ total equally-likely outcomes, between 0 (impossible) and 1 (certain). A fair coin: P(heads) = 1/2 = 50%. A die: P(rolling a 6) = 1/6 ≈ 16.7%.', ar:'الاحتمال = النتائج المطلوبة ÷ كل النتائج متساوية الإمكان، بين 0 (مستحيل) و1 (مؤكد). عملة عادلة: احتمال الصورة 1/2 = 50%. نرد: احتمال 6 هو 1/6 ≈ 16.7%.' },
+    // --- English grammar ---
+    { c:'grammar', k:['present perfect','المضارع التام'], en:'Present perfect = have/has + past participle. Use it for past actions connected to now, experiences, or unfinished time: "I have visited Cairo twice." "She has just finished." Signal words: ever, never, already, just, since, for.', ar:'المضارع التام = have/has + التصريف الثالث. يستخدم لأفعال ماضية مرتبطة بالحاضر أو خبرات أو زمن لم ينته: "I have visited Cairo twice." كلماته الدالة: ever, never, already, just, since, for.' },
+    { c:'grammar', k:['past simple','الماضي البسيط'], en:'Past simple = verb + -ed (or irregular form: went, saw). Use it for finished actions at a known past time: "I visited Cairo yesterday." Signal words: yesterday, last week, ago, in 2020.', ar:'الماضي البسيط = الفعل + ed (أو صورة شاذة: went, saw). يستخدم لأفعال منتهية في زمن ماضٍ معلوم: "I visited Cairo yesterday." كلماته: yesterday, last week, ago, in 2020.' },
+    { c:'grammar', k:['passive voice','المبني للمجهول','passive'], en:'Passive voice = be + past participle (+ by + doer). Use it when the action/result matters more than who did it: "The bridge was built in 1990." Active: "They built the bridge in 1990."', ar:'المبني للمجهول = be + التصريف الثالث (+ by + الفاعل). يستخدم عندما يهم الفعل أو النتيجة أكثر من الفاعل: "The bridge was built in 1990." مقابل المبني للمعلوم: "They built the bridge in 1990."' },
+    { c:'grammar', k:['a or an','a and an','متى نستخدم an','article a'], en:'Use "a" before a consonant sound (a book, a university — "yoo" sound) and "an" before a vowel sound (an apple, an hour — silent h). It depends on the sound, not the letter.', ar:'نستخدم a قبل صوت ساكن (a book, a university) وan قبل صوت متحرك (an apple, an hour حيث h صامتة). العبرة بالصوت لا بالحرف.' },
+    { c:'grammar', k:['comparative','superlative','المقارنه في الانجليزي','صيغه التفضيل'], en:'Comparative (comparing two): short adjective + -er than (bigger than), long adjective: more … than (more beautiful than). Superlative (the most of all): the + -est (the biggest) or the most … (the most beautiful). Irregular: good → better → best; bad → worse → worst.', ar:'المقارنة بين اثنين: صفة قصيرة + er than (bigger than)، وطويلة: more … than. التفضيل المطلق: the + est (the biggest) أو the most. الشواذ: good → better → best وbad → worse → worst.' },
+    { c:'grammar', k:['present continuous','المضارع المستمر','present progressive'], en:'Present continuous = am/is/are + verb-ing. Use it for actions happening now or around now, and fixed future plans: "I am studying now." "We are meeting tomorrow."', ar:'المضارع المستمر = am/is/are + الفعل ing. يستخدم لما يحدث الآن أو حول الآن ولخطط مستقبلية مؤكدة: "I am studying now." و"We are meeting tomorrow."' },
+    { c:'grammar', k:['will or going to','going to','المستقبل في الانجليزي'], en:'"Going to" = plans decided before speaking or predictions from present evidence: "Look at the clouds — it is going to rain." "Will" = instant decisions, promises, offers: "I will help you."', ar:'going to لخطط مقررة قبل الكلام أو توقعات بدليل حاضر: "Look at the clouds — it is going to rain." وwill لقرارات لحظية ووعود وعروض: "I will help you."' },
+    { c:'grammar', k:['much or many','much and many','الفرق بين much'], en:'"Many" goes with countable plurals (many books, many people). "Much" goes with uncountable nouns (much water, much time). In positive sentences, "a lot of" works for both.', ar:'many مع المعدود الجمع (many books) وmuch مع غير المعدود (much water, much time). وفي الجمل المثبتة a lot of تصلح للاثنين.' },
+    { c:'grammar', k:['since or for','since and for','الفرق بين since'], en:'"Since" + a starting point (since 2020, since Monday). "For" + a duration (for three years, for two hours). Both are common with the present perfect.', ar:'since + نقطة بداية (since 2020) وfor + مدة (for three years). وكلاهما شائع مع المضارع التام.' },
+    { c:'grammar', k:['conditional','if clause','الجمل الشرطيه','zero conditional','first conditional'], en:'Conditionals: Zero (facts): If + present, present — "If you heat ice, it melts." First (real future): If + present, will — "If it rains, we will stay." Second (imaginary): If + past, would — "If I were rich, I would travel."', ar:'الجمل الشرطية: الصفرية (حقائق): If + مضارع، مضارع — "If you heat ice, it melts." الأولى (مستقبل حقيقي): If + مضارع، will. الثانية (خيالية): If + ماضٍ، would — "If I were rich, I would travel."' }
+  ];
+
+  /* capitals: [english name, arabic name, capital EN, capital AR] */
+  var CAPITALS = [
+    ['egypt','مصر','Cairo','القاهرة'],['france','فرنسا','Paris','باريس'],['japan','اليابان','Tokyo','طوكيو'],
+    ['germany','المانيا','Berlin','برلين'],['italy','ايطاليا','Rome','روما'],['spain','اسبانيا','Madrid','مدريد'],
+    ['china','الصين','Beijing','بكين'],['india','الهند','New Delhi','نيودلهي'],['russia','روسيا','Moscow','موسكو'],
+    ['brazil','البرازيل','Brasília','برازيليا'],['canada','كندا','Ottawa','أوتاوا'],['australia','استراليا','Canberra','كانبرا'],
+    ['saudi arabia','السعوديه','Riyadh','الرياض'],['uae','الامارات','Abu Dhabi','أبو ظبي'],
+    ['united arab emirates','الامارات','Abu Dhabi','أبو ظبي'],['qatar','قطر','Doha','الدوحة'],
+    ['kuwait','الكويت','Kuwait City','مدينة الكويت'],['jordan','الاردن','Amman','عمّان'],
+    ['lebanon','لبنان','Beirut','بيروت'],['syria','سوريا','Damascus','دمشق'],['iraq','العراق','Baghdad','بغداد'],
+    ['morocco','المغرب','Rabat','الرباط'],['algeria','الجزائر','Algiers','الجزائر'],['tunisia','تونس','Tunis','تونس'],
+    ['libya','ليبيا','Tripoli','طرابلس'],['sudan','السودان','Khartoum','الخرطوم'],['turkey','تركيا','Ankara','أنقرة'],
+    ['iran','ايران','Tehran','طهران'],['pakistan','باكستان','Islamabad','إسلام آباد'],
+    ['south korea','كوريا الجنوبيه','Seoul','سول'],['indonesia','اندونيسيا','Jakarta','جاكرتا'],
+    ['mexico','المكسيك','Mexico City','مكسيكو سيتي'],['argentina','الارجنتين','Buenos Aires','بوينس آيرس'],
+    ['south africa','جنوب افريقيا','Pretoria (administrative)','بريتوريا (الإدارية)'],
+    ['nigeria','نيجيريا','Abuja','أبوجا'],['kenya','كينيا','Nairobi','نيروبي'],
+    ['united kingdom','بريطانيا','London','لندن'],['england','انجلترا','London','لندن'],
+    ['united states','امريكا','Washington, D.C.','واشنطن العاصمة'],['usa','امريكا','Washington, D.C.','واشنطن العاصمة']
+  ];
+  function capitalAnswer(n, ar) {
+    if (!has(n, ['capital','عاصمه'])) return null;
+    for (var i = 0; i < CAPITALS.length; i++) {
+      var c = CAPITALS[i];
+      if (n.indexOf(norm(c[0])) !== -1 || n.indexOf(norm(c[1])) !== -1)
+        return pick(ar, 'The capital of ' + c[0] + ' is ' + c[2] + '.', 'عاصمة ' + c[1] + ' هي ' + c[3] + '.');
+    }
+    return null;
+  }
+
+  /* ---------------- math ---------------- */
+  function evalArith(expr) {
+    // Tokenizer + shunting-yard-free recursive descent: + - * / ^ ( ) % sqrt
+    var s = String(expr).replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+      .replace(/,/g, '').replace(/\bpi\b/gi, '3.141592653589793').replace(/π/g, '3.141592653589793');
+    var i = 0;
+    function peek() { while (s[i] === ' ') i++; return s[i]; }
+    function parseExpr() { var v = parseTerm(); while (peek() === '+' || peek() === '-') { var op = s[i++]; var r = parseTerm(); v = op === '+' ? v + r : v - r; } return v; }
+    function parseTerm() { var v = parseFactor(); while (peek() === '*' || peek() === '/' || peek() === '%') { var op = s[i++]; var r = parseFactor(); v = op === '*' ? v * r : op === '/' ? v / r : v % r; } return v; }
+    function parseFactor() { var v = parseUnary(); if (peek() === '^') { i++; v = Math.pow(v, parseFactor()); } return v; }
+    function parseUnary() {
+      if (peek() === '-') { i++; return -parseUnary(); }
+      if (peek() === '+') { i++; return parseUnary(); }
+      if (s.slice(i, i + 4).toLowerCase() === 'sqrt') { i += 4; return Math.sqrt(parseUnary()); }
+      if (peek() === '(') { i++; var v = parseExpr(); if (peek() === ')') i++; return v; }
+      var m = /^[0-9]*\.?[0-9]+/.exec(s.slice(i));
+      if (!m) throw new Error('bad token');
+      i += m[0].length; return parseFloat(m[0]);
+    }
+    var v = parseExpr();
+    if (s.slice(i).trim()) throw new Error('trailing');
+    return v;
+  }
+  function mathAnswer(text, n, ar) {
+    var m;
+    // percent of: "15% of 200" / "١٥٪ من ٢٠٠" (digits normalized by caller? handle western)
+    m = /(\d+(?:\.\d+)?)\s*(?:%|٪|percent)\s*(?:of|من)\s*(\d+(?:\.\d+)?)/i.exec(text);
+    if (m) { var p = +m[1], of = +m[2]; return pick(ar, p + '% of ' + fmt(of) + ' = ' + fmt(p / 100 * of) + '.', p + '٪ من ' + fmt(of) + ' = ' + fmt(p / 100 * of) + '.'); }
+    // linear equation ax + b = c  /  x + b = c  /  ax = c
+    m = /(-?\d+(?:\.\d+)?)?\s*x\s*([+-]\s*\d+(?:\.\d+)?)?\s*=\s*(-?\d+(?:\.\d+)?)/i.exec(text);
+    if (m && has(n, ['solve','equation','حل','معادله','x'])) {
+      var a = m[1] === undefined || m[1] === '' ? 1 : +m[1];
+      var b = m[2] ? +m[2].replace(/\s/g, '') : 0, c = +m[3];
+      if (a === 0) return pick(ar, 'No solution: the x term cancels out.', 'لا يوجد حل: حد x يلغي نفسه.');
+      var x = (c - b) / a;
+      return pick(ar,
+        'Solve: ' + fmt(a) + 'x ' + (b >= 0 ? '+ ' : '− ') + fmt(Math.abs(b)) + ' = ' + fmt(c) +
+        ' → ' + fmt(a) + 'x = ' + fmt(c - b) + ' → x = ' + fmt(x) + '.',
+        'الحل: ' + fmt(a) + 'x ' + (b >= 0 ? '+ ' : '− ') + fmt(Math.abs(b)) + ' = ' + fmt(c) +
+        ' ← ' + fmt(a) + 'x = ' + fmt(c - b) + ' ← x = ' + fmt(x) + '.');
+    }
+    // square / cube root in words
+    m = /(?:square root of|sqrt|الجذر التربيعي ل?|جذر)\s*(\d+(?:\.\d+)?)/i.exec(text);
+    if (m) { var root = Math.sqrt(+m[1]), chk = Number.isInteger(root) ? ' (check: ' + fmt(root) + ' × ' + fmt(root) + ' = ' + m[1] + ')' : '';
+      return pick(ar, '√' + m[1] + ' = ' + fmt(root) + '.' + chk, '√' + m[1] + ' = ' + fmt(root) + '.' + chk); }
+    // average of list
+    if (has(n, ['average','mean','المتوسط','متوسط'])) {
+      var nums = (text.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+      if (nums.length >= 2) {
+        var sum = nums.reduce(function (s2, v) { return s2 + v; }, 0);
+        return pick(ar, 'Average = (' + nums.join(' + ') + ') ÷ ' + nums.length + ' = ' + fmt(sum) + ' ÷ ' + nums.length + ' = ' + fmt(sum / nums.length) + '.',
+          'المتوسط = (' + nums.join(' + ') + ') ÷ ' + nums.length + ' = ' + fmt(sum / nums.length) + '.');
+      }
+    }
+    // unit conversion
+    m = /(\d+(?:\.\d+)?)\s*(km|kilometers?|miles?|kg|kilograms?|pounds?|lbs?|celsius|fahrenheit|°c|°f|meters?|feet|ft|cm|inches|inch)\b/i.exec(text);
+    if (m && has(n, ['convert','in ','to ','how many','حوّل','حول','كم'])) {
+      var v = +m[1], u = m[2].toLowerCase(), out = null;
+      if (/^km|kilo/.test(u) && u !== 'kg' && u.indexOf('kilogram') !== 0) out = fmt(v) + ' km = ' + fmt(v * 0.621371) + ' miles';
+      else if (/^mile/.test(u)) out = fmt(v) + ' miles = ' + fmt(v * 1.60934) + ' km';
+      else if (u === 'kg' || u.indexOf('kilogram') === 0) out = fmt(v) + ' kg = ' + fmt(v * 2.20462) + ' lb';
+      else if (/pound|lb/.test(u)) out = fmt(v) + ' lb = ' + fmt(v * 0.453592) + ' kg';
+      else if (u === 'celsius' || u === '°c') out = fmt(v) + '°C = ' + fmt(v * 9 / 5 + 32) + '°F';
+      else if (u === 'fahrenheit' || u === '°f') out = fmt(v) + '°F = ' + fmt((v - 32) * 5 / 9) + '°C';
+      else if (/^meter/.test(u)) out = fmt(v) + ' m = ' + fmt(v * 3.28084) + ' ft';
+      else if (/feet|ft/.test(u)) out = fmt(v) + ' ft = ' + fmt(v * 0.3048) + ' m';
+      else if (u === 'cm') out = fmt(v) + ' cm = ' + fmt(v * 0.393701) + ' inches';
+      else if (/inch/.test(u)) out = fmt(v) + ' inches = ' + fmt(v * 2.54) + ' cm';
+      if (out) return out + '.';
+    }
+    // plain arithmetic expression (must contain an operator and mostly digits)
+    var expr = text.replace(/^(what is|what's|calculate|compute|كم يساوي|احسب|ما ناتج|ناتج)\s*/i, '').replace(/[؟?=]+$/g, '').trim();
+    if (/^[0-9+\-*/^().%\s×÷√a-z]*$/i.test(expr) && /\d/.test(expr) && /[+\-*/^×÷]/.test(expr) &&
+        !/[a-z]/i.test(expr.replace(/sqrt|pi/gi, ''))) {
+      try { return expr.replace(/\s+/g, ' ') + ' = ' + fmt(evalArith(expr.replace(/√/g, 'sqrt'))) + '.'; }
+      catch (e) { /* fall through */ }
+    }
+    return null;
+  }
+
+  /* ---------------- reasoning patterns ---------------- */
+  var ANTONYMS = { hot:'cold', cold:'hot', up:'down', down:'up', big:'small', small:'big', fast:'slow', slow:'fast',
+    day:'night', night:'day', happy:'sad', sad:'happy', good:'bad', bad:'good', open:'closed', closed:'open',
+    حار:'بارد', بارد:'حار', فوق:'تحت', تحت:'فوق', كبير:'صغير', صغير:'كبير', سريع:'بطيء', بطيء:'سريع', نهار:'ليل', ليل:'نهار' };
+  function reasoningAnswer(text, n, ar) {
+    var m;
+    // analogy: "hot is to cold as up is to ?" / "hot : cold :: up : ?"
+    m = /([a-z\u0600-\u06FF]+)\s*(?::|is to|إلى|الى)\s*([a-z\u0600-\u06FF]+)\s*(?:::|as|مثل|كما)\s*([a-z\u0600-\u06FF]+)/i.exec(text);
+    if (m && ANTONYMS[norm(m[1])] === norm(m[2]) && ANTONYMS[norm(m[3])]) {
+      return pick(ar, m[1] + ' : ' + m[2] + ' are opposites, so ' + m[3] + ' : ' + ANTONYMS[norm(m[3])] + '.',
+        m[1] + ' و' + m[2] + ' متضادان، إذن ' + m[3] + ' ضدها ' + ANTONYMS[norm(m[3])] + '.');
+    }
+    // syllogism: "all cats are mammals, whiskers is a cat, is whiskers a mammal?"
+    m = /all\s+([a-z]+?)\s+are\s+([a-z]+)[\s\S]*?\b([a-z]+)\s+is\s+an?\s+([a-z]+)/i.exec(text);
+    if (m && norm(m[4]).replace(/s$/, '') === norm(m[1]).replace(/s$/, '')) {
+      return pick(ar, 'Yes. All ' + m[1] + ' are ' + m[2] + ', and ' + m[3] + ' is one of them, so ' + m[3] + ' must be among the ' + m[2] + '.',
+        'نعم، بالاستنتاج: كل ' + m[1] + ' من ' + m[2] + '، و' + m[3] + ' واحد منها، فلا بد أنه من ' + m[2] + '.');
+    }
+    // transitive comparison: "A is taller than B. B is taller than C. Who is tallest?"
+    var comps = [], re = /([A-Za-z\u0600-\u06FF]+)\s+(?:is\s+)?(taller|older|bigger|faster|stronger|heavier|أطول|أكبر|أسرع|أقوى)\s+(?:than|من)\s+([A-Za-z\u0600-\u06FF]+)/gi, mm;
+    while ((mm = re.exec(text)) !== null) comps.push([mm[1], mm[3]]);
+    if (comps.length >= 2) {
+      var beaten = {}, names = {};
+      comps.forEach(function (p) { beaten[norm(p[1])] = true; names[norm(p[0])] = p[0]; names[norm(p[1])] = p[1]; });
+      var winners = Object.keys(names).filter(function (k) { return !beaten[k]; });
+      if (winners.length === 1) {
+        var chain = comps.map(function (p) { return p[0] + ' > ' + p[1]; }).join(', ');
+        return pick(ar, names[winners[0]] + ' — by transitivity: ' + chain + ', so ' + names[winners[0]] + ' beats everyone in the chain.',
+          names[winners[0]] + ' — بالتعدي: ' + chain + '، فهو يتفوق على الجميع في السلسلة.');
+      }
+    }
+    // numeric sequence: "2, 4, 8, 16, ?" / "what comes next: 3 6 9 12"
+    var seq = (text.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+    if (seq.length >= 3 && has(n, ['next','sequence','التالي','اكمل','أكمل','pattern','نمط'])) {
+      var d = seq[1] - seq[0], arith = seq.every(function (v, i) { return i === 0 || v - seq[i - 1] === d; });
+      if (arith) return pick(ar, 'Next is ' + fmt(seq[seq.length - 1] + d) + ' — each term adds ' + fmt(d) + ' (arithmetic sequence).',
+        'التالي ' + fmt(seq[seq.length - 1] + d) + ' — كل حد يزيد ' + fmt(d) + ' (متتالية حسابية).');
+      if (seq[0] !== 0) {
+        var r = seq[1] / seq[0], geo = seq.every(function (v, i) { return i === 0 || Math.abs(v / seq[i - 1] - r) < 1e-9; });
+        if (geo) return pick(ar, 'Next is ' + fmt(seq[seq.length - 1] * r) + ' — each term multiplies by ' + fmt(r) + ' (geometric sequence).',
+          'التالي ' + fmt(seq[seq.length - 1] * r) + ' — كل حد يُضرب في ' + fmt(r) + ' (متتالية هندسية).');
+      }
+      var diffs = seq.slice(1).map(function (v, i) { return v - seq[i]; });
+      var dd = diffs[1] - diffs[0];
+      if (diffs.every(function (v, i) { return i === 0 || v - diffs[i - 1] === dd; })) {
+        var nxt = seq[seq.length - 1] + diffs[diffs.length - 1] + dd;
+        return pick(ar, 'Next is ' + fmt(nxt) + ' — the gaps grow by ' + fmt(dd) + ' each time (' + diffs.join(', ') + ', ' + fmt(diffs[diffs.length - 1] + dd) + ').',
+          'التالي ' + fmt(nxt) + ' — الفروق تزيد ' + fmt(dd) + ' كل مرة (' + diffs.join('، ') + '، ' + fmt(diffs[diffs.length - 1] + dd) + ').');
+      }
+    }
+    // coin / dice probability
+    if (has(n, ['coin','عمله','عملة']) && has(n, ['probab','chance','احتمال','heads','صوره','كتابة'])) {
+      var flips = /(\d+)\s*(?:times|coins|مرات|عملات)/.exec(text);
+      if (flips && +flips[1] > 1 && +flips[1] <= 20) {
+        var k = +flips[1];
+        return pick(ar, 'Each flip is independent with P(heads)=1/2, so P(all ' + k + ' heads) = (1/2)^' + k + ' = 1/' + fmt(Math.pow(2, k)) + ' ≈ ' + fmt(100 / Math.pow(2, k)) + '%.',
+          'كل رمية مستقلة واحتمال الصورة 1/2، فاحتمال ' + k + ' صورة كلها = (1/2)^' + k + ' = 1/' + fmt(Math.pow(2, k)) + ' ≈ ' + fmt(100 / Math.pow(2, k)) + '٪.');
+      }
+      return pick(ar, 'A fair coin has 2 equally likely outcomes, so P(heads) = 1/2 = 50%. Past flips do not change the next one.',
+        'العملة العادلة لها نتيجتان متساويتا الإمكان، فاحتمال الصورة = 1/2 = 50٪. الرميات السابقة لا تغير التالية.');
+    }
+    // contrapositive: "if it rains, the ground is wet. the ground is not wet..."
+    m = /if\s+(.+?),\s*(?:then\s+)?(.+?)[.?]\s*(?:the\s+)?(.+?)\s+is\s+not\s+(.+?)[.?]/i.exec(text);
+    if (m) return pick(ar, 'By contrapositive: "if A then B" also means "if not B then not A". Since the second part did not happen, the first did not either — assuming the rule always holds.',
+      'بالعكس النقيض: «إذا A فإن B» تعني أيضًا «إذا لم B فلم A». وبما أن الثاني لم يحدث، فالأول لم يحدث — بافتراض أن القاعدة ثابتة دائمًا.');
+    return null;
+  }
+
+  /* ---------------- estimation (Fermi) ---------------- */
+  function estimationAnswer(text, n, ar) {
+    var est = has(n, ['how many','how much','estimate','roughly','approximately','كم عدد','كم مره','تقريبا','تقدير']);
+    if (!est) return null;
+    function out(enSteps, arSteps, enAns, arAns) {
+      return pick(ar,
+        'Estimate (Fermi-style — assumptions stated, so you can adjust them):\n' + enSteps + '\n→ ' + enAns + ' This is an order-of-magnitude estimate, not an exact count.',
+        'تقدير (بأسلوب فيرمي — بافتراضات واضحة يمكنك تعديلها):\n' + arSteps + '\n← ' + arAns + ' هذا تقدير تقريبي لا عدد دقيق.');
+    }
+    if (has(n, ['heartbeat','heart beat','نبضات القلب','نبضه'])) {
+      return out('• Resting heart rate ≈ 70 beats/min\n• Minutes per day = 60 × 24 = 1,440\n• 70 × 1,440 ≈ 100,800',
+        '• نبض القلب وقت الراحة ≈ 70 نبضة/دقيقة\n• دقائق اليوم = 60 × 24 = 1440\n• 70 × 1440 ≈ 100,800',
+        'about 100,000 heartbeats per day (roughly 90k–120k depending on activity).',
+        'حوالي 100 ألف نبضة في اليوم (بين 90 و120 ألفًا حسب النشاط).');
+    }
+    if (has(n, ['seconds in a year','seconds are in a year','ثانيه في السنه','ثواني السنه'])) {
+      return out('• 60 s/min × 60 min/h × 24 h/day × 365 days = 31,536,000',
+        '• 60 × 60 × 24 × 365 = 31,536,000',
+        'about 31.5 million seconds in a year (π × 10⁷ is a handy approximation).',
+        'حوالي 31.5 مليون ثانية في السنة.');
+    }
+    if (has(n, ['breath','انفاس','نفس في اليوم','مره نتنفس'])) {
+      return out('• Breathing rate ≈ 15 breaths/min\n• 15 × 60 × 24 = 21,600',
+        '• معدل التنفس ≈ 15 نفسًا/دقيقة\n• 15 × 60 × 24 = 21,600',
+        'about 20,000 breaths per day.',
+        'حوالي 20 ألف نفس في اليوم.');
+    }
+    if (has(n, ['words in a book','words in an average book','كلمات في كتاب','كلمه في الكتاب'])) {
+      return out('• ≈ 250–300 words per page\n• A typical novel ≈ 300 pages\n• 275 × 300 ≈ 82,500',
+        '• ≈ 250–300 كلمة في الصفحة\n• رواية عادية ≈ 300 صفحة\n• 275 × 300 ≈ 82,500',
+        'roughly 80,000 words in a typical novel (range ~60k–100k).',
+        'حوالي 80 ألف كلمة في الرواية العادية (بين 60 و100 ألف).');
+    }
+    if (has(n, ['steps','خطوات','خطوه في'])) {
+      return out('• Average stride ≈ 0.75 m\n• 1 km ÷ 0.75 m ≈ 1,333 steps\n• 10,000 steps ≈ 7.5 km',
+        '• طول الخطوة ≈ 0.75 متر\n• 1000 ÷ 0.75 ≈ 1333 خطوة في الكيلومتر\n• 10,000 خطوة ≈ 7.5 كم',
+        'about 1,300 steps per kilometre; 10,000 steps ≈ 7–8 km.',
+        'حوالي 1300 خطوة في الكيلومتر؛ و10 آلاف خطوة ≈ 7–8 كم.');
+    }
+    if (has(n, ['piano tuner','ضابط بيانو'])) {
+      return out('• City of ~1,000,000 people, ~2.5 per household → 400,000 households\n• ~1 in 20 households has a piano → 20,000 pianos\n• Tuned once a year; a tuner does ~4/day × 250 days = 1,000/year\n• 20,000 ÷ 1,000 = 20',
+        '• مدينة مليون نسمة، 2.5 فرد/أسرة ← 400 ألف أسرة\n• أسرة من 20 لديها بيانو ← 20 ألف بيانو\n• يُضبط مرة سنويًا؛ الضابط يعمل 4/يوم × 250 يومًا = 1000/سنة\n• 20,000 ÷ 1000 = 20',
+        'roughly 20 piano tuners per million people (classic Fermi problem; 10–40 is a fair range).',
+        'حوالي 20 ضابط بيانو لكل مليون نسمة (مسألة فيرمي الشهيرة؛ والمدى المعقول 10–40).');
+    }
+    if (has(n, ['grains of sand','حبات الرمل','حبه رمل'])) {
+      return out('• A grain ≈ 0.5 mm across → ~8 grains per mm³… in 1 m³ ≈ 8×10⁹ grains\n• Earth\'s beaches/deserts hold on the order of 10¹⁸–10¹⁹ m³ of sand near the surface',
+        '• حبة الرمل ≈ 0.5 مم ← نحو 8×10⁹ حبة في المتر المكعب\n• رمال الشواطئ والصحاري قرب السطح بترتيب 10¹⁸–10¹⁹ م³',
+        'on the order of 10²⁷–10²⁸ grains — far more than the ~10²² stars in the observable universe, but this is very rough.',
+        'بترتيب 10²⁷–10²⁸ حبة — أكثر بكثير من نجوم الكون المرصود (~10²²)، لكنه تقدير خشن جدًا.');
+    }
+    // Generic Fermi scaffold for any other "how many…" question.
+    return pick(ar,
+      'I don\'t have an exact figure for that, but here is how to estimate it (Fermi method):\n' +
+      '1. Break it into pieces you can guess: total = (how many groups) × (how many per group).\n' +
+      '2. Round each guess to one significant figure — errors partly cancel.\n' +
+      '3. Multiply, then sanity-check the order of magnitude against something you know.\n' +
+      'Give me one or two of those numbers (e.g. population, size, rate) and I\'ll compute a concrete estimate.' + linkBlock(text, ar),
+      'لا أملك رقمًا دقيقًا، لكن هكذا نقدّره (طريقة فيرمي):\n' +
+      '1. قسّمه إلى أجزاء يمكن تخمينها: المجموع = (عدد المجموعات) × (العدد في كل مجموعة).\n' +
+      '2. قرّب كل تخمين لرقم معنوي واحد — الأخطاء تلغي بعضها جزئيًا.\n' +
+      '3. اضرب، ثم تحقق من رتبة الحجم بمقارنتها بشيء تعرفه.\n' +
+      'أعطني رقمًا أو رقمين من هذه (السكان، الحجم، المعدل) وأحسب لك تقديرًا محددًا.' + linkBlock(text, ar));
+  }
+
+  /* ---------------- honest uncertainty ---------------- */
+  function uncertaintyAnswer(text, n, ar) {
+    var live = has(n, ['today','now','current','latest','price of','weather','news','score','stock','exchange rate',
+      'اليوم','الان','الآن','سعر','الطقس','اخبار','أخبار','نتيجه المباراه','سعر الدولار','سعر الذهب']);
+    var future = has(n, ['will i','predict','future','tomorrow','next year','who will win','هل سأنجح','المستقبل','غدا','غدًا','من سيفوز','توقع']);
+    var personal = has(n, ['phone number of','address of','password','رقم هاتف','عنوان منزل','كلمه سر','كلمة سر']);
+    if (personal) return pick(ar,
+      'I can\'t provide private personal data like phone numbers, home addresses or passwords — and I don\'t have access to them. If it\'s a public business or official contact, its official website is the reliable source.' + linkBlock(text, ar),
+      'لا أستطيع تقديم بيانات شخصية خاصة كأرقام الهواتف أو عناوين المنازل أو كلمات السر — ولا أملك الوصول إليها. إن كان جهة رسمية أو نشاطًا تجاريًا عامًا فموقعه الرسمي هو المصدر الموثوق.' + linkBlock(text, ar));
+    if (live) return pick(ar,
+      'That depends on live, up-to-date data (today\'s prices/weather/news), which I can\'t fetch in this offline mode — guessing would risk giving you a wrong number. Check a current source here:' + linkBlock(text, ar),
+      'هذا يعتمد على بيانات حية محدثة (أسعار/طقس/أخبار اليوم) لا أستطيع جلبها في هذا الوضع دون اتصال — والتخمين قد يعطيك رقمًا خاطئًا. تحقق من مصدر حديث هنا:' + linkBlock(text, ar));
+    if (future) return pick(ar,
+      'Honestly, nobody can know that for certain — the future depends on choices and events that haven\'t happened. What I can do: list the factors that matter, the base rates from similar situations, and what would raise or lower the chances. Tell me the situation and I\'ll reason through it with you.',
+      'بصراحة، لا أحد يعرف ذلك بيقين — المستقبل يتوقف على قرارات وأحداث لم تقع بعد. ما أستطيعه: حصر العوامل المؤثرة والمعدلات المعتادة في مواقف مشابهة وما يرفع الاحتمال أو يخفضه. احكِ لي الموقف وأفكر معك فيه.');
+    return null;
+  }
+
+  /* ---------------- decomposition + main handle ---------------- */
+  var NON_QUESTION = /^(open|close|play|stop|remind|send|call|افتح|اغلق|شغل|اوقف|ذكرني|ابعت|اتصل|hello|hi|hey|سلام|اهلا|أهلا|مرحبا)\b/i;
+  function isQuestion(text, n) {
+    return /[؟?]/.test(text) || /^(what|why|how|when|where|who|which|is|are|can|do|does|did|will|would|explain|define|describe|tell me|solve|calculate|compare|difference)\b/i.test(text.trim()) ||
+      /^(ما|ماذا|لماذا|كيف|متى|اين|أين|من|هل|كم|اشرح|عرّف|عرف|قارن|الفرق|حل|احسب)/.test(text.trim()) ||
+      has(n, ['capital','عاصمه','next','التالي']);
+  }
+
+  function answerOne(text) {
+    var ar = isAr(text), n = norm(text), i, best = null, bestScore = 0;
+    var a = uncertaintyAnswer(text, n, ar); if (a) return a;
+    a = reasoningAnswer(text, n, ar); if (a) return a;
+    a = mathAnswer(text, n, ar); if (a) return a;
+    a = capitalAnswer(n, ar); if (a) return a;
+    for (i = 0; i < KB.length; i++) {
+      var score = 0;
+      for (var j = 0; j < KB[i].k.length; j++) {
+        var kw = norm(KB[i].k[j]);
+        if (kw && n.indexOf(kw) !== -1) score += kw.length; // longer phrase = more specific
+      }
+      if (score > bestScore) { bestScore = score; best = KB[i]; }
+    }
+    if (best && bestScore >= 3) return ar ? best.ar : best.en;
+    a = estimationAnswer(text, n, ar); if (a) return a;
+    return null;
+  }
+
+  function fallback(text, ar) {
+    // Explain the shape of an answer + honest limits + search suggestion.
+    var why = has(norm(text), ['why','لماذا','ليه']);
+    var how = has(norm(text), ['how','كيف','ازاي','إزاي']);
+    var frame = why
+      ? pick(ar, 'A good "why" answer needs the mechanism: what causes it, through what steps, and what evidence supports it.',
+             'إجابة «لماذا» الجيدة تحتاج الآلية: ما السبب، وبأي خطوات، وما الدليل.')
+      : how
+      ? pick(ar, 'A good "how" answer breaks it into ordered steps, each with its purpose and what can go wrong.',
+             'إجابة «كيف» الجيدة تقسم الأمر إلى خطوات مرتبة، لكل خطوة هدفها وما قد يخطئ فيها.')
+      : pick(ar, 'Breaking it down: identify what exactly is being asked, the key terms, and what fact or rule would settle it.',
+             'بتفكيك السؤال: حدد المطلوب بالضبط والمصطلحات الأساسية والحقيقة أو القاعدة التي تحسمه.');
+    return pick(ar,
+      'I don\'t know this one reliably, and I won\'t invent an answer. ' + frame +
+      '\nWhat would settle it: a trustworthy source on "' + cleanQuery(text) + '". Start here:' + linkBlock(text, ar) +
+      '\nOr rephrase with more detail (context, subject, level) and I\'ll reason it through step by step.',
+      'لا أعرف هذا بيقين، ولن أخترع إجابة. ' + frame +
+      '\nما يحسمه: مصدر موثوق عن «' + cleanQuery(text) + '». ابدأ من هنا:' + linkBlock(text, ar) +
+      '\nأو أعد صياغته بتفاصيل أكثر (السياق، المادة، المستوى) وأفكر معك خطوة بخطوة.');
+  }
+
+  function handle(text) {
+    if (text == null) return null;
+    var t = String(text).trim();
+    if (!t) return null;
+    var ar = isAr(t), n = norm(t);
+    if (NON_QUESTION.test(t) && !/[؟?]/.test(t)) return null; // other modules' job
+    if (!isQuestion(t, n) && t.split(/\s+/).length < 3) return null;
+
+    // Decomposition: several questions in one message → answer each part.
+    var parts = t.split(/[؟?]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 2; });
+    if (parts.length >= 2) {
+      var answered = parts.map(function (p, idx) {
+        var a = answerOne(p);
+        return (idx + 1) + ') ' + (a || fallback(p, isAr(p)));
+      });
+      return answered.join('\n\n');
+    }
+    // "X and Y" compound (only when both halves look answerable, to avoid
+    // splitting ordinary phrases like "salt and pepper").
+    var halves = t.split(/\s+(?:and|و)\s+/i);
+    if (halves.length === 2 && halves[0].split(/\s+/).length >= 3 && halves[1].split(/\s+/).length >= 3) {
+      var a1 = answerOne(halves[0]), a2 = answerOne(halves[1]);
+      if (a1 && a2) return '1) ' + a1 + '\n\n2) ' + a2;
+    }
+    return answerOne(t) || fallback(t, ar);
+  }
+
+  var api = {
+    handle: handle,
+    searchLinks: searchLinks,
+    fetchWikipedia: fetchWikipedia,
+    searchWeb: fetchWikipedia,
+    knowledgeSize: KB.length + CAPITALS.length,
+    version: 'final5-1.0'
+  };
+  global.X0Unknown = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* X0_FINAL5_V2: our model + Nod + n8n, tasks + unknown, PWA app */
+(function(){try{
+ const K=[["معمارية X0 النهائية","المخ: نموذجنا المدمج X0-unified 1.5B. الجسم: وكيل Nod للتخطيط والذاكرة. المحرك: n8n لتنفيذ سير العمل. النموذج الخارجي القديم اتشال خالص ومش جزء من X0."],
+ ["تنفيذ مهام فعلية","أقدر أنفذ: مهام وتذكيرات ومؤقتات وخطط وحساب وتحويل وتلخيص وترجمة وكود يشتغل وبناء موقع وتنزيل ملفات وبحث."],
+ ["إجابة المجهول","لو سؤال جديد: أفككه، أستنتج، أبحث في معرفتي، أقدّر بافتراضات واضحة، وأدي روابط بحث، ومش هخترع إجابة."],
+ ["التطبيق","X0 تطبيق PWA قابل للتثبيت من الرابط، والتسليم النهائي بعد خمس أيام من 10 ديسمبر 2026."]];
+ K.forEach(k=>{if(!S.know.some(x=>x[0]===k[0]))S.know.push(k)});
+ const M="معماريتي: نموذجنا المدمج + Nod + n8n، من غير النموذج الخارجي القديم خالص.";
+ if(!S.mems.includes(M))S.mems.push(M); save();
+ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const _reply0=reply;
+ reply=function(q){
+   try{const t=window.X0Tasks&&X0Tasks.handle(q); if(t&&!/^لم أفهم/.test(t)) return t;}catch(e){}
+   let a=null; try{a=_reply0(q)}catch(e){}
+   const weak=!a||/مش عارف إجابة ده|مفيش معلومة مؤكدة/.test(a);
+   if(weak){try{const u=window.X0Unknown&&X0Unknown.handle(q); if(u) return u;}catch(e){}}
+   return a;
+ };
+ window.X0Final5={version:"X0_FINAL5_V2",architecture:"model+Nod+n8n",externalModel:false};
+}catch(e){}})();
+
 </script></body></html>
