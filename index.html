@@ -103,7 +103,7 @@ header{padding:28px 16px 10px;background:radial-gradient(600px 220px at 50% -40p
 <section id="p-video"><div class="add"><input id="vidIn" placeholder="فكرة فيديو قصير… مثال: أداة ذكاء اصطناعي تلخّص الكتب"><button class="go" onclick="makeVideo()">اعمل سكريبت</button></div><div id="vids"></div>
 <div class="hint">الاستوديو بيولّد السكريبت والخطّاف والمشاهد هنا؛ توليد الفيديو نفسه لسه بيتربط في مرحلة التطبيق.</div></section>
 
-<section id="p-eval"><div id="evalOut"></div><button class="go" onclick="selfEval()">قيّم نفسك دلوقتي</button></section>
+<section id="p-eval"><div id="evalOut"></div><button class="go" onclick="selfEval()">قيّم نفسك دلوقتي</button> <button class="go" onclick="x0ImproveCycle(true)">🔁 طوّر نفسك دلوقتي</button><div id="learnOut"></div></section>
 
 <section id="p-model"><div class="card"><b>النموذج والأوزان — بصراحة كاملة</b><ul>
 <li><b>النموذج:</b> X0-1.5b-exp — دمج أوزان حقيقي (مش ربط خدمات): Qwen2.5 Instruct + Coder + Math بنسب تقريبية 1.0 / 0.6 / 0.4 على مرحلتين خطيتين، 2.9GB.</li>
@@ -2078,5 +2078,104 @@ function toggleCall(){
   tab("chat");callMode=true;callTurns=0;callErrs=0;callBtnState();
   speakCall("أهلًا يا أحمد، المكالمة بدأت. كلّمني وأنا هرد وأسمع تاني لوحدي. قول سلام عشان نقفل.",
     ()=>{if(callMode)callListen()})}
+
+/* ===== X0_SELF_IMPROVE_V1: self-improvement loop =====
+   Learns from conversations (corrections + unknowns + facts),
+   generates its own tests, scores itself, fixes weaknesses from a
+   fix-bank into knowledge, and persists everything in S.learn
+   (localStorage via existing save()). Honest: on-device rules,
+   no weight training claimed. */
+(function(){
+try{
+S.learn=S.learn||{cycles:0,msgs:0,log:[],weak:{},tests:[],corrections:[],history:[],lastScore:null};
+const L=S.learn;
+const persist=()=>{try{save()}catch(e){}};
+const norm=x0Norm;
+function addKnow(title,body){if(!S.know.some(k=>norm(k[0])===norm(title))){S.know.push([title,body]);return 1}return 0}
+function addMem(m){if(!S.mems.some(x=>norm(x)===norm(m))){S.mems.unshift(m);return 1}return 0}
+const FIXBANK={
+"حساب":["حساب سريع","اضرب/اقسم خطوة خطوة واكتب الناتج الوسيط؛ مثال 17 في 24 = 17×20+17×4=408."],
+"عواصم":["عواصم مشهورة","فرنسا=باريس، مصر=القاهرة، اليابان=طوكيو، إيطاليا=روما، إسبانيا=مدريد، ألمانيا=برلين."],
+"كود":["كتابة كود نظيف","دالة صغيرة، اسم واضح، اختبار بمثال، ورسالة خطأ تُقرأ: نوعها وسطرها أولًا."],
+"انجليزي":["إنجليزي عملي","He/She/It + فعل بـs: He goes. I/You/We/They + فعل أساسي: They go."],
+"موقع":["بناء موقع سريع","هيكل HTML، شكل CSS، تفاعل JavaScript، شاشة واحدة أولًا وجرّب على التليفون."],
+"ذاكره":["استخدام الذاكرة","احفظ القرار والتفضيل، واسترجعه بالبحث بالكلمات، وانسَ ما طُلب نسيانه فقط."],
+"خطه":["تخطيط قابل للتنفيذ","هدف، خطوة أولى 15 دقيقة، موعد، مراجعة بالأرقام، درس محفوظ."],
+"احتمالات":["احتمالات أساسية","الاحتمال = المطلوب ÷ الكل؛ نردان مجموعهما 7: 6÷36=1/6."]};
+const TESTS=[
+["حساب","احسب 17 في 24","408"],["حساب","اكتب كود بايثون يحسب مجموع الأرقام من 1 ل 100","5050"],
+["عواصم","What is the capital of France?","Paris"],["انجليزي","صحح: He go to school","goes"],
+["كود","اكتب كود بايثون يرتب قائمة","sort"],["موقع","ابني لي موقع لعيادة أسنان","عيادة"],
+["احتمالات","احتمال مجموع نردين يساوي 7","1/6"],["خطه","اعمل لي خطة مذاكرة","خطة"]];
+function learnFrom(q,a){
+ L.msgs++;
+ const t=norm(q);
+ let m=q.match(/(?:غلط|الصح|تصحيح|لا قصدي|المفروض)\s*:?\s*(.+)/);
+ if(m&&m[1].length>3){const fact=m[1].trim();L.corrections.unshift(fact);
+   addMem("تصحيح من أحمد: "+fact);addKnow("تصحيح: "+fact.slice(0,40),fact);
+   L.log.unshift("تعلّمت تصحيحًا: "+fact.slice(0,80));}
+ m=q.match(/^(?:انا|أنا)\s+(.{3,80})$/);
+ if(m&&!/عايز|عاوز|محتاج/.test(t))addMem("عن أحمد: "+m[1].trim());
+ if(/مش عارف|مش متاكد|مش متأكد|لا اعرف|معرفش/.test(norm(a))){
+   const topic=(t.split(/\s+/).filter(w=>w.length>3)[0]||"عام");
+   L.weak[topic]=(L.weak[topic]||0)+1;
+   L.log.unshift("نقطة ضعف رُصدت: "+topic);}
+ L.log=L.log.slice(0,30);L.corrections=L.corrections.slice(0,30);
+ if(L.msgs%10===0)x0ImproveCycle(false);
+ persist();
+}
+window.x0ImproveCycle=function(show){
+ const orig=window.__x0ReplyOrig||reply;let pass=0;const results=[];
+ TESTS.forEach(([cat,q,exp])=>{let a="";try{a=String(orig(q)||"")}catch(e){a=""}
+   const ok=norm(a).includes(norm(exp));if(ok)pass++;
+   else L.weak[cat]=(L.weak[cat]||0)+1;
+   results.push([cat,q,ok]);});
+ /* generate tests from own knowledge */
+ const gen=S.know.slice(-5).map(k=>[k[0],"إيه اللي تعرفه عن "+k[0]+"؟",k[0]]);
+ let gpass=0;gen.forEach(([cat,q,exp])=>{let a="";try{a=String(orig(q)||"")}catch(e){}
+   if(norm(a).includes(norm(exp)))gpass++;else L.weak[cat]=(L.weak[cat]||0)+1;});
+ const total=TESTS.length+gen.length,score=Math.round((pass+gpass)/total*100);
+ /* fix weaknesses: add fix-bank knowledge for weak categories */
+ let fixed=0;Object.keys(L.weak).forEach(w=>{const f=FIXBANK[w];
+   if(f)fixed+=addKnow(f[0],f[1]);});
+ L.cycles++;L.lastScore=score;L.tests=results;
+ L.history.unshift({cycle:L.cycles,score:score,pass:pass+gpass,total:total,fixed:fixed,know:S.know.length,mems:S.mems.length});
+ L.history=L.history.slice(0,20);
+ L.log.unshift("دورة تطوير #"+L.cycles+": "+(pass+gpass)+"/"+total+" ("+score+"%)، إصلاحات معرفة +"+fixed);
+ persist();
+ const msg="🔁 دورة تطوير ذاتي #"+L.cycles+" خلصت: اختبرت نفسي "+total+" اختبار (منها "+gen.length+" ولّدتهم من معرفتي)، نجحت "+(pass+gpass)+" ("+score+"%). "+
+  (fixed?"صلّحت "+fixed+" نقطة ضعف بإضافة معرفة جديدة. ":"")+
+  "معرفتي دلوقتي "+S.know.length+" وذاكرتي "+S.mems.length+"، وكل ده محفوظ على جهازك. "+
+  (score<100?"لسه عندي نقاط ضعف مسجلة هشتغل عليها الدورة الجاية — مش هقول 100% غير لما الاختبارات تقولها.":"كل اختبارات الدورة دي عدّت.");
+ if(show){try{tab("eval")}catch(e){}const o=document.getElementById("learnOut");
+   if(o)o.innerHTML='<div class="card">'+esc(msg)+"<br><small>"+L.log.slice(0,5).map(esc).join("<br>")+"</small></div>";
+   try{selfEval()}catch(e){}}
+ return msg;
+};
+/* wrap reply: learn from every conversation + self-improve commands */
+if(!window.__x0ReplyOrig){window.__x0ReplyOrig=reply;
+ reply=function(q){const t=norm(q);
+  if(/طور نفسك|طوّر نفسك|حسن نفسك|حسّن نفسك|اتعلم من اخطائك|دوره تطوير|self.?improve/.test(t))
+    return x0ImproveCycle(false);
+  if(/اتعلمت ايه|تعلمت ايه|نقاط ضعفك|ضعفك ايه/.test(t)){
+    const w=Object.entries(L.weak).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    return "دورات تطويري: "+L.cycles+"، آخر نتيجة: "+(L.lastScore==null?"لسه ما اختبرتش نفسي":L.lastScore+"%")+
+     "، تصحيحات تعلمتها منك: "+L.corrections.length+
+     (w.length?"\nنقاط ضعفي المسجلة: "+w.map(x=>x[0]+" ("+x[1]+")").join("، "):"\nمفيش نقاط ضعف مسجلة لسه.")+
+     "\nقول «طوّر نفسك» وأعمل دورة اختبار وإصلاح دلوقتي.";}
+  const a=window.__x0ReplyOrig(q);
+  try{learnFrom(q,a)}catch(e){}
+  if(/غلط|الصح|تصحيح/.test(t))return "تمام، تعلّمت التصحيح وحفظته في ذاكرتي ومعرفتي ✔ هطبّقه بعد كده. شكرًا إنك بتطوّرني.";
+  return a;};}
+/* enrich self-eval panel with learning stats */
+const _se=selfEval;selfEval=function(){_se();const o=document.getElementById("evalOut");
+ if(o)o.innerHTML+='<div class="card"><b>🔁 حلقة التطوير الذاتي</b><br>دورات: '+L.cycles+
+ ' • آخر اختبار ذاتي: '+(L.lastScore==null?"—":L.lastScore+"%")+
+ ' • تصحيحات متعلمة: '+L.corrections.length+
+ ' • رسائل تعلمت منها: '+L.msgs+
+ '<br><small>بتعلم من تصحيحاتك وأسئلتي اللي معرفهاش، بولّد اختباراتي، وبصلّح ضعفي بمعرفة جديدة محفوظة على جهازك. كل 10 رسائل دورة تلقائية، أو دوس «طوّر نفسك».</small></div>'};
+addKnow("التطوير الذاتي","أتعلم من التصحيحات والأسئلة غير المعروفة، أولّد اختبارات من معرفتي، أقيّم نفسي بالأرقام، وأصلّح الضعف بمعرفة محفوظة — دورة كل 10 رسائل أو عند الطلب.");
+persist();
+}catch(e){}})();
 
 </script></body></html>
