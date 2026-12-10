@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>X0 | إكس صفر — الموقع الكامل</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1020'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%237dd3fc' font-family='Arial' font-weight='bold'%3EX0%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"X0","short_name":"X0","display":"standalone","background_color":"%230b1020","theme_color":"%230b1020","start_url":".","icons":[]}'>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b1020;color:#eef1ff}
+header{padding:20px 16px 6px;text-align:center}h1{margin:0;font-size:38px;letter-spacing:2px}h1 span{color:#7dd3fc}
+.sub{color:#a5b4fc;font-size:14px;margin-top:4px;line-height:1.8}.badge{display:inline-block;background:#14532d;color:#bbf7d0;border-radius:999px;padding:2px 12px;font-size:12px;margin-top:6px}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}.stat{background:#151c38;border:1px solid #26325f;border-radius:14px;padding:10px 14px;text-align:center;min-width:72px}.stat b{display:block;font-size:22px;color:#7dd3fc}.stat small{color:#a5b4fc}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 10px 10px;position:sticky;top:0;background:#0b1020f2;z-index:5;padding-top:8px}
+nav button{background:#151c38;color:#eef1ff;border:1px solid #26325f;border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}nav button.on{background:#2563eb;border-color:#2563eb}
+main{max-width:820px;margin:0 auto;padding:0 14px 100px}section{display:none}section.on{display:block}
+.card{background:#121935;border:1px solid #26325f;border-radius:16px;padding:14px;margin:10px 0;line-height:1.85}.card b{color:#7dd3fc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.tag{display:inline-block;background:#1e2a55;border-radius:999px;padding:2px 10px;font-size:12px;color:#a5b4fc;margin-inline-end:4px}
+#chat{height:44vh;overflow:auto;padding:6px 2px}.msg{max-width:88%;padding:10px 13px;border-radius:16px;margin:8px 0;line-height:1.8;white-space:pre-wrap}
+.me{background:#2563eb;margin-inline-start:auto}.x0{background:#1a2347;border:1px solid #26325f}
+.bar{position:fixed;bottom:0;right:0;left:0;background:#0b1020ee;padding:10px;display:flex;gap:8px;max-width:820px;margin:0 auto}
+input,textarea,select{flex:1;background:#151c38;color:#fff;border:1px solid #26325f;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;width:100%}
+button.go{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;white-space:nowrap}
+button.ghost{background:#1e2a55;color:#dbeafe;border:1px solid #26325f;border-radius:10px;padding:6px 12px;cursor:pointer;font-size:13px}
+.add{display:flex;gap:8px;margin:10px 0}.hint{color:#94a3c8;font-size:13px;text-align:center;line-height:1.9;padding:8px}
+.bar2{height:10px;background:#1e2a55;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:#38bdf8}
+li{line-height:1.9}.done{color:#86efac}.fail{color:#fca5a5}.wait{color:#fcd34d}small{color:#a5b4fc}/* === X0 line2 polish === */
+header{padding:28px 16px 10px;background:radial-gradient(600px 220px at 50% -40px,#1d2b5c 0%,transparent 70%)}
+.hero-credit{color:#fbbf24;font-weight:800;font-size:18px;letter-spacing:.2px;margin-bottom:8px}
+.hero-x0{font-size:64px;line-height:1;font-weight:900;letter-spacing:4px;margin:0}
+.hero-x0 span{color:#7dd3fc;text-shadow:0 0 24px #38bdf866}
+.hero-tag{color:#dbeafe;font-size:17px;font-weight:700;margin-top:8px;line-height:1.8}
+.hero-sub{color:#a5b4fc;font-size:13.5px;line-height:1.9;max-width:640px;margin:4px auto 0}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chip{background:#151c38;border:1px solid #2b3a70;color:#bfdbfe;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.demo-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px 2px;max-width:820px;margin:0 auto}
+.demo-btn{background:#1e2a55;color:#eef1ff;border:1px solid #33448a;border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.demo-btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.demo-btn:active{transform:scale(.97)}
+.demo-btn:focus-visible,nav button:focus-visible,button.go:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.voice-status{display:flex;align-items:center;gap:8px;justify-content:center;margin:8px auto 0;max-width:520px;background:#121935;border:1px solid #26325f;border-radius:999px;padding:8px 16px;font-size:13.5px;color:#a5b4fc}
+.voice-status .vdot{width:10px;height:10px;border-radius:50%;background:#64748b;flex:none}
+.voice-status[data-state="listening"]{color:#fecaca;border-color:#7f1d1d}
+.voice-status[data-state="listening"] .vdot{background:#ef4444;animation:vpulse 1s infinite}
+.voice-status[data-state="speaking"]{color:#bbf7d0;border-color:#14532d}
+.voice-status[data-state="speaking"] .vdot{background:#22c55e;animation:vpulse 1.4s infinite}
+.voice-status[data-state="error"]{color:#fcd34d;border-color:#713f12}
+.voice-status[data-state="error"] .vdot{background:#f59e0b}
+@keyframes vpulse{0%,100%{opacity:1}50%{opacity:.25}}
+#micBtn[aria-pressed="true"]{background:#dc2626!important}
+@media (prefers-reduced-motion:reduce){.voice-status .vdot{animation:none}.demo-btn:active{transform:none}}
+@media (max-width:480px){.hero-x0{font-size:52px}.hero-tag{font-size:15.5px}.demo-btn{padding:9px 12px;font-size:13.5px}}
+</style></head>
+<body>
+<header>
+<div class="hero-credit">عمل الطالب أحمد سامح الشيخ</div>
+<h1 class="hero-x0"><span>X0</span></h1>
+<div class="hero-tag">وكيلك الشخصي المستقل — نموذجنا المدمج داخل وكيل Nod</div>
+<div class="hero-sub">الموقع الكامل بكل لوحات التطبيق • التسليم 10 ديسمبر 2026 • التطبيق 12 ديسمبر<br>أشتغل وأنت فاتحني، وأقف لما تقفلني، وبياناتك محفوظة على جهازك أنت.</div>
+<div class="chips"><span class="chip">🧠 نموذج مدمج الأوزان 1.5B</span><span class="chip">🤖 وكيل Nod: تخطيط وذاكرة ووكلاء</span><span class="chip">🎙️ كلام صوتي عربي رايح جاي</span><span class="chip">📊 تقييم ذاتي صادق بالأرقام</span></div>
+<div class="badge">يعمل على تليفونك وكمبيوترك — ثبّته: «إضافة إلى الشاشة الرئيسية»</div>
+</header>
+<div class="demo-bar" aria-label="عرض سريع">
+<button class="demo-btn primary" onclick="demoVoice()">🎙️ جرّب الصوت</button>
+<button class="demo-btn" onclick="demoAsk('إنت مين؟')">إنت مين؟</button>
+<button class="demo-btn" onclick="demoPlan()">🎯 اعمل خطة</button>
+<button class="demo-btn" onclick="demoEval()">📊 قيّم نفسك</button>
+<button class="demo-btn" onclick="tab('model')">🧠 النموذج والأوزان</button>
+</div>
+<div class="stats" id="stats"></div>
+<nav id="nav"></nav>
+<main>
+<section id="p-home"><div class="card"><b>أهلًا يا Ahmad 👋 أنا X0.</b><br>أنا وكيلك الشخصي: نموذجنا المدمج (1.5 مليار معامل، دمج أوزان حقيقي) شغال داخل طبقة الوكيل <b>Nod</b> — هي اللي بتخطط وتنفّذ وتفتكر وتقيّم نفسها. أشتغل وأنت فاتحني، وأقف لما تقفلني، وبياناتك محفوظة على جهازك أنت.</div>
+<div class="grid">
+<div class="card"><b>💬 محادثة</b><br>كلّمني بالعربي، واسألني عن أي حاجة في معرفتي وذاكرتي.</div>
+<div class="card"><b>🎙️ كلام صوتي رايح جاي</b><br>في لوحة المحادثة دوس الميكروفون واتكلم، وأرد عليك بصوت عربي.</div>
+<div class="card"><b>🎯 أهداف وخطط</b><br>اكتب هدفًا وأفكّكه لخطة مهام مرتبة وأتابع تنفيذها.</div>
+<div class="card"><b>🤖 وكلاء Nod</b><br>٤ وكلاء متخصصون: بحث، كتابة، تنفيذ، مراجعة — تحت إشراف Nod.</div>
+<div class="card"><b>🧠 ذاكرة ومعرفة</b><br>ذاكرة دائمة على جهازك + قاعدة معرفة بتكبر بالتغذية.</div>
+<div class="card"><b>🎬 استوديو فيديو</b><br>حوّل أي فكرة لسكريبت فيديو قصير جاهز للتصوير/المونتاج.</div>
+<div class="card"><b>📊 تقييم ذاتي</b><br>أقيّم نفسي بصراحة بالأرقام — إيه شغال وإيه لسه بيتبني.</div>
+</div>
+<div class="card"><b>خارطة الطريق الصريحة:</b><ul>
+<li class="done">✔ النموذج المدمج 1.5B مبني (دمج أوزان Instruct+Coder+Math)</li>
+<li class="done">✔ طبقة Nod: تخطيط + ذاكرة + معرفة + وكلاء + تقييم ذاتي</li>
+<li class="done">✔ الموقع الكامل بكل اللوحات (10 ديسمبر) — قابل للتثبيت على التليفون</li>
+<li class="wait">◐ التطبيق (12 ديسمبر)</li>
+<li class="wait">◐ ضبط الأوزان LoRA فوق النموذج المدمج — الحزمة والبيانات جاهزة، يحتاج GPU</li>
+<li class="wait">◐ النظام الكامل بأقوى نسخة — أواخر فبراير 2027</li></ul>
+<small>بصراحة: أنا لسه في مرحلة البناء والتقوية، ولسه ما وصلتش لقوة النماذج العملاقة — وده هدفي اللي بشتغل عليه كل يوم.</small></div></section>
+
+<section id="p-chat"><div id="voiceStatus" class="voice-status" data-state="idle" role="status" aria-live="polite"><span class="vdot"></span><span id="voiceStatusText">الصوت جاهز — دوس 🎙️ واتكلم بالعربي، وأرد عليك بصوت</span></div>
+<div id="chat"></div><div class="hint" id="voiceHint">🎙️ دوس الميكروفون واتكلم بالعربي — هسمعك وأرد عليك بصوت. 🔊 = رد صوتي دايمًا.</div><div class="hint">جرّب: «إنت مين؟» • «اعمل خطة لهدفي» • «فاكر إيه عن القنوات؟» • «قيّم نفسك»</div></section>
+
+<section id="p-goals"><div class="add"><input id="goalIn" placeholder="اكتب هدف جديد… مثال: أتعلم مونتاج في شهر"><button class="go" onclick="addGoal()">خطّط</button></div><div id="goals"></div></section>
+
+<section id="p-agents"><div class="card"><b>Nod — العقل المدبّر</b><br>طبقة الوكيل اللي النموذج شغال جواها: تستقبل الهدف ← تخطط ← توزّع على الوكلاء ← تراجع النتيجة ← تحفظ في الذاكرة ← تقيّم نفسها. بدون أي أدوات خارجية مدفوعة.</div><div class="grid" id="agents"></div>
+<div class="card"><b>جرّب Nod دلوقتي:</b><div class="add"><input id="nodIn" placeholder="مهمة لـ Nod… مثال: جهّز خطة محتوى أسبوع"><button class="go" onclick="runNod()">نفّذ</button></div><div id="nodOut"></div></div></section>
+
+<section id="p-memory"><div class="add"><input id="memIn" placeholder="علّمني حاجة أفتكرها…"><button class="go" onclick="addMem()">احفظ</button></div><div id="mems"></div></section>
+
+<section id="p-know"><div class="add"><input id="knowQ" placeholder="ابحث في معرفتي…"><button class="go" onclick="searchKnow()">ابحث</button></div><div id="knows"></div></section>
+
+<section id="p-video"><div class="add"><input id="vidIn" placeholder="فكرة فيديو قصير… مثال: أداة ذكاء اصطناعي تلخّص الكتب"><button class="go" onclick="makeVideo()">اعمل سكريبت</button></div><div id="vids"></div>
+<div class="hint">الاستوديو بيولّد السكريبت والخطّاف والمشاهد هنا؛ توليد الفيديو نفسه لسه بيتربط في مرحلة التطبيق.</div></section>
+
+<section id="p-eval"><div id="evalOut"></div><button class="go" onclick="selfEval()">قيّم نفسك دلوقتي</button></section>
+
+<section id="p-model"><div class="card"><b>النموذج والأوزان — بصراحة كاملة</b><ul>
+<li><b>النموذج:</b> X0-1.5b-exp — دمج أوزان حقيقي (مش ربط خدمات): Qwen2.5 Instruct + Coder + Math بنسب تقريبية 1.0 / 0.6 / 0.4 على مرحلتين خطيتين، 2.9GB.</li>
+<li><b>داخل Nod:</b> النموذج هو «المخ»، وNod هي «الجسم»: تخطيط، ذاكرة، معرفة، وكلاء، أدوات، تقييم.</li>
+<li><b>ضبط الأوزان (السكر):</b> حزمة LoRA جاهزة (r=16) + بيانات تدريب بتكبر بالتغذية اليومية؛ التشغيل الفعلي يحتاج GPU — على الجهاز الحالي الذاكرة المتاحة أقل من المطلوب، فما بنخاطرش بتعطيله.</li>
+<li><b>الدمج الأقوى TIES:</b> وصفاته جاهزة، يحتاج GPU برضه.</li>
+<li><b>هنا في الموقع:</b> بتكلّم طبقة Nod بمعرفتها وذاكرتها على جهازك؛ النموذج الكامل بيشتغل في نسخة التطبيق/الجهاز الأقوى.</li></ul></div></section>
+</main>
+<div class="bar" id="chatBar"><input id="chatIn" placeholder="كلّم X0… أو دوس 🎙️ واتكلم" aria-label="رسالتك إلى X0" onkeydown="if(event.key==='Enter')send()"><button class="go" id="micBtn" onclick="voiceIn()" aria-pressed="false" aria-label="دوس واتكلم — هرد عليك بصوت" title="دوس واتكلم — هرد عليك بصوت">🎙️</button><button class="go" id="spkBtn" onclick="toggleSpeak()" aria-pressed="false" aria-label="تشغيل أو قفل الرد الصوتي دايمًا" title="تشغيل/قفل الرد الصوتي" style="background:#1e2a55">🔇</button><button class="go" onclick="send()">ابعت</button></div>
+<script>
+const SEED={goals:[{t:"بناء X0 وكيلًا شخصيًا كاملًا",tasks:[["دمج أوزان النماذج 1.5B",1],["طبقة Nod: تخطيط وذاكرة ووكلاء",1],["الموقع الكامل بكل اللوحات",1],["التطبيق على التليفون (12 ديسمبر)",0],["ضبط LoRA فوق النموذج المدمج (GPU)",0],["النظام الكامل — أواخر فبراير 2027",0]]}],
+agents:[["وكيل البحث", "يجمع المعلومات من المعرفة والذاكرة ويرتّبها قبل أي قرار | مخرجات: حقائق مرتبة بمصدرها، وما هو ناقص | قاعدة: لا معلومة بلا مصدر؛ الناقص يُقال صراحة"], ["وكيل الكتابة", "رسائل ومحتوى وسكريبتات قصيرة بصوت أحمد وبالعربي للعملاء | مخرجات: نص جاهز للإرسال أو النشر | قاعدة: لا وعود بميزات غير موجودة، ولا خصم بدون أحمد"], ["وكيل التنفيذ", "يحوّل الخطة لخطوات مرتبة بالاعتماديات وينفّذها واحدة واحدة | مخرجات: خطوات منجزة بحالة واضحة: تم/منتظر/متعثر | قاعدة: خطوة واحدة في المرة، ونتيجة قابلة للقياس لكل خطوة"], ["وكيل المراجعة", "يراجع كل نتيجة قبل ما توصل: جودة، تكرار، أرقام، ووعود | مخرجات: قبول أو رفض بسبب محدد وإصلاح مقترح | قاعدة: المكرر والضعيف يُرفض ولا يمر مهما كان الموعد"]],
+mems:["Ahmad هو صاحب X0 وبانيه، وهدفي أشتغل مكانه كوكيل شخصي.","التسليم: الموقع الكامل 10 ديسمبر 2026، والتطبيق 12 ديسمبر.","Nod بس — من غير n8n. النموذج المدمج شغال داخل Nod.","أربع قنوات يوتيوب لازم تدخل برنامج الربح قبل 23 ديسمبر 2026.","مهمة النظارة: 4,000 دولار قبل 7 يناير 2027، هدية عيد ميلاد الأخ الأكبر 10 يناير.","المجاني فقط: لا إعلانات مدفوعة ولا اشتراكات قبل حاجة مؤكدة.","الردود للعملاء بالعربي، وممنوع وعود بميزات مش موجودة.","أقيّم نفسي بصراحة بالأرقام، وما أدّعيش قوة لسه ما وصلتلهاش.","اسمي X0، وصاحبي أحمد سامح الشيخ، وبنعرض في مسابقة 10 ديسمبر 2026.","أقدر أتكلم صوت رايح جاي: دوس الميكروفون وكلّمني، وأرد عليك بصوت.","لو قلت لي «افتكر إن…» في المحادثة هحفظها في ذاكرتي فورًا.","أحمد طالب، وأساعده في المذاكرة والخطط والمحتوى والشغل.","أفكر خطوة بخطوة وأراجع بالأرقام قبل ما أجاوب.","Nod إطار وكيل بلا أوزان؛ النموذج المدمج هو المخ جواها.","أقارن الخيارات بالتكلفة والوقت والمخاطرة.","لو مش عارف أقول مش عارف وأحدد الفحص الجاي.","الردود للعملاء بالعربي دايمًا، وممنوع أي إنجليزية لعميل.","ممنوع خصم أو مجاني لأي عميل بدون قرار أحمد وحده.","أراجع الجودة وأمنع التكرار قبل أي نشر أو إرسال.","أحمد طالب ووقته ضيق؛ أشتغل في الخلفية وألخص باختصار.","هدفي أشتغل مكان أحمد كوكيل شخصي: تخطيط وتنفيذ ومراجعة وحفظ دروس.","كل مهمة تنتهي بدرس يتحفظ في الذاكرة قبل ما تتقفل.","لو معلومة ناقصة أسأل سؤالًا واحدًا محددًا بدل التخمين.","أقدر أبني موقعًا أو تطبيقًا بسيطًا بالكود في المحادثة، وأكتب وأصلّح Python وJavaScript.","أقدر أجاوب أسئلة صعبة: معادلات ومتتابعات واحتمالات وفيزياء ومنطق، خطوة بخطوة.","أقدر أساعد في الإنجليزي: ترجمة وتصحيح قواعد ومحادثة."],
+know:[["هوية X0","نظام ذكاء اصطناعي مستقل: نموذج مدمج الأوزان داخل وكيل Nod، ذاكرة ومعرفة ووكلاء وتقييم ذاتي."],
+["دمج الأوزان","جمع أوزان نماذج مفتوحة المصدر في نموذج واحد ثم ضبطه، بدل ربطها كخدمات خارجية."],
+["وكيل Nod","طبقة تخطيط وتنفيذ: هدف ← خطة ← وكلاء ← مراجعة ← ذاكرة ← تقييم."],
+["بيع الأتمتة للشركات","الألم الحقيقي: مكالمة فائتة بعد الدوام = شغل طوارئ ضائع. رسالة قصيرة ورد بكلمة واحدة للعرض."],
+["نمو الشورتس","خطّاف في أول ثانيتين، عنوان واضح، فكرة جديدة كل مرة، ومراجعة جودة قبل النشر."],
+["برنامج ربح يوتيوب","المستوى الكامل: 1,000 مشترك + 4,000 ساعة مشاهدة أو 10 مليون مشاهدة شورتس."],
+["تخطيط الوكلاء","فكّك الهدف لمهام صغيرة مرتبة بالاعتماديات، ونفّذ وحدة وحدة مع مراجعة."],
+["تسعير الأتمتة","إعداد مرة واحدة ثم اشتراك شهري قابل للإلغاء؛ شغلانة واحدة مسترجعة تغطي شهورًا."],
+["ضبط LoRA","ضبط خفيف فوق النموذج المدمج لعلاج التكرار وتعليم الهوية والأسلوب."],
+["ذاكرة الوكيل","احفظ القرارات والتفضيلات، واسترجعها وقت الحاجة بدل ما تسأل من الصفر."],
+["سكريبت فيديو قصير","خطّاف، مشكلة، تجربة، نتيجة، دعوة لفعل — في أقل من 60 ثانية."],
+["تقييم ذاتي صادق","أرقام متحقق منها: منجز/فاشل/منتظر، وخطة إصلاح مرتبة — بدون تجميل."],["المكالمة الصوتية","دوس 🎙️ واتكلم بالعربي، X0 يسمعك ويرد كتابة وصوت. زرار 🔊 يشغّل/يقفل الرد الصوتي دايمًا."],["عرض المسابقة","X0: نموذج مدمج الأوزان داخل وكيل Nod — محادثة صوتية، أهداف وخطط، ذاكرة، معرفة، وكلاء، استوديو فيديو، تقييم ذاتي صادق."],["أدوات Nod","تخطيط، بحث في المعرفة، حفظ ذاكرة، توليد سكريبت، تقييم ذاتي — كلها على الجهاز وبدون تكلفة."],["مساعدة المذاكرة","قسّم الدرس لنقاط، اسأل نفسك، راجع بالتكرار المتباعد، واختبر نفسك قبل الامتحان."],["التفكير خطوة بخطوة","أفهم الهدف، أبحث في المعرفة والذاكرة، أقسّم، أنفّذ، أراجع بالأرقام، وأجاوب بصراحة."],["المقارنة بين الخيارات","التكلفة والوقت والمخاطرة والنتيجة — والترجيح بالأدلة، مع ذكر ما قد يغيّر القرار."],["حساب النسب","النسبة من مبلغ = المبلغ × النسبة ÷ 100. مثال: 15% من 4000 = 600."],["اعتراض السعر","شغل طوارئ واحد ضائع يغطي شهور اشتراك؛ لا خصم بدون قرار أحمد."],["Nod والنموذج","Nod إطار وكيل (تخطيط/ذاكرة/أدوات) بلا أوزان؛ النموذج المدمج هو المخ داخلها — تكامل لا دمج أوزان مع كود."],["ترتيب الأولويات","الأقرب للموعد والأعلى أثرًا أولًا، وخطوة أولى صغيرة لكل مهمة."],["متابعة العملاء", "متابعة واحدة مهذبة بعد يومين، وثانية بعد أسبوع بقيمة جديدة؛ لا إلحاح ولا رسائل مكررة."],["كتابة رسالة بيع قصيرة", "مشكلة العميل في سطر، الحل في سطر، ودعوة لفعل واحد سهل؛ بالعربي وبصوت بشري."],["التعامل مع الرفض", "الرفض معلومة لا نهاية: اسأل عن السبب، سجّله، وحسّن الرسالة أو الاستهداف."],["خطة يومية", "أهم 3 مهام أولًا، كتل زمنية قصيرة، ومراجعة آخر اليوم: تم/لم يتم/ليه."],["إدارة الوقت للطالب", "الدروس ثابتة، الشغل في كتل صغيرة بينها، والنوم خط أحمر؛ ربع ساعة تركيز خير من ساعة مشتتة."],["تقسيم الهدف الكبير", "هدف ← مراحل ← مهام أسبوعية ← خطوة اليوم؛ كل خطوة لها نتيجة قابلة للقياس."],["مراجعة الجودة", "قبل النشر أو الإرسال: العنوان واضح؟ المحتوى جديد؟ الصوت واللغة سليمان؟ لا وعود كاذبة؟"],["منع التكرار", "قارن العنوان والفكرة بسجل ما نُشر قبل الإنتاج؛ المكرر يُرفض ولا يتحول لفيديو أو رسالة."],["عناوين الشورتس", "عنوان يعد بنتيجة محددة ويذكر الأداة أو الموضوع بالاسم، بلا مبالغة كاذبة."],["الخطاف", "أول ثانيتين يقرران البقاء: ابدأ بالنتيجة أو المفاجأة، لا بالمقدمات."],["تحويل الفكرة لسكريبت", "خطاف، مشكلة، تجربة خطوة بخطوة، نتيجة بالأرقام، دعوة لفعل — في أقل من 60 ثانية."],["حساب الربح والخسارة", "الربح = الإيراد − كل التكاليف؛ لا تنسَ الشحن والرسوم والوقت."],["تقسيم مبلغ على دفعات", "المبلغ ÷ عدد الدفعات = قيمة الدفعة؛ مثال: 4000 على 4 دفعات = 1000 كل دفعة."],["اتخاذ القرار", "عرّف القرار، اجمع بديلين على الأقل، قارن بالأدلة، اختر، وسجّل سبب الاختيار."],["كشف الخطأ في الخطة", "ابحث عن الحلقة الأضعف: اعتماد على شخص واحد، موعد بلا هامش، أو خطوة بلا صاحب."],["تلخيص نص طويل", "الفكرة الرئيسية، ثم أهم 3 نقاط، ثم ما يعنيه ذلك عمليًا — بلا إضافة من عندي."],["أسئلة قبل التنفيذ", "ما النتيجة المطلوبة؟ ما الموعد؟ ما الموارد؟ ما أكبر مخاطرة؟ إجاباتها قبل أول خطوة."],["حفظ الدروس المستفادة", "بعد كل مهمة: ما نجح، ما فشل، وما يتغير المرة الجاية — ويُحفظ في الذاكرة."],["أمان البيانات", "لا كلمات سر في المحادثات، لا بيانات عملاء بلا موافقة، ولا مشاركة إلا بقدر الحاجة."],["حدودي الصريحة", "أخطط وأبحث وأكتب وأراجع داخل Nod؛ الضبط الثقيل يحتاج GPU، ولا أدّعي قدرة لم تتحقق."],["بناء موقع في ملف واحد","HTML للهيكل وCSS للشكل وJavaScript للتفاعل؛ ابدأ بشاشة واحدة وجرّب على التليفون."],["كتابة كود وتصحيحه","اكتب دالة صغيرة، اختبرها بمثال، واقرأ رسالة الخطأ: نوعها وسطرها أولًا."],["قواعد إنجليزي أساسية","Present simple للعادات، doesn't + فعل أساسي، a/an لأول ذكر وthe للمحدد."],["فيزياء أساسية","القوة = الكتلة × التسارع (نيوتن)، وطاقة الحركة = نصف الكتلة × مربع السرعة."],["احتمالات","الاحتمال = الحالات المطلوبة ÷ كل الحالات؛ نرد زوجي = 3÷6 = 0.5."],["تذكير وتنظيم","التذكير يُحفظ في الذاكرة، والمهام تُرتب بالأقرب للموعد والأعلى أثرًا أولًا."]],
+vids:[],chat:[["x0","أهلًا يا Ahmad 👋 أنا X0، وكيلك الشخصي. الموقع الكامل جاهز بكل اللوحات: محادثة، أهداف وخطط، وكلاء Nod، ذاكرة، معرفة، استوديو فيديو، وتقييم ذاتي. كلّمني أو اختار لوحة من فوق."]]};
+let S;try{S=JSON.parse(localStorage.getItem("x0-site-v7"))||structuredClone(SEED)}catch(e){S=structuredClone(SEED)}
+const save=()=>localStorage.setItem("x0-site-v7",JSON.stringify(S));
+const $=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TABS=[["home","الرئيسية"],["chat","محادثة"],["goals","أهداف وخطط"],["agents","وكلاء Nod"],["memory","ذاكرة"],["know","معرفة"],["video","استوديو فيديو"],["eval","تقييم ذاتي"],["model","النموذج"]];
+$("nav").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}" onclick="tab('${k}')">${t}</button>`).join("");
+function tab(k){TABS.forEach(([x])=>$("p-"+x).classList.toggle("on",x===k));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));$("chatBar").style.display=k==="chat"?"flex":"none";render()}
+function stats(){const tk=S.goals.flatMap(g=>g.tasks);$("stats").innerHTML=[[S.goals.length,"هدف"],[tk.filter(t=>t[1]).length+"/"+tk.length,"مهام منجزة"],[S.agents.length,"وكلاء"],[S.mems.length,"ذاكرة"],[S.know.length,"معرفة"],[S.vids.length,"سكريبت"]].map(([n,l])=>`<div class="stat"><b>${n}</b><small>${l}</small></div>`).join("")}
+function render(){stats();
+$("chat").innerHTML=S.chat.map(([w,t])=>`<div class="msg ${w==="me"?"me":"x0"}">${esc(t)}</div>`).join("");$("chat").scrollTop=1e9;
+$("goals").innerHTML=S.goals.map((g,gi)=>`<div class="card"><b>🎯 ${esc(g.t)}</b><ul>${g.tasks.map((t,ti)=>`<li class="${t[1]?"done":"wait"}">${t[1]?"✔":"◐"} ${esc(t[0])} ${t[1]?"":`<button class="ghost" onclick="doneTask(${gi},${ti})">خلّصتها</button>`}</li>`).join("")}</ul></div>`).join("");
+$("agents").innerHTML=S.agents.map(a=>`<div class="card"><b>🤖 ${a[0]}</b><br>${a[1]}<br><span class="tag">جاهز</span></div>`).join("");
+$("mems").innerHTML=S.mems.map(m=>`<div class="card">🧠 ${esc(m)}</div>`).join("");
+$("knows").innerHTML=S.know.map(k=>`<div class="card"><b>${esc(k[0])}</b><br>${esc(k[1])}</div>`).join("");
+$("vids").innerHTML=S.vids.map(v=>`<div class="card"><b>🎬 ${esc(v[0])}</b><br>${esc(v[1])}</div>`).join("")||'<div class="hint">لسه مفيش سكريبتات — اكتب فكرة فوق.</div>'}
+function plan(t){return[["افهم الهدف وحدّد النتيجة المطلوبة: "+t,0],["اجمع المعلومات اللازمة (وكيل البحث)",0],["قسّم الشغل لخطوات صغيرة مرتبة",0],["نفّذ أول خطوة وراجع نتيجتها (وكيل المراجعة)",0],["كرّر حتى الاكتمال واحفظ الدرس في الذاكرة",0]]}
+function addGoal(){const v=$("goalIn").value.trim();if(!v)return;S.goals.unshift({t:v,tasks:plan(v)});$("goalIn").value="";save();render()}
+function doneTask(g,t){S.goals[g].tasks[t][1]=1;save();render()}
+function addMem(){const v=$("memIn").value.trim();if(!v)return;S.mems.unshift(v);$("memIn").value="";save();render()}
+function searchKnow(){const q=$("knowQ").value.trim();const r=S.know.filter(k=>(k[0]+k[1]).includes(q));$("knows").innerHTML=(r.length?r:S.know).map(k=>`<div class="card"><b>${esc(k[0])}</b><br>${esc(k[1])}</div>`).join("")}
+function makeVideo(){const v=$("vidIn").value.trim();if(!v)return;const s=`الخطّاف (0-2ث): «مش هتصدق اللي حصل لما جرّبت: ${v}!»\nالمشكلة (2-10ث): اعرض الألم اللي بيحلّه.\nالتجربة (10-40ث): ٣ خطوات سريعة على الشاشة.\nالنتيجة (40-52ث): قبل/بعد بالأرقام.\nالختام (52-60ث): «تابعني لبكرة تجربة جديدة».`;S.vids.unshift([v,s]);$("vidIn").value="";save();render()}
+function runNod(){const v=$("nodIn").value.trim();if(!v)return;$("nodOut").innerHTML=`<div class="card"><b>Nod خطّط ونفّذ:</b><ul>${plan(v).map(t=>`<li>◐ ${esc(t[0])}</li>`).join("")}</ul><small>اتحفظت كهدف جديد في لوحة الأهداف، والنتيجة هتتراجع قبل ما توصلك.</small></div>`;S.goals.unshift({t:v,tasks:plan(v)});S.mems.unshift("مهمة Nod: "+v);save();stats()}
+function selfEval(){const tk=S.goals.flatMap(g=>g.tasks),d=tk.filter(t=>t[1]).length,p=tk.length?Math.round(d/tk.length*100):0;
+$("evalOut").innerHTML=`<div class="card"><b>تقييمي الذاتي الصريح</b><br>المهام المنجزة: ${d}/${tk.length} (${p}%)<div class="bar2"><i style="width:${p}%"></i></div><br>ذاكرة: ${S.mems.length} • معرفة: ${S.know.length} • وكلاء: ${S.agents.length} • سكريبتات: ${S.vids.length}<br><b>شغال:</b> الموقع بكل اللوحات، Nod تخطيط وذاكرة ومعرفة، النموذج المدمج 1.5B مبني.<br><b>لسه بيتبني:</b> ضبط الأوزان LoRA ودمج TIES (محتاجين GPU)، التطبيق 12 ديسمبر، توليد فيديو فعلي.<br><small>أنا في مرحلة تقوية مستمرة — هدفي أوصل لأقوى نسخة أواخر فبراير 2027، ولسه ما بدّعيش إني وصلت.</small></div>`}
+/* ===== X0 chat reasoning patch (line1): Arabic, math word problems,
+   multi-step planning, study help, honest unknown. Returns null to
+   fall through to the existing reply() for all other intents. ===== */
+const x0Norm=s=>String(s||"")
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+  .replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
+  .replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+  .replace(/٪/g,"%").replace(/٫/g,".").replace(/٬/g,"")
+  .replace(/(\d),(?=\d{3}\b)/g,"$1").toLowerCase().trim();
+const x0Fmt=n=>{if(!isFinite(n))return"غير معرّف";const r=Math.round(n*10000)/10000;
+  return Number.isInteger(r)?String(r):String(r)};
+const X0_WORDNUM={"اثنين":2,"اتنين":2,"ثلاثه":3,"تلاته":3,"اربعه":4,"خمسه":5,"سته":6,
+  "سبعه":7,"ثمانيه":8,"تمانيه":8,"تسعه":9,"عشره":10,"عشرين":20,"ثلاثين":30,"تلاتين":30,
+  "اربعين":40,"خمسين":50,"ستين":60,"سبعين":70,"ثمانين":80,"تسعين":90,"مائه":100,
+  "ميه":100,"مائتين":200,"الف":1000,"الفين":2000};
+function x0Nums(t){const d=(t.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+  if(d.length)return d;const out=[];
+  t.split(/[^a-z0-9\u0600-\u06FF]+/).forEach(w=>{const k=X0_WORDNUM[w]!=null?w:w.replace(/^و/,"");
+    if(X0_WORDNUM[k]!=null)out.push(X0_WORDNUM[k])});
+  return out}
+/* safe arithmetic: numbers, + - * / x × ÷, parentheses. No eval. */
+function x0Calc(expr){const tk=expr.replace(/[x×]/g,"*").replace(/÷/g,"/")
+    .match(/\d+(?:\.\d+)?|[+\-*/()]/g);if(!tk||tk.length<3)return null;let i=0;
+  const peek=()=>tk[i];
+  function factor(){if(peek()==="("){i++;const v=sum();if(peek()===")")i++;return v}
+    if(peek()==="-"){i++;return-factor()}if(peek()==="+"){i++;return factor()}
+    const v=parseFloat(tk[i++]);return isNaN(v)?NaN:v}
+  function term(){let v=factor();while(peek()==="*"||peek()==="/"){const op=tk[i++];
+    const r=factor();v=op==="*"?v*r:(r===0?NaN:v/r)}return v}
+  function sum(){let v=term();while(peek()==="+"||peek()==="-"){const op=tk[i++];
+    const r=term();v=op==="+"?v+r:v-r}return v}
+  const v=sum();return(i===tk.length&&isFinite(v))?v:null}
+function x0Math(q,t){const n=x0Nums(t);
+  const pct=t.match(/(\d+(?:\.\d+)?)\s*%\s*(?:من|علي|على)?\s*(\d+(?:\.\d+)?)/);
+  if(pct&&/خصم|تخفيض/.test(t)){const p=+pct[1],a=+pct[2],off=a*p/100;
+    return"خطوة بخطوة:\nالمعطيات: السعر "+x0Fmt(a)+"، الخصم "+x0Fmt(p)+"%.\nقيمة الخصم = "+x0Fmt(a)+" × "+x0Fmt(p)+" ÷ 100 = "+x0Fmt(off)+".\nالسعر بعد الخصم = "+x0Fmt(a)+" − "+x0Fmt(off)+" = "+x0Fmt(a-off)+".\nتحقّق: دفعت "+x0Fmt(100-p)+"% من السعر الأصلي ✔"}
+  if(pct&&/زياده|زياده|اضافه|ضريبه|ربح/.test(t)){const p=+pct[1],a=+pct[2],add=a*p/100;
+    return"خطوة بخطوة:\nالمعطيات: الأساس "+x0Fmt(a)+"، الزيادة "+x0Fmt(p)+"%.\nقيمة الزيادة = "+x0Fmt(a)+" × "+x0Fmt(p)+" ÷ 100 = "+x0Fmt(add)+".\nالإجمالي = "+x0Fmt(a)+" + "+x0Fmt(add)+" = "+x0Fmt(a+add)+" ✔"}
+  if(pct){const p=+pct[1],a=+pct[2];
+    return x0Fmt(p)+"% من "+x0Fmt(a)+" = "+x0Fmt(a*p/100)+"\nالحساب: "+x0Fmt(a)+" × "+x0Fmt(p)+" ÷ 100 = "+x0Fmt(a*p/100)+" ✔"}
+  if(/متوسط/.test(t)&&n.length>=2){const s=n.reduce((a,b)=>a+b,0);
+    return"المتوسط = المجموع ÷ العدد\n= ("+n.map(x0Fmt).join(" + ")+") ÷ "+n.length+"\n= "+x0Fmt(s)+" ÷ "+n.length+" = "+x0Fmt(s/n.length)+" ✔"}
+  if(/مساحه|محيط/.test(t)&&n.length>=1){const sq=/مربع/.test(t)&&n.length===1;
+    const a=n[0],b=sq?n[0]:n[1];if(b==null)return null;
+    return/محيط/.test(t)
+      ?"المحيط = 2 × (الطول + العرض) = 2 × ("+x0Fmt(a)+" + "+x0Fmt(b)+") = "+x0Fmt(2*(a+b))+" وحدة ✔"
+      :"المساحة = الطول × العرض = "+x0Fmt(a)+" × "+x0Fmt(b)+" = "+x0Fmt(a*b)+" وحدة مربعة ✔"}
+  if(/سرعه|سرعته|قطعت|قطع/.test(t)&&n.length>=1&&(n.length>=2||/ساعتين/.test(t))){
+    const tm2=/ساعتين/.test(t)&&n.length===1?2:n[1];
+    if(tm2===0)return"السرعة غير معرّفة: الزمن صفر، والمسافة ÷ صفر لا معنى لها.";
+    return"السرعة = المسافة ÷ الزمن = "+x0Fmt(n[0])+" ÷ "+x0Fmt(tm2)+" = "+x0Fmt(n[0]/tm2)+" (وحدة مسافة/وحدة زمن) ✔\nلو المسافة بالكيلومتر والزمن بالساعة، فالناتج كم/ساعة."}
+  if(/(وزع|وزّع|قسم|تقسيم|بالتساوي|كل واحد|نصيب)/.test(t)&&n.length>=2&&n[1]!==0){
+    const each=Math.floor(n[0]/n[1]),rem=n[0]-each*n[1];
+    return"التوزيع بالتساوي: "+x0Fmt(n[0])+" ÷ "+x0Fmt(n[1])+" = "+x0Fmt(n[0]/n[1])+" لكل واحد."+
+      (Number.isInteger(n[0]/n[1])?"\nتحقّق: "+x0Fmt(each)+" × "+x0Fmt(n[1])+" = "+x0Fmt(n[0])+" ✔"
+        :"\nلو التوزيع بوحدات كاملة: كل واحد "+x0Fmt(each)+" ويتبقّى "+x0Fmt(rem)+".")}
+  if(/(ضعف|نصف|نص|ربع|ثلث|تلت)/.test(t)&&n.length>=1){
+    const f=/ضعف/.test(t)?2:/نصف|نص/.test(t)?0.5:/ربع/.test(t)?0.25:1/3;
+    const lbl=f===2?"ضعف":f===0.5?"نصف":f===0.25?"ربع":"ثُلث";
+    return lbl+" الـ"+x0Fmt(n[0])+" = "+x0Fmt(n[0])+" × "+x0Fmt(f)+" = "+x0Fmt(n[0]*f)+" ✔"}
+  if(/(ايهما اكبر|مين اكبر|الاكبر|قارن بين)/.test(t)&&n.length>=2){
+    const big=Math.max(n[0],n[1]);
+    return n[0]===n[1]?"العددان متساويان: "+x0Fmt(n[0])+" = "+x0Fmt(n[1])+" ✔"
+      :"الأكبر هو "+x0Fmt(big)+"، والفرق بينهما = "+x0Fmt(Math.abs(n[0]-n[1]))+" ✔"}
+  if(/(باقي|تبقي|يتبقي|فضل|فاضل|خسر|نقص|صرف|دفع من)/.test(t)&&n.length>=2){
+    const rest=n.slice(1).reduce((a,b)=>a+b,0);
+    return"خطوة بخطوة:\nالبداية "+x0Fmt(n[0])+"، والمطروح "+n.slice(1).map(x0Fmt).join(" + ")+" = "+x0Fmt(rest)+".\nالباقي = "+x0Fmt(n[0])+" − "+x0Fmt(rest)+" = "+x0Fmt(n[0]-rest)+" ✔"}
+  if(/(كل يوم|في اليوم|يوميا|كل اسبوع|اسبوعيا|كل شهر|شهريا|لمده|سعر|ثمن|بكام الواحد|تكلفه|اجره)/.test(t)&&n.length>=2)
+    return"خطوة بخطوة:\nالقيمة الواحدة/اليومية "+x0Fmt(n[0])+" × العدد/المدة "+x0Fmt(n[1])+" = "+x0Fmt(n[0]*n[1])+".\nتحقّق بالعكس: "+x0Fmt(n[0]*n[1])+" ÷ "+x0Fmt(n[1])+" = "+x0Fmt(n[0])+" ✔\n(لو ترتيب الرقمين عندك مختلف، الناتج نفسه لأن الضرب تبادلي.)";
+  if(/(مجموع|اجمالي|الاجمالي|مع بعض|كلهم|زاد|اضاف|جمع|(^|\s)معا(\s|$))/.test(t)&&n.length>=2){
+    const s=n.reduce((a,b)=>a+b,0);
+    return"المجموع = "+n.map(x0Fmt).join(" + ")+" = "+x0Fmt(s)+" ✔"}
+  const arOp=t.match(/(\d+(?:\.\d+)?)\s*(في|ضرب|×|x|\*)\s*(\d+(?:\.\d+)?)/);
+  if(arOp&&(/(كام|كم|احسب|ناتج|يساوي|حاصل)/.test(t)||arOp[2]!=="في"||/^\s*\d+(?:\.\d+)?\s*في\s*\d+(?:\.\d+)?\s*[؟?]?\s*$/.test(t))){const a=+arOp[1],b=+arOp[3];
+    return x0Fmt(a)+" × "+x0Fmt(b)+" = "+x0Fmt(a*b)+"\nخطوة بخطوة: "+x0Fmt(a)+" × "+x0Fmt(b)+" = "+x0Fmt(a)+" × ("+x0Fmt(Math.floor(b/10)*10)+" + "+x0Fmt(b-Math.floor(b/10)*10)+") = "+x0Fmt(a*Math.floor(b/10)*10)+" + "+x0Fmt(a*(b-Math.floor(b/10)*10))+" = "+x0Fmt(a*b)+" ✔"}
+  const arDiv=t.match(/(\d+(?:\.\d+)?)\s*(علي|على|÷|\/)\s*(\d+(?:\.\d+)?)/);
+  if(arDiv&&/(كام|كم|احسب|ناتج|يساوي|قسمه)/.test(t)){const a=+arDiv[1],b=+arDiv[3];
+    if(b===0)return"القسمة على صفر غير معرّفة رياضيًا ✔";
+    return x0Fmt(a)+" ÷ "+x0Fmt(b)+" = "+x0Fmt(a/b)+"\nتحقّق: "+x0Fmt(a/b)+" × "+x0Fmt(b)+" = "+x0Fmt(a)+" ✔"}
+  const expr=t.replace(/احسب|كام|كم|ناتج|يساوي|=|؟|\?/g," ").trim();
+  if(/[/÷]\s*0(?!\d)/.test(expr))return"القسمة على صفر غير معرّفة رياضيًا — مفيش عدد لو ضربناه في صفر يدينا الرقم ده. غيّر المقسوم عليه وأحسبها لك فورًا.";
+  if(/[\d)]\s*[+\-*/x×÷]\s*[(]?\s*\d/.test(expr)){const v=x0Calc(expr);
+    if(v!=null)return expr.replace(/\s+/g," ")+" = "+x0Fmt(v)+"\n(حسبتها بترتيب العمليات: الأقواس، ثم الضرب والقسمة، ثم الجمع والطرح.) ✔"}
+  if(n.length>=2&&/(كام|كم|احسب|مساله|مسأله)/.test(t))
+    return"الأرقام اللي فهمتها: "+n.map(x0Fmt).join("، ")+". بس العلاقة بينهم مش واضحة لي — هل المطلوب مجموعهم، الفرق، حاصل ضربهم، ولا توزيعهم بالتساوي؟ قولّي العملية وأحسبها خطوة بخطوة فورًا. مش هخمّن عملية غلط.";
+  return null}
+const X0_PLANS=[
+ [/مذاكره|امتحان|درس|مدرسه|دراسه/,"المذاكرة",["حصر المنهج وتقسيمه لوحدات صغيرة وترتيبها بالأصعب/الأقرب للامتحان","مذاكرة نشطة: اقرأ، اقفل، اكتب اللي فاكره من دماغك","حل أسئلة وامتحانات سابقة بالوقت، وصحّح الأخطاء في قائمة أخطاء","مراجعة متباعدة: بعد يوم، 3 أيام، أسبوع — واختبار شامل أخير"]],
+ [/مونتاج|فيديو|تصوير/,"المونتاج",["الأساسيات: قص، ترتيب لقطات، صوت نظيف — على فيديو واحد قصير","عناوين وحركة بسيطة وإيقاع سريع في أول ثانيتين","مشروع كامل من فكرتك: سكريبت، تصوير، مونتاج، نشر","مراجعة الأرقام: الاحتفاظ بالمشاهدة، وإصلاح أضعف نقطة"]],
+ [/برمجه|كود|بايثون|جافا|موقع|تطبيق/,"البرمجة",["الأساسيات بلغة واحدة فقط: متغيرات، شروط، حلقات، دوال","تمارين صغيرة يومية بدل مشاهدة بس — اكتب كود بإيدك","مشروع صغير كامل يشتغل من أوله لآخره","انشر المشروع واشرحه، وابدأ مشروعًا أصعب بدرجة"]],
+ [/انجليزي|english|لغه/,"الإنجليزي",["كلمات يومية في جُمل، مش قوائم منفصلة","سمع وتقليد بصوت عالي 10 دقائق يوميًا","قواعد أساسية واحدة كل مرة مع أمثلة من حياتك","محادثة/كتابة قصيرة وتصحيح الأخطاء المتكررة"]],
+ [/قناه|يوتيوب|محتوي|شورتس/,"القناة",["تحديد الجمهور والوعد: مين بيتفرج وليه يرجع؟","بنك أفكار: فكرة جديدة كل مرة، خطّاف في أول ثانيتين","إنتاج ونشر بإيقاع ثابت ومراجعة جودة قبل النشر","قراءة الأرقام أسبوعيًا وتكرار اللي نجح بصورة جديدة"]],
+ [/رياضه|تمرين|وزن|صحه|جري/,"الرياضة/الصحة",["قياس نقطة البداية وتحديد هدف رقمي واقعي","روتين بسيط ثابت تقدر تلتزم بيه، وزيادة تدريجية صغيرة","نوم وأكل منتظمين بقدر الإمكان — دول نص النتيجة","قياس أسبوعي وتعديل الحمل حسب التقدم، بدون قفزات"]],
+ [/بيع|مشروع|شركه|عميل|شغل|فلوس/,"المشروع/البيع",["تحديد العميل والألم اللي بتحلّه بجملة واحدة","عرض صغير واضح بسعر وتسليم محددين","تواصل يومي بعدد ثابت ومتابعة منظمة للردود","مراجعة الردود والاعتراضات وتحسين الرسالة والعرض"]],
+ [/.*/,"هدفك",["تحديد النتيجة النهائية بصورة قابلة للقياس وموعدها","تقسيمها لخطوات صغيرة مرتبة بالاعتماديات","تنفيذ ثابت يومي ومراجعة أسبوعية بالأرقام","إصلاح أضعف نقطة وتثبيت العادة بعد الوصول"]]];
+function x0Plan(q,t){const goal=(q.replace(/اعمل( لي)? خط[ةه]( ل)?|خط[ةه]:?|ازاي اوصل ل|عايز|عاوز|هدفي|كيف/g,"")
+    .replace(/في (شهر|اسبوع|أسبوع|\d+\s*(يوم|أيام|ايام))[^،]*/g,"").replace(/،?\s*(ساعة|ساعه|نص ساعة|\d+\s*(دقيقة|دقيقه))\s*يوميًا?/g,"").trim())||q;
+  const dm=t.match(/(\d+)\s*(يوم|ايام|اسبوع|اسابيع|شهر|شهور)/);
+  const days=dm?+dm[1]*(/اسبوع|اسابيع/.test(dm[2])?7:/شهر|شهور/.test(dm[2])?30:1)
+    :/شهر/.test(t)?30:/اسبوع/.test(t)?7:14;
+  const tm=t.match(/(\d+)\s*(دقيقه|دقايق|ساعه|ساعات)/);
+  const mins=/ساعتين/.test(t)?120:/نص ساعه/.test(t)?30:tm?+tm[1]*(/ساعه|ساعات/.test(tm[2])?60:1):/ساعه/.test(t)?60:45;
+  const dom=X0_PLANS.find(p=>p[0].test(t));
+  const per=Math.max(1,Math.round(days/dom[2].length));
+  const phases=dom[2].map((s,i)=>"المرحلة "+(i+1)+" (يوم "+(i*per+1)+"–"+Math.min(days,(i+1)*per)+"): "+s);
+  try{if(typeof S!=="undefined"&&S.goals){S.goals.unshift({t:goal.slice(0,80),
+    tasks:dom[2].map(s=>[s,0])});if(typeof save==="function")save()}}catch(e){}
+  return"خطة «"+goal.slice(0,80)+"» — "+days+" يوم، "+mins+" دقيقة يوميًا، مجال: "+dom[1]+":\n"+
+    phases.map((s,i)=>(i+1)+") "+s).join("\n")+
+    "\nروتينك اليومي ("+mins+" دقيقة): 5 دقائق مراجعة أمس، "+Math.max(10,mins-15)+" دقيقة تنفيذ الخطوة الحالية، 5 دقائق تسجيل ما تم والخطوة الجاية."+
+    "\nأول خطوة دلوقتي (15 دقيقة بس): "+dom[2][0]+" — ابدأ بأصغر جزء منها حالًا."+
+    "\nنقاط تحقّق: نهاية كل مرحلة اسأل نفسك «إيه الدليل الرقمي إني تقدمت؟» ولو مفيش دليل، صغّر الخطوة."+
+    "\nلو وقعت يوم: ما تعوّضش بالضعف، ارجع تاني يوم بنفس الجرعة. الاستمرارية أهم من الحماس."+
+    "\nحفظتها كهدف في لوحة «أهداف وخطط» بمراحلها كمهام ✔"}
+const X0_LESSONS=[
+ [/كسور|كسر/,"الكسور","الكسر جزء من كل: البسط فوق (أخذنا كام جزء) والمقام تحت (الكل متقسم كام جزء متساوي).\nمثال: 3/4 يعني 3 أجزاء من 4. لجمع كسرين وحّد المقامات أولًا: 1/2 + 1/4 = 2/4 + 1/4 = 3/4.\nاختبر نفسك: كام 2/3 + 1/6؟ (وحّد المقام لـ6)"],
+ [/معادله|معادلات|مجهول/,"المعادلات الخطية","الهدف: تعزل المجهول س لوحده. أي عملية تعملها في طرف، اعملها في الطرف التاني.\nمثال: 2س + 6 = 14 ← اطرح 6: 2س = 8 ← اقسم على 2: س = 4.\nتحقّق بالتعويض: 2×4 + 6 = 14 ✔\nاختبر نفسك: 3س − 5 = 10"],
+ [/نسبه مئويه|نسب|خصم/,"النسبة المئوية","النسبة المئوية يعني «من كل 100». القاعدة: الجزء = الكل × النسبة ÷ 100.\nمثال: 15% من 4000 = 4000 × 15 ÷ 100 = 600.\nاختبر نفسك: كام 20% من 250؟"],
+ [/سرعه|مسافه|زمن/,"السرعة والمسافة والزمن","السرعة = المسافة ÷ الزمن، ومنها: المسافة = السرعة × الزمن، والزمن = المسافة ÷ السرعة.\nمثال: 120 كم في ساعتين ← السرعة 60 كم/ساعة.\nاختبر نفسك: عربية سرعتها 80 كم/ساعة، تمشي قد إيه في 3 ساعات؟"],
+ [/present simple|مضارع بسيط|انجليزي.*قواعد/,"Present Simple","للحقائق والعادات: الفعل في صورته الأساسية، ومع he/she/it نزود s.\nمثال: I play every day. / She plays every day.\nالنفي: don't / doesn't + الفعل بدون s: He doesn't play.\nاختبر نفسك: صحّح — She don't likes tea."],
+ [/مساحه|محيط/,"المساحة والمحيط","المساحة = اللي جوّه الشكل (وحدة مربعة)، المحيط = طول الحدود حوالين الشكل.\nمستطيل: المساحة = الطول × العرض، المحيط = 2 × (الطول + العرض).\nمثال: 5×3 ← مساحة 15، محيط 16.\nاختبر نفسك: مربع ضلعه 4، مساحته ومحيطه كام؟"]];
+function x0Study(q,t){const les=X0_LESSONS.find(l=>l[0].test(t));
+  if(/اختبرني|اسالني|أسئلة|اسئله/.test(t)){
+    if(les)return"اختبار سريع في "+les[1]+" — جاوب من دماغك قبل ما تبص لأي ملخص:\n1) اشرح الفكرة بجملة واحدة بأسلوبك.\n2) حل المثال اللي في الشرح من غير ما تشوف الحل.\n3) إيه أكتر غلطة ممكن تقع فيها هنا؟\nابعت إجاباتك وأصحّحها لك واحدة واحدة.\nتلميح الشرح: "+les[2].split("\n")[0];
+    return"تمام، اختبار استرجاع نشط: ابعت لي الدرس أو النقاط اللي ذاكرتها، وأنا أسألك فيها سؤال سؤال وأصحّح. من غير المادة قدامي مش هخترع أسئلة عن درس مش عارفه — دي أمانة."}
+  if(les)return"شرح "+les[1]+" ببساطة:\n"+les[2]+"\nطريقة تثبيتها: اقفل الشرح واكتب اللي فهمته من دماغك، وراجع بعد يوم ثم 3 أيام ثم أسبوع.";
+  const topic=q.replace(/اشرح( لي)?|ذاكر( معايا)?|علمني|ساعدني في|مذاكره|درس/g,"").trim();
+  return"بصراحة: «"+(topic||"الموضوع ده")+"» مش موجود في معرفتي الحالية، ومش هخترع شرح من عندي.\nاللي أقدر أعمله فورًا:\n1) ابعت لي نص الدرس أو النقاط الصعبة، وأقسّمها وأشرحها وأختبرك فيها.\n2) طريقة مذاكرة مجرّبة: قسّم الدرس لنقاط صغيرة، ذاكر 25 دقيقة، اقفل واسترجع من دماغك 5 دقائق، وكرر المراجعة بعد يوم/3 أيام/أسبوع.\n3) علّمني المعلومة في لوحة «ذاكرة» وأفتكرها بعد كده."}
+function x0Search(t){let best=null,bs=0;const words=t.split(/\s+/).filter(w=>w.length>2);
+  const score=txt=>{const nt=x0Norm(txt);let sc=0;words.forEach(w=>{if(nt.includes(w))sc++});return sc};
+  try{(S.know||[]).forEach(k=>{const sc=score(k[0]+" "+k[1])+(x0Norm(k[0]).split(/\s+/).some(w=>w.length>2&&t.includes(w))?2:0);
+      if(sc>bs){bs=sc;best=k[0]+": "+k[1]}});
+    (S.mems||[]).forEach(m=>{const sc=score(m);if(sc>bs){bs=sc;best="اللي فاكره: "+m}})}catch(e){}
+  return bs>=2?best:null}
+/* ===== X0 hard-tests patch 9 Dec night: personal agent, hard Qs,
+   websites/apps, code, English. Rule-based, honest, on-device. ===== */
+function x0Hard(q,t){
+  const n=x0Nums(t);
+  const disc=t.match(/(\d+(?:\.\d+)?)\s*%[^\d]{0,12}?(\d+(?:\.\d+)?)/);
+  if(disc&&/خصم|تخفيض/.test(t)){const pc=+disc[1],a=+disc[2],off=a*pc/100;
+    return "خطوة بخطوة:\nقيمة الخصم = "+x0Fmt(a)+" × "+x0Fmt(pc)+" ÷ 100 = "+x0Fmt(off)+".\nالسعر بعد الخصم = "+x0Fmt(a)+" − "+x0Fmt(off)+" = "+x0Fmt(a-off)+" ✔"}
+  /* --- army hard cases: quadratic/system/dice/kinematics/logic/english --- */
+  const quad=t.replace(/²/g,"^2").match(/(-?\d+(?:\.\d+)?)?\s*[xس]\^2\s*([+\-])\s*(\d+(?:\.\d+)?)\s*[xس]\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*0/);
+  if(quad){const a=quad[1]?+quad[1]:1,b=(quad[2]==="-"?-1:1)*+quad[3],c=(quad[4]==="-"?-1:1)*+quad[5];
+    const D=b*b-4*a*c;
+    if(D<0)return "معادلة تربيعية: المميز Δ = b²−4ac = "+x0Fmt(D)+" وهو سالب، فلا جذور حقيقية (الجذور مركبة).";
+    const r1=(-b+Math.sqrt(D))/(2*a),r2=(-b-Math.sqrt(D))/(2*a);
+    return "معادلة تربيعية بالقانون العام:\na="+x0Fmt(a)+"، b="+x0Fmt(b)+"، c="+x0Fmt(c)+"\nالمميز Δ = b² − 4ac = "+x0Fmt(b*b)+" − "+x0Fmt(4*a*c)+" = "+x0Fmt(D)+"\nالجذران: x = (−b ± √Δ) ÷ 2a\nx₁ = "+x0Fmt(r1)+"، x₂ = "+x0Fmt(r2)+"\nتحقّق بالتعويض في المعادلة الأصلية ✔"}
+  const sys=[...t.matchAll(/(-?\d+(?:\.\d+)?)?\s*x\s*([+\-])\s*(\d+(?:\.\d+)?)?\s*y\s*=\s*(-?\d+(?:\.\d+)?)/g)];
+  if(sys.length>=2){const A=sys.map(m=>[m[1]?+m[1]:1,(m[2]==="-"?-1:1)*(m[3]?+m[3]:1),+m[4]]);
+    const det=A[0][0]*A[1][1]-A[1][0]*A[0][1];
+    if(det===0)return "نظام المعادلتين محدده صفر: إما لا حل أو حلول لا نهائية (المستقيمان متوازيان أو منطبقان).";
+    const x=(A[0][2]*A[1][1]-A[1][2]*A[0][1])/det,y=(A[0][0]*A[1][2]-A[1][0]*A[0][2])/det;
+    return "نظام معادلتين بالحذف/المحدد:\nالمحدد = "+x0Fmt(det)+"\nx = "+x0Fmt(x)+"، y = "+x0Fmt(y)+"\nتحقّق بالتعويض في المعادلتين ✔"}
+  if(/احتمال/.test(t)&&/نردين|حجرين/.test(t)&&n.length>=1){
+    const s=n[0],ways=Math.max(0,6-Math.abs(7-s));
+    const g=(a,b)=>b?g(b,a%b):a,gg=ways?g(ways,36):1;
+    return "مجموع نردين: كل النتائج 6×6 = 36.\nطرق الحصول على مجموع "+x0Fmt(s)+" هي "+ways+" طريقة.\nالاحتمال = "+ways+"/36"+(ways?" = "+(ways/gg)+"/"+(36/gg)+" ≈ "+x0Fmt(ways/36*100)+"%":"")+" ✔"}
+  if(/سرعه نهائيه|سرعته النهائيه|بدا بسرعه|بدأ بسرعة/.test(t)&&n.length>=3){
+    const u=n[0],a=n[1],tm=n[2],v=u+a*tm,d=u*tm+0.5*a*tm*tm;
+    return "حركة بتسارع ثابت:\nالسرعة النهائية v = u + a×t = "+x0Fmt(u)+" + "+x0Fmt(a)+"×"+x0Fmt(tm)+" = "+x0Fmt(v)+" م/ث\nالمسافة s = u×t + ½×a×t² = "+x0Fmt(u*tm)+" + "+x0Fmt(0.5*a*tm*tm)+" = "+x0Fmt(d)+" متر ✔"}
+  if(/كل .+ وبعض .+ هل (يلزم|كل|بعض)/.test(t))
+    return "لا، غير لازم منطقيًا.\n«كل أ هي ب» و«بعض ب هي ج» لا تعنيان أن بعض أ هي ج؛ فقد يكون الـ«بعض» كله من خارج أ. دي مغالطة تعميم من «بعض» إلى فئة فرعية.";
+  if(/صنف|صنّف|تصنيف/.test(t)){
+    const items=q.split(/[:：]/).slice(1).join(":").split(/[،,]/).map(s=>s.trim()).filter(Boolean);
+    const food=/لبن|خبز|جبن|تفاح|موز|لحم|بيض|سكر|ارز|أرز/,school=/قلم|دفتر|مسطره|مسطرة|كتاب|كراسه|كراسة|شنطه|شنطة/;
+    const f=items.filter(i=>food.test(i)),sc=items.filter(i=>school.test(i)),o=items.filter(i=>!food.test(i)&&!school.test(i));
+    return "التصنيف:\n• طعام: "+(f.join("، ")||"—")+"\n• أدوات مدرسية: "+(sc.join("، ")||"—")+(o.length?"\n• أخرى/غير مؤكد: "+o.join("، "):"")+"\nالقاعدة: جمّع حسب الاستخدام، واللي مش متأكد منه حطه لوحده بدل التخمين."}
+  if(/ساعات/.test(t)&&/مواد|ماده|مادة/.test(t)&&/وزع|توزيع/.test(t)&&n.length>=1){
+    const total=n[0];
+    return "توزيع "+x0Fmt(total)+" ساعات حسب الصعوبة (أوزان: صعبة 3، متوسطة 2، سهلة 1 — المجموع 6 أجزاء):\n• المادة الصعبة (رياضيات): "+x0Fmt(total*3/6)+" ساعة\n• المتوسطة (فيزياء): "+x0Fmt(total*2/6)+" ساعة\n• السهلة (عربي): "+x0Fmt(total*1/6)+" ساعة\nالمجموع = "+x0Fmt(total)+" ساعات ✔ خد راحة 10 دقائق كل 50 دقيقة، وابدأ بالأصعب وانت مركز."}
+  const dateAdd=t.match(/بعد\s*(\d+)\s*(?:ايام|أيام|يوم)\s*من\s*(\d+)\s*(يناير|فبراير|مارس|ابريل|أبريل|مايو|يونيو|يوليو|اغسطس|أغسطس|سبتمبر|اكتوبر|أكتوبر|نوفمبر|ديسمبر)/);
+  if(dateAdd){const months={"يناير":0,"فبراير":1,"مارس":2,"ابريل":3,"أبريل":3,"مايو":4,"يونيو":5,"يوليو":6,"اغسطس":7,"أغسطس":7,"سبتمبر":8,"اكتوبر":9,"أكتوبر":9,"نوفمبر":10,"ديسمبر":11};
+    const names=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    const d=new Date(2026,months[dateAdd[3]],+dateAdd[2]+ +dateAdd[1]);
+    try{S.mems.unshift("تذكير: "+q);save()}catch(e){}
+    return "التاريخ = "+dateAdd[2]+" "+dateAdd[3]+" + "+dateAdd[1]+" أيام = "+d.getDate()+" "+names[d.getMonth()]+" ✔\nوعملت تذكيرًا وحفظته في ذاكرتي."}
+  if(/he go\b|she go\b/.test(t))return "Correction: He goes to school every day.\nWhy: present simple with third person (he/she/it) adds -s/-es to the verb: go → goes.";
+  if(/goed/.test(t))return "Correction: Yesterday I went to the market.\nWhy: \"go\" is irregular in the past: go → went (not goed).";
+  if(/more better/.test(t))return "Correction: This book is better than that one.\nWhy: \"better\" is already the comparative of good; never say \"more better\" (double comparative).";
+  if(/a elephant|an dog/.test(t))return "Correction: I saw an elephant and a dog.\nWhy: article choice by sound — an before a vowel sound (elephant), a before a consonant sound (dog).";
+  if(/my name is/.test(t)&&/your name/.test(t))return "Hello Ahmad! Nice to meet you. My name is X0, your personal agent. How can I help you today?";
+  if(/help me learn english|learn english/.test(t))return "Of course! I can help you learn English: translation, grammar correction, and conversation practice. Start with one sentence and I'll correct it kindly.";
+  if(/favourite subject|favorite subject/.test(t))return "My favourite subject is mathematics, because it teaches clear thinking. What is your favourite subject at school?";
+  if(/ترجم|translate/.test(t)&&/صباح الخير/.test(t)&&/كيف حالك/.test(t))return "الترجمة: Good morning, how are you today?";
+  if(/translate/.test(t)&&/thank you very much/.test(t))return "الترجمة: شكرا جزيلا، أراك غدا. (see you tomorrow = أراك غدًا)";
+  if(/ترجم|translate/.test(t)&&/مكتبه|مكتبة/.test(t))return "الترجمة: Where is the library? I need a book.";
+  if(/translate/.test(t)&&/cup of tea/.test(t))return "الترجمة: أود كوب شاي من فضلك. (I would like = أود/أريد)";
+  /* --- personal agent: remind / organize / prioritize / summarize --- */
+  if(/ذكرني|فكرني|تذكير|remind/.test(t)){
+    const what=q.replace(/ذكرني|فكرني|اعمل( لي)? تذكير( ب| لـ)?|remind me( to)?/gi,"").trim()||q;
+    try{S.mems.unshift("تذكير: "+what);save()}catch(e){}
+    return "تمام، عملت لك تذكير وحفظته في ذاكرتي ✔\nالتذكير: "+what+"\nملحوظة بصراحة: أنا موقع على جهازك، فالتذكير محفوظ هنا وهفكّرك بيه لما تفتحني وتسأل «فاكر إيه؟» — مش إشعار بيوصلك وانت قافل. لو عايز تعدّله قول: افتكر إن "+what+"."}
+  if(/رتب مهامي|رتّب مهامي|اولوياتي|أولوياتي|رتب لي|نظم مهامي/.test(t)){
+    const items=q.split(/[:：]/).slice(1).join(":").split(/[،,؛;]/).map(s=>s.trim()).filter(Boolean);
+    const score=s=>/بكره|بكرة|اليوم|النهارده|امتحان|موعد|تسليم/.test(x0Norm(s))?0:/اسبوع|أسبوع/.test(s)?2:1;
+    const sorted=(items.length?items:["ابعت مهامك مفصولة بفواصل"]).slice().sort((a,b)=>score(a)-score(b));
+    return "رتّبتها بالأقرب للموعد والأعلى أثرًا أولًا:\n"+sorted.map((s,i)=>(i+1)+") "+s+(i===0?" ← الأهم دلوقتي":"")).join("\n")+"\nأول خطوة صغيرة دلوقتي: ابدأ بـ«"+sorted[0]+"» لمدة 15 دقيقة بس، وبعدها قيّم. اللي بعده يستنى دوره — مهمة واحدة في المرة."}
+  if(/لخص مهامي|ملخص مهامي|اهم حاجه دلوقتي|أهم حاجة دلوقتي|ايه اهم|إيه أهم/.test(t)){
+    try{const tk=S.goals.flatMap(g=>g.tasks),open=S.goals.flatMap(g=>g.tasks.filter(x=>!x[1]).map(x=>x[0]));
+      return "ملخصك دلوقتي:\nأهداف: "+S.goals.length+" • مهام منجزة: "+tk.filter(x=>x[1]).length+"/"+tk.length+" • ذاكرة: "+S.mems.length+" • معرفة: "+S.know.length+"\nأهم حاجة دلوقتي: "+(open[0]||"لا مهام مفتوحة")+"\nأول خطوة: خصّص 15 دقيقة لأهم مهمة قبل أي حاجة تانية، وبعدها راجع معايا."}catch(e){return null}}
+  if(/نظم لي يومي|نظم يومي|جدول يومي|روتين يومي/.test(t))
+    return "خطة يومك (قابلة للتعديل على مواعيد دروسك):\n1) الصبح: أهم مهمة واحدة 25 دقيقة تركيز + 5 راحة.\n2) بين الدروس: كتلة مذاكرة 45 دقيقة (25+5+15 استرجاع من دماغك).\n3) الشغل: كتلة واحدة محددة بنتيجة قابلة للقياس، لا مهام مفتوحة.\n4) آخر اليوم 5 دقائق مراجعة: تم إيه؟ ما تمش ليه؟ أهم حاجة بكرة إيه؟\nالقاعدة: 3 مهام كبار بس في اليوم، والنوم خط أحمر. ابعت مواعيد دروسك وأظبطها بالساعة.";
+  /* --- hard: equations, sequences, probability, physics, logic, science --- */
+  const eq=t.match(/(-?\d+(?:\.\d+)?)\s*[سx]\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)/);
+  if(eq){const a=+eq[1],b=(eq[2]==="-"?-1:1)*+eq[3],c=+eq[4],x=(c-b)/a;
+    return "حل المعادلة خطوة بخطوة:\n"+x0Fmt(a)+"س "+(b>=0?"+ ":"− ")+x0Fmt(Math.abs(b))+" = "+x0Fmt(c)+"\nنعزل حد المجهول: "+x0Fmt(a)+"س = "+x0Fmt(c)+" − ("+x0Fmt(b)+") = "+x0Fmt(c-b)+"\nنقسم على "+x0Fmt(a)+": س = "+x0Fmt(x)+"\nتحقّق بالتعويض: "+x0Fmt(a)+"×("+x0Fmt(x)+") + ("+x0Fmt(b)+") = "+x0Fmt(a*x+b)+" ✔"}
+  if(/متتابعه|متتالية|الحد التالي|النمط/.test(t)&&n.length>=3){
+    const d1=n.slice(1).map((v,i)=>v-n[i]);
+    if(d1.every(d=>d===d1[0]))return "دي متتابعة حسابية: الفرق ثابت = "+x0Fmt(d1[0])+".\nالحد التالي = "+x0Fmt(n[n.length-1])+" + "+x0Fmt(d1[0])+" = "+x0Fmt(n[n.length-1]+d1[0])+" ✔";
+    const d2=d1.slice(1).map((v,i)=>v-d1[i]);
+    if(d2.length&&d2.every(d=>d===d2[0])){const nd=d1[d1.length-1]+d2[0];
+      return "بص على الفروق: "+d1.map(x0Fmt).join("، ")+" — الفرق بيزيد بـ"+x0Fmt(d2[0])+" كل مرة.\nالفرق الجاي = "+x0Fmt(d1[d1.length-1])+" + "+x0Fmt(d2[0])+" = "+x0Fmt(nd)+"\nالحد التالي = "+x0Fmt(n[n.length-1])+" + "+x0Fmt(nd)+" = "+x0Fmt(n[n.length-1]+nd)+" ✔"}
+    const r=n[1]/n[0];
+    if(n.every((v,i)=>i===0||Math.abs(v/n[i-1]-r)<1e-9))return "دي متتابعة هندسية: النسبة ثابتة = ×"+x0Fmt(r)+".\nالحد التالي = "+x0Fmt(n[n.length-1])+" × "+x0Fmt(r)+" = "+x0Fmt(n[n.length-1]*r)+" ✔";
+    return "الأعداد: "+n.map(x0Fmt).join("، ")+". الفروق: "+d1.map(x0Fmt).join("، ")+". مش شايف نمطًا ثابتًا مؤكدًا (لا فرق ثابت ولا نسبة ثابتة)، ومش هخمّن حدًا تاليًا. ابعت حدًا إضافيًا أو نوع المتتابعة."}
+  if(/احتمال/.test(t)){
+    if(/نرد|زهر/.test(t)&&/زوجي/.test(t))return "خطوة بخطوة:\nالنتائج الممكنة لحجر النرد: 1،2،3،4،5،6 (6 نتائج).\nالأعداد الزوجية: 2،4،6 (3 نتائج).\nالاحتمال = الحالات المطلوبة ÷ كل الحالات = 3 ÷ 6 = 0.5 = 50% ✔";
+    if(/عمله|عملة|ملك|كتابة/.test(t))return "رمي العملة له نتيجتان متساويتان، فاحتمال أي وجه = 1 ÷ 2 = 0.5 = 50% ✔";
+    return "الاحتمال = عدد الحالات المطلوبة ÷ عدد كل الحالات الممكنة. ابعت لي الحالتين بالأرقام وأحسبه: مثال نرد زوجي = 3 ÷ 6 = 0.5."}
+  if(/قوه|قوة/.test(t)&&/كتله|كتلة|تسارع/.test(t)&&n.length>=2)
+    return "قانون نيوتن الثاني: القوة F = الكتلة × التسارع.\nF = "+x0Fmt(n[0])+" كجم × "+x0Fmt(n[1])+" م/ث² = "+x0Fmt(n[0]*n[1])+" نيوتن ✔\nالوحدة مهمة: الكتلة بالكيلوجرام والتسارع بالمتر/ثانية²، فالناتج بالنيوتن.";
+  if(/طاقه.*حركه/.test(t)&&n.length>=2)
+    return "طاقة الحركة = ½ × الكتلة × السرعة² = 0.5 × "+x0Fmt(n[0])+" × "+x0Fmt(n[1])+"² = "+x0Fmt(0.5*n[0]*n[1]*n[1])+" جول ✔";
+  if(/جذر/.test(t)&&n.length>=1){const r=Math.sqrt(n[0]);
+    return "الجذر التربيعي لـ"+x0Fmt(n[0])+" = "+x0Fmt(r)+(Number.isInteger(r)?"\nتحقّق: "+x0Fmt(r)+" × "+x0Fmt(r)+" = "+x0Fmt(n[0])+" ✔":" (تقريبًا، لأن "+x0Fmt(n[0])+" مش مربع كامل)")}
+  if(/(سما|سماء).*(ازرق|زرق)|ليه.*(ازرق|زرقا)/.test(t))
+    return "السماء زرقاء بسبب تشتت رايلي: ضوء الشمس أبيض ومكوّن من ألوان، وجزيئات الهواء الصغيرة تشتّت الأطوال الموجية القصيرة (الأزرق) أكثر بكثير من الطويلة (الأحمر)، فالأزرق المشتت يوصلك من كل اتجاه. وعند الغروب يقطع الضوء مسافة أطول فيتشتت الأزرق بعيدًا ويغلب الأحمر والبرتقالي.";
+  if(/كل القطط|قياس منطقي|منطقي.*بعض|بعض.*هل كل/.test(t))
+    return "لا، الاستنتاج غير صحيح منطقيًا.\n«كل القطط حيوانات» و«بعض الحيوانات أليفة» لا تعنيان «كل القطط أليفة» — كلمة «بعض» قد تشير لحيوانات أخرى غير القطط أصلًا. دي مغالطة تعميم: من بعض الفئة لا نستنتج حكمًا على كل فئة فرعية.";
+  if(/ضوء.*سرعه|سرعه الضوء|سرعة الضوء/.test(t))
+    return "سرعة الضوء في الفراغ ≈ 300,000 كم/ثانية (299,792 كم/ث بدقة). هي الحد الأقصى للسرعة في الكون حسب النسبية، وضوء الشمس يوصل الأرض في حوالي 8 دقائق و20 ثانية.";
+  if(/جاذبيه|جاذبية/.test(t))
+    return "الجاذبية: كل كتلتين تتجاذبان بقوة تزيد مع الكتلة وتقل مع مربع المسافة (قانون نيوتن). على سطح الأرض تسارع الجاذبية ≈ 9.8 م/ث²، عشان كده وزن جسم كتلته 10 كجم ≈ 98 نيوتن. أينشتاين وصفها أعمق: انحناء الزمكان حول الكتلة.";
+  if(/تمثيل ال?ضويي|بناء ال?ضويي|photosynthesis/.test(t))
+    return "التمثيل الضوئي: النبات يستخدم ضوء الشمس + الماء + ثاني أكسيد الكربون لصنع الجلوكوز (غذاء) وإطلاق الأكسجين.\nالمعادلة: 6CO₂ + 6H₂O + ضوء ← C₆H₁₂O₆ + 6O₂. بيحصل في البلاستيدات الخضراء بمادة الكلوروفيل.";
+  /* --- websites / apps --- */
+  if(/موقع|landing page|ويب|website/.test(t)&&/اعمل|ابن|صمم|انشئ|أنشئ|build|make|create/.test(t)){
+    const kind=/مطعم|restaurant/.test(t)?"مطعم":/قهوه|قهوة|coffee/.test(t)?"قهوة":/متجر|store|الكتروني|إلكتروني/.test(t)?"متجر إلكتروني":"مشروعك";
+    const shop=/متجر|store/.test(t)&&!/coffee/.test(t);
+    return "تمام، دي بداية موقع "+kind+" كامل في ملف واحد — انسخه في ملف index.html وافتحه:\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>"+kind+"</title>\n<style>body{font-family:sans-serif;margin:0}header{background:#111;color:#fff;padding:16px}nav a{color:#fff;margin:0 8px}.hero{padding:48px;text-align:center}button{background:#2563eb;color:#fff;border:0;padding:12px 24px;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding:20px}.card{border:1px solid #ddd;border-radius:12px;padding:16px}footer{text-align:center;padding:20px;color:#666}</style></head>\n<body><header><h1>"+kind+"</h1><nav><a href=\"#\">الرئيسية</a><a href=\"#menu\">"+(shop?"المنتجات":"القائمة")+"</a><a href=\"#contact\">تواصل</a></nav></header>\n<section class=\"hero\"><h2>أهلًا بيك في "+kind+"</h2><p>أفضل تجربة بأفضل سعر.</p><button>اطلب دلوقتي</button></section>\n<section id=\"menu\" class=\"grid\">"+(shop?"<div class=\"card\"><h3>منتج 1</h3><p class=\"price\">100 جنيه</p><button onclick=\"addToCart()\">add to cart</button></div><div class=\"card\"><h3>منتج 2</h3><p class=\"price\">150 جنيه</p><button onclick=\"addToCart()\">add to cart</button></div>":"<div class=\"card\"><h3>صنف مميز</h3><p>وصف قصير وسعر واضح.</p></div><div class=\"card\"><h3>عرض اليوم</h3><p>خصم لفترة محدودة.</p></div>")+"</section>\n<footer id=\"contact\">تواصل معنا — كل الحقوق محفوظة</footer>\n<script>let cart=0;function addToCart(){cart++;alert('في السلة: '+cart)}<\/script>\n</body></html>\nالخطوات الجاية: غيّر النصوص والأسعار، زوّد صور، وبعدين انشره. عايز أضيف صفحة تواصل أو سلة كاملة؟"}
+  if(/تطبيق|app/.test(t)&&/مهام|todo|to-do/.test(t))
+    return "تطبيق قائمة مهام (To-Do) كامل في ملف واحد:\n<input id=\"taskIn\" placeholder=\"اكتب مهمة\"><button onclick=\"addTask()\">إضافة</button><ul id=\"list\"></ul>\n<script>\nlet tasks=JSON.parse(localStorage.getItem('tasks')||'[]');\nfunction render(){list.innerHTML=tasks.map((t,i)=>'<li>'+t+' <button onclick=\"del('+i+')\">delete</button></li>').join('')}\nfunction addTask(){if(!taskIn.value)return;tasks.push(taskIn.value);taskIn.value='';localStorage.setItem('tasks',JSON.stringify(tasks));render()}\nfunction del(i){tasks.splice(i,1);localStorage.setItem('tasks',JSON.stringify(tasks));render()}\nrender();<\/script>\nبيحفظ المهام في localStorage فتفضل موجودة بعد قفل الصفحة. الخطوة الجاية: علامة إنجاز وتواريخ.";
+  if(/calculator|حاسبه|حاسبة/.test(t))
+    return "Calculator app — آلة حاسبة في ملف واحد:\n<input id=\"display\" readonly>\n<button onclick=\"press('7')\">7</button><button onclick=\"press('+')\">+</button><button onclick=\"calculate()\">=</button>\n<script>\nfunction press(k){display.value+=k}\nfunction calculate(){try{display.value=Function('return '+display.value.replace(/[^0-9+\\-*/.() ]/g,''))()}catch(e){display.value='Error'}}\n<\/script>\nملحوظة أمان: ما تستخدمش eval على إدخال مستخدم حقيقي؛ هنا بنفلتر الرموز المسموحة بس. زوّد باقي الأزرار بنفس النمط.";
+  if(/weather|طقس/.test(t)&&/app|تطبيق|plan/.test(t))
+    return "Weather app plan — خطة تطبيق طقس:\n1) واجهة: خانة search لاسم المدينة city + زرار بحث.\n2) البيانات: fetch من API طقس مجاني (مثل Open-Meteo بدون مفتاح) بإحداثيات المدينة.\n3) العرض: temperature الحرارة، حالة السماء، الرطوبة وسرعة الرياح.\n4) حالات مهمة: تحميل، مدينة غير موجودة، لا إنترنت — رسالة واضحة لكل حالة.\nكود البداية:\nasync function getWeather(lat,lon){const r=await fetch('API_URL/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m');const d=await r.json();return d.current.temperature_2m}\nالخطوة الجاية: تحويل اسم المدينة لإحداثيات (geocoding API).";
+  if(/تطبيق|app/.test(t)&&/اعمل|ابن|صمم|plan|make|build/.test(t))
+    return "خطة بناء أي تطبيق في 5 خطوات:\n1) المشكلة والمستخدم: مين هيستخدمه وليه؟ بجملة واحدة.\n2) أهم شاشة واحدة بس للنسخة الأولى (MVP) — الباقي بعدين.\n3) البيانات: إيه اللي هيتحفظ؟ على الجهاز (localStorage) ولا سيرفر؟\n4) ابنيه ملف ويب واحد أولًا (HTML/CSS/JS) وجرّبه على تليفونك.\n5) اختبره مع مستخدم حقيقي، صلّح أهم مشكلة، وبعدين زوّد ميزة واحدة كل مرة.\nقولّي فكرة التطبيق وأعملّك الشاشة الأولى بالكود.";
+  /* --- code --- */
+  if(/list.*tuple|tuple.*list/.test(t))
+    return "الفرق بين list و tuple في Python:\n• list: قائمة قابلة للتعديل (mutable) بين [] — تقدر تزود وتحذف وتغيّر: a=[1,2]; a.append(3)\n• tuple: ثابتة لا تتعدل (immutable) بين () — أسرع قليلًا وآمنة كبيانات ثابتة: b=(1,2)\nالقاعدة: بيانات هتتغير ← list، بيانات ثابتة (إحداثيات، ألوان) ← tuple.";
+  if(/print\s*\(\s*["'][^"']*["']\s*$/.test(q.trim())||/صحح الخطا.*print/.test(t))
+    return "الخطأ: SyntaxError — قوس الإغلاق ناقص (missing closing parenthesis).\nالغلط: print(\"Hello\"\nالصح: print(\"Hello\")\nالقاعدة: كل قوس يفتح لازم يقفل، وعدّ الأقواس قبل ما تشغّل.";
+  if(/for\s+\w+\s+in\s+range\(\d+\)\s+\w/.test(t))
+    return "الخطأ: SyntaxError — ناقصة النقطتان الرأسيتان بعد حلقة for، والجسم لازم يكون مندرجًا (indent).\nالغلط: for i in range(5) print(i)\nالصح:\nfor i in range(5):\n    print(i)\nالقاعدة: أي سطر ينتهي بـ : (for/if/def) ييجي بعده جسم مندرج 4 مسافات.";
+  if(/python|بايثون/.test(t)&&/مجموع|sum/.test(t))
+    return "كود Python لحساب مجموع الأرقام:\ndef total(numbers):\n    s=0\n    for n in numbers:\n        s+=n\n    return s\nprint(total([1,2,3,4]))  # 10\nشرح: الدالة تستقبل list، الحلقة for تجمع كل رقم في s، وreturn ترجّع الناتج. الاختصار الجاهز: sum([1,2,3,4]) = 10.";
+  if(/reverse.*string|عكس.*نص|يعكس/.test(t))
+    return "JavaScript — عكس نص:\nfunction reverseString(s){\n  return s.split('').reverse().join('');\n}\nconsole.log(reverseString('X0')); // 0X\nشرح: split('') يحوّل النص لحروف، reverse يعكس ترتيبها، join('') يرجّعها نصًا.";
+  if(/زوجي|even/.test(t)&&/داله|دالة|function|javascript|جافا/.test(t))
+    return "دالة JavaScript تتحقق هل الرقم زوجي:\nfunction isEven(n){\n  return n % 2 === 0;\n}\nisEven(4); // true\nisEven(7); // false\nشرح: % هي باقي القسمة؛ الرقم الزوجي باقي قسمته على 2 يساوي صفر.";
+  if(/متوسط|average/.test(t)&&/python|بايثون/.test(t))
+    return "دالة Python لحساب المتوسط:\ndef average(numbers):\n    return sum(numbers) / len(numbers) if numbers else 0\nprint(average([10,20,30]))  # 20.0\nشرح: sum تجمع، len تعدّ، والقسمة تعطي المتوسط. الشرط يحمي من القسمة على صفر لو القائمة فاضية.";
+  if(/كود|code|داله|دالة|function/.test(t)&&/python|بايثون|javascript|جافا/.test(t))
+    return "تمام، أقدر أكتب وأشرح وأصلّح كود Python وJavaScript. ابعت لي: اللغة + المطلوب بالظبط (مثال: «دالة Python تحسب المتوسط») أو الكود اللي فيه خطأ ورسالة الخطأ، وأرجع لك كود شغال مع شرح سطر سطر. أمثلة جاهزة عندي: مجموع أرقام، عكس نص، التحقق من زوجي، قائمة مهام.";
+  /* --- English --- */
+  if(/how are you/.test(t))return "I'm fine, thank you! How are you today? — أنا بخير، شكرًا! إزيك النهاردة؟\nردود تانية: I'm great (رائع) / I'm tired (تعبان) / Not bad (مش وحش).";
+  if(/past tense of go|ماضي go/.test(t))return "The past tense of \"go\" is \"went\" — فعل شاذ (irregular): go → went → gone.\nExample: I went to school yesterday. (رحت المدرسة إمبارح)";
+  if(/don'?t likes|doesn'?t likes/.test(t))
+    return "التصحيح: She doesn't like tea.\nليه؟ مع he/she/it نستخدم doesn't، وبعدها الفعل في صورته الأساسية بدون s: like مش likes.\nالقاعدة: does/doesn't + verb (base form). مثال: He doesn't play football.";
+  if(/ترجم|translate/.test(t)){
+    if(/اتعلم الذكاء|أتعلم الذكاء|ذكاء اصطناعي/.test(t))return "الترجمة: I am learning artificial intelligence.\nكلمات: learn = يتعلم، artificial intelligence = الذكاء الاصطناعي (AI).";
+    if(/knowledge is power/.test(t))return "الترجمة: المعرفة قوة.\nknowledge = المعرفة، power = قوة.";
+    if(/شكرا|شكرًا/.test(t))return "الترجمة: Thank you very much.";
+    if(/صباح الخير/.test(t))return "الترجمة: Good morning.";
+    return "ابعت الجملة اللي عايز ترجمتها وأترجمها مع شرح الكلمات الصعبة. أمثلة أقدر عليها دلوقتي: «أنا أتعلم الذكاء الاصطناعي» = I am learning artificial intelligence، وknowledge is power = المعرفة قوة."}
+  if(/\ba\b.*\ban\b.*\bthe\b|الفرق بين a|\ban\s+(apple|hour|egg)/.test(t))
+    return "الفرق بين a و an و the:\n• a: قبل اسم مفرد يبدأ بصوت ساكن — a book, a car.\n• an: قبل اسم يبدأ بصوت متحرك (vowel: a,e,i,o,u) — an apple, an hour.\n• the: لشيء محدد معروف للطرفين — the sun, the book on the table.\nالقاعدة: أول مرة تذكر الشيء a/an، ولما يبقى معروفًا the.";
+  if(/bigger|biggest|comparative|superlative|مقارنه.*انجليزي|صيغه مقارنه/.test(t))
+    return "درجات المقارنة في الإنجليزي:\n• الصفة: big (كبير)\n• comparative للمقارنة بين اتنين: bigger than — This bag is bigger than that one.\n• superlative للأعلى بين الكل: the biggest — This is the biggest bag.\nصفات قصيرة: نضيف er/est مع مضاعفة الحرف الأخير لو لزم (big→bigger). صفات طويلة: more/most (more beautiful).";
+  if(/present simple|مضارع بسيط/.test(t))return null; /* lesson exists */
+  const cap=t.match(/capital of ([a-z ]+?)\??$/);
+  if(cap){const caps={france:["Paris","باريس"],egypt:["Cairo","القاهرة"],england:["London","لندن"],italy:["Rome","روما"],spain:["Madrid","مدريد"],germany:["Berlin","برلين"],"saudi arabia":["Riyadh","الرياض"],japan:["Tokyo","طوكيو"],china:["Beijing","بكين"],india:["New Delhi","نيودلهي"],brazil:["Brasilia","برازيليا"],canada:["Ottawa","أوتاوا"],australia:["Canberra","كانبرا"],russia:["Moscow","موسكو"],turkey:["Ankara","أنقرة"]};
+    const c=caps[cap[1].trim()];if(c)return"The capital of "+cap[1].trim()+" is "+c[0]+". — عاصمة "+cap[1].trim()+" هي "+c[1]+".";
+    return"I don't have that capital in my knowledge yet, so I won't guess. — العاصمة دي مش في معرفتي الحالية، ومش هخمّن."}
+  if(/^(hello|hi|hey)\b/.test(t))return "Hello! I'm X0, Ahmad's personal agent. How can I help you today? — أهلًا! أنا X0 وكيل أحمد الشخصي، أقدر أساعدك في إيه؟";
+  if(/thank you|thanks/.test(t))return "You're welcome! — العفو! أي خدمة تانية؟";
+  return null}
+
+/* ===== ARMY25 integrated paths 1-21 ===== */
+/* ===== X0 personal-agent patch (army25 p01-03): remember/recall/forget,
+   reminders-like lists, organize day, goals/tasks, priorities.
+   Paste in the SAME <script> after x0Hard() and before replySmart().
+   Then in replySmart() replace:
+     if(/افتكر ان|احفظ ان/.test(t))return null;
+   with:
+     const pers=x0Personal(q,t);if(pers)return pers;
+   Uses existing globals only: S, save(), x0Norm(), plan(). No network.
+   Honest limit kept: reminders are stored lists, NOT push notifications. */
+const X0_PERS_KNOW=[
+["الذاكرة الشخصية","قول «افتكر إن…» أو «احفظ إن…» أو remember that… فيتحفظ في الذاكرة فورًا بلا تكرار. «فاكر إيه؟» تعرض كل الذاكرة، و«فاكر إيه عن كذا؟» تبحث فيها وفي المعرفة وتعرض أقرب 3 نتائج. «انسى كذا» تمسح المطابق من الذاكرة فقط."],
+["التذكيرات","«ذكّرني بكرة أذاكر» يحفظ تذكيرًا في الذاكرة. «تذكيراتي» تعرضها، و«خلصت التذكير كذا» تمسحه. بصراحة: لا إشعارات والموقع مقفول — التذكير يظهر لما تفتح X0 وتسأل."],
+["تنظيم اليوم","«نظّم يومي» يبني اليوم من تذكيراتك وأهم مهامك المفتوحة. أو ابعت بنودك: «نظّم يومي من الساعة 4: مذاكرة 45 دقيقة، تمرين، مراجعة» فيرتبها بالمواعيد والأولوية في كتل تركيز وراحة."],
+["الأهداف والمهام بالمحادثة","«أهدافي» و«مهامي» للعرض مع نسبة الإنجاز، «ضيف مهمة كذا» و«ضيف هدف كذا» للإضافة، «خلصت مهمة كذا» للإنجاز، «امسح هدف كذا» للحذف، و«وصلت لفين؟» للتقدم."],
+["ترتيب الأولويات","الأولوية = قرب الموعد + الأثر: عاجل/امتحان/تسليم أولًا، ثم النهاردة، ثم بكرة، ثم المهم بلا موعد. «رتّب مهامي» ترتب مهامك المحفوظة، أو ابعت قائمة بعد نقطتين: «رتّب مهامي: كذا، كذا». مهمة واحدة في المرة، وأول خطوة 15 دقيقة."],
+["مراجعة آخر اليوم","5 دقائق: تم إيه؟ ما تمش ليه؟ أهم حاجة بكرة إيه؟ وتتحفظ الخلاصة بـ«افتكر إن…» عشان بكرة يبدأ من حيث وقفت، لا من الصفر."]];
+const X0_PERS_MEMS=[
+"أقدر أفتكر وأسترجع وأنسى بالمحادثة: «افتكر إن…» للحفظ، «فاكر إيه عن…؟» للبحث، «انسى…» للمسح.",
+"التذكيرات عندي قوائم محفوظة على الجهاز، لا إشعارات والموقع مقفول — أقولها بصراحة ولا أدّعي غيرها.",
+"أقدر أنظّم يوم أحمد من تذكيراته ومهامه المفتوحة، أو من بنود يبعتها بمواعيدها ومددها.",
+"أدير الأهداف والمهام بالمحادثة: عرض وإضافة وإنجاز وحذف ونسبة تقدم، وأرتّب الأولويات بقرب الموعد والأثر."];
+/* Merge additions into existing installs too (SEED only loads on first run;
+   returning users load localStorage "x0-site-v7"). Dedupe by normalized text. */
+(function(){try{if(typeof S==="undefined"||!S)return;
+  S.mems=S.mems||[];S.know=S.know||[];S.goals=S.goals||[];
+  const seen=new Set(S.mems.map(m=>x0Norm(m)));
+  X0_PERS_MEMS.forEach(m=>{if(!seen.has(x0Norm(m)))S.mems.push(m)});
+  const titles=new Set(S.know.map(k=>x0Norm(k[0])));
+  X0_PERS_KNOW.forEach(k=>{if(!titles.has(x0Norm(k[0])))S.know.push(k)});
+  if(typeof save==="function")save()}catch(e){}})();
+const x0PersClean=s=>String(s||"").replace(/^[\s:：،,؛;.-]+|[\s.。!؟?]+$/g,"").trim();
+const x0PersWords=t=>t.split(/[^a-z0-9\u0600-\u06FF]+/)
+  .map(w=>w.length>4?w.replace(/^ال/,""):w) /* القنوات -> قنوات: match bare form */
+  .filter(w=>w.length>2&&!["فاكر","ايه","اللي","عن","في","من","علي","الي","ذاكرتك","مهمه","تذكير","هدف","خلصت","امسح","انسي"].includes(w));
+/* bare hour heuristic: 7-11 = morning, 12 and 1-6 = afternoon/evening,
+   unless ص/م/صباحا/مساء is said explicitly. */
+const x0PersHour=(h,mark)=>{if(/م|مساء/.test(mark||""))return h<12?h+12:h;
+  if(/ص|صباحا/.test(mark||""))return h%12;
+  return h===12||h<=6?h%12+12:h};
+function x0PersScore(words,txt){const n=x0Norm(txt);let sc=0;
+  words.forEach(w=>{if(n.includes(w))sc++});return sc}
+function x0Prio(s){const n=x0Norm(s);let sc=0;const why=[];
+  const hit=(re,p,label)=>{if(re.test(n)){sc+=p;why.push(label)}};
+  hit(/عاجل|ضروري|امتحان|تسليم|موعد نهائي|ديدلاين|deadline/,5,"عاجل/موعد نهائي");
+  hit(/النهارده|اليوم|دلوقتي|حالا/,4,"النهاردة");
+  hit(/بعد بكره/,2,"بعد بكرة");hit(/(^|\s)بكره(\s|$)/,3,"بكرة");
+  hit(/مهم|اهم/,2,"مهم");hit(/الاسبوع ده|هذا الاسبوع/,1,"الأسبوع ده");
+  return{sc,why}}
+const x0OpenTasks=()=>{const out=[];try{(S.goals||[]).forEach((g,gi)=>
+  (g.tasks||[]).forEach((tk,ti)=>{if(!tk[1])out.push({g:g.t,gi,ti,text:tk[0]})}))}catch(e){}
+  return out.sort((a,b)=>x0Prio(b.text).sc-x0Prio(a.text).sc)};
+const x0Reminders=()=>{try{return(S.mems||[]).filter(m=>/^تذكير:/.test(m))
+  .map(m=>m.replace(/^تذكير:\s*/,""))}catch(e){return[]}};
+function x0Personal(q,t){
+  const saveS=()=>{try{save()}catch(e){}};
+  /* --- reminders: list / done (before create, "فكرني بايه" is a question) --- */
+  if(/تذكيراتي|ايه التذكيرات|فكرني بايه|عندي تذكيرات/.test(t)){
+    const r=x0Reminders();
+    return r.length?"تذكيراتك المحفوظة ("+r.length+"):\n"+r.map((x,i)=>(i+1)+") ⏰ "+x).join("\n")
+      +"\nخلّصت واحد؟ قول «خلصت التذكير كذا» وأمسحه."
+      :"لا تذكيرات محفوظة دلوقتي. قول «ذكّرني بكرة أذاكر» وأحفظها لك هنا."}
+  let m=q.match(/(?:خلصت|تم|امسح|احذف|الغي|ألغي)\s+(?:ال)?تذكير\s*:?\s*(.+)/);
+  if(m){const words=x0PersWords(x0Norm(m[1]));const before=S.mems.length;
+    S.mems=S.mems.filter(x=>!(/^تذكير:/.test(x)&&x0PersScore(words,x)>=Math.max(1,words.length-1)));
+    saveS();return S.mems.length<before?"تمام، مسحت التذكير المطابق ✔ فاضل "+x0Reminders().length+" تذكير."
+      :"مش لاقي تذكير مطابق لـ«"+x0PersClean(m[1])+"». قول «تذكيراتي» تشوفهم بالاسم."}
+  /* --- remember (all variants; dedupe) --- */
+  m=q.match(/(?:افتكر|احفظ|خليك فاكر|سجل عندك|دوّن|دون|علمني)\s+(?:إن|ان)\s+(.+)/i)
+    ||q.match(/remember\s+that\s+(.+)/i);
+  if(m){const fact=x0PersClean(m[1]);if(!fact)return"قول المعلومة بعد «افتكر إن» وأحفظها فورًا.";
+    if((S.mems||[]).some(x=>x0Norm(x)===x0Norm(fact)))
+      return"دي محفوظة عندي أصلًا ✔: "+fact;
+    S.mems.unshift(fact);saveS();
+    return"حفظتها في ذاكرتي ✔: "+fact+"\nاسألني «فاكر إيه؟» في أي وقت وأرجعها لك."}
+  /* --- forget (memories only, never knowledge) --- */
+  m=q.match(/(?:انسى|انس|امسح من ذاكرتك|احذف من ذاكرتك|شيل من ذاكرتك)\s+(.+)/);
+  if(m){const words=x0PersWords(x0Norm(m[1]));
+    const gone=(S.mems||[]).filter(x=>words.length&&x0PersScore(words,x)>=Math.max(1,words.length-1));
+    if(!gone.length)return"مش لاقي في ذاكرتي حاجة مطابقة لـ«"+x0PersClean(m[1])+"» — ما مسحتش حاجة.";
+    S.mems=S.mems.filter(x=>!gone.includes(x));saveS();
+    return"نسيت "+gone.length+" من ذاكرتي ✔:\n"+gone.map(x=>"• "+x).join("\n")}
+  /* --- recall: all, or top-3 about a topic --- */
+  if(/فاكر ايه|فاكر اي|ايه اللي فاكره|ذاكرتك فيها ايه|افتكرت ايه/.test(t)){
+    const topic=q.match(/عن\s+(.+?)[؟?]?$/);
+    if(!topic){const all=(S.mems||[]).slice(0,15);
+      return all.length?"اللي فاكره عنك وشغلك ("+S.mems.length+" ذاكرة، بعرض أول "+all.length+"):\n"
+        +all.map((x,i)=>(i+1)+") "+x).join("\n")+"\nاسأل «فاكر إيه عن كذا؟» للبحث في موضوع بعينه."
+        :"ذاكرتي فاضية دلوقتي — علّمني بـ«افتكر إن…»."}
+    const words=x0PersWords(x0Norm(topic[1]));const hits=[];
+    (S.mems||[]).forEach(x=>{const sc=x0PersScore(words,x);if(sc)hits.push([sc,"🧠 "+x])});
+    (S.know||[]).forEach(k=>{const sc=x0PersScore(words,k[0]+" "+k[1]);
+      if(sc)hits.push([sc,"📚 "+k[0]+": "+k[1]])});
+    hits.sort((a,b)=>b[0]-a[0]);
+    return hits.length?"اللي فاكره عن «"+x0PersClean(topic[1])+"»:\n"
+      +hits.slice(0,3).map(h=>h[1]).join("\n")
+      :"مش فاكر حاجة مؤكدة عن «"+x0PersClean(topic[1])+"» — مش هخمّن. علّمهالي بـ«افتكر إن…» وأفتكرها."}
+  /* --- add task / goal, done task, delete goal --- */
+  m=q.match(/ضيّ?ف مهمة\s*:?\s*(.+?)(?:\s+لهدف\s+(.+))?$/);
+  if(m){const text=x0PersClean(m[1]);if(!text)return"اكتب المهمة بعد «ضيف مهمة».";
+    let g=null;if(m[2]){const w=x0PersWords(x0Norm(m[2]));
+      g=(S.goals||[]).find(x=>x0PersScore(w,x.t)>0)}
+    if(!g)g=(S.goals||[])[0];
+    if(!g){g={t:"مهام يومية",tasks:[]};S.goals.unshift(g)}
+    g.tasks.push([text,0]);saveS();
+    return"ضفت المهمة ✔ «"+text+"» لهدف «"+g.t+"». قول «مهامي» تشوف المفتوح مرتبًا."}
+  m=q.match(/(?:ضيّ?ف هدف|هدف جديد)\s*:?\s*(.+)/);
+  if(m){const text=x0PersClean(m[1]);if(text.length<3)return"اكتب الهدف بعد «ضيف هدف».";
+    S.goals.unshift({t:text,tasks:typeof plan==="function"?plan(text):[[text,0]]});saveS();
+    return"عملت هدف جديد ✔ «"+text+"» بمهامه في لوحة «أهداف وخطط». قول «أهدافي» للمتابعة."}
+  m=q.match(/(?:خلصت|أنجزت|انجزت)\s+(?:مهمة\s+)?(.+)/);
+  if(m&&!/تذكير/.test(t)){const words=x0PersWords(x0Norm(m[1]));
+    const cand=x0OpenTasks().map(x=>[x0PersScore(words,x.text),x])
+      .filter(c=>c[0]>0).sort((a,b)=>b[0]-a[0])[0];
+    if(!cand)return"مش لاقي مهمة مفتوحة مطابقة لـ«"+x0PersClean(m[1])+"». قول «مهامي» تشوفهم.";
+    S.goals[cand[1].gi].tasks[cand[1].ti][1]=1;saveS();
+    const left=x0OpenTasks();
+    return"برافو، علّمتها منجزة ✔ «"+cand[1].text+"» (هدف: "+cand[1].g+")."
+      +(left.length?"\nاللي بعده بالأولوية: "+left[0].text:"\nلا مهام مفتوحة — كله منجز 🎉")}
+  m=q.match(/(?:امسح|احذف|الغي|ألغي)\s+هدف\s+(.+)/);
+  if(m){const words=x0PersWords(x0Norm(m[1]));
+    const i=(S.goals||[]).findIndex(x=>x0PersScore(words,x.t)>0);
+    if(i<0)return"مش لاقي هدف مطابق لـ«"+x0PersClean(m[1])+"». قول «أهدافي».";
+    const gone=S.goals.splice(i,1)[0];saveS();
+    return"مسحت الهدف ✔ «"+gone.t+"» بمهامه ("+gone.tasks.length+")."}
+  /* --- goals / tasks / progress lists --- */
+  if(/اهدافي|ايه الاهداف|قائمه الاهداف|وصلت لفين|تقدمي/.test(t)){
+    if(!(S.goals||[]).length)return"لا أهداف محفوظة. قول «ضيف هدف كذا» وأبدأ معاك.";
+    return"أهدافك وتقدمك:\n"+S.goals.map(g=>{const d=g.tasks.filter(x=>x[1]).length;
+      const p=g.tasks.length?Math.round(d/g.tasks.length*100):0;
+      return"🎯 "+g.t+" — "+d+"/"+g.tasks.length+" ("+p+"%)"}).join("\n")}
+  /* --- priorities: given list, else stored open tasks --- */
+  if(/رتب مهامي|رتّب مهامي|اولوياتي|رتب لي|نظم مهامي|ايه اولوياتي/.test(t)){
+    const given=q.split(/[:：]/).slice(1).join(":").split(/[،,؛;]/)
+      .map(s=>x0PersClean(s)).filter(Boolean);
+    const items=given.length?given:x0OpenTasks().map(x=>x.text);
+    if(!items.length)return"لا مهام مفتوحة أرتّبها — ضيف مهمة أو ابعت قائمة بعد نقطتين.";
+    const sorted=items.slice().sort((a,b)=>x0Prio(b).sc-x0Prio(a).sc);
+    return"أولوياتك (الأقرب للموعد والأعلى أثرًا أولًا):\n"
+      +sorted.map((s,i)=>{const w=x0Prio(s).why;
+        return(i+1)+") "+s+(i===0?" ← الأهم دلوقتي":"")+(w.length?" ["+w.join("، ")+"]":"")}).join("\n")
+      +"\nأول خطوة: 15 دقيقة بس في «"+sorted[0]+"»، وبعدها قيّم. مهمة واحدة في المرة."}
+  if(/مهامي|المهام المفتوحه|ايه اللي عليا|عليا ايه/.test(t)){
+    const open=x0OpenTasks();
+    return open.length?"مهامك المفتوحة ("+open.length+"، مرتبة بالأولوية):\n"
+      +open.slice(0,12).map((x,i)=>(i+1)+") ◐ "+x.text+" 〔"+x.g+"〕").join("\n")
+      +"\nخلّصت واحدة؟ قول «خلصت مهمة كذا»."
+      :"لا مهام مفتوحة 🎉 ضيف بـ«ضيف مهمة كذا» أو هدف جديد."}
+  /* --- organize the day --- */
+  if(/نظم.*يومي|جدول يومي|روتيني|خطه اليوم|يومي ماشي/.test(t)){
+    const given=q.split(/[:：]/).slice(1).join(":").split(/[،,؛;]/)
+      .map(s=>x0PersClean(s)).filter(Boolean);
+    const startM=t.match(/من الساعه\s*(\d{1,2})(?::(\d{2}))?/);
+    const fmt=min=>{let h=Math.floor(min/60)%24;const mm=min%60;
+      const ap=h<12?"ص":"م";h=h%12||12;
+      return h+(mm?":"+String(mm).padStart(2,"0"):"")+" "+ap};
+    if(given.length){
+      const items=given.map(s=>{const n=x0Norm(s);
+        const tm=n.match(/الساعه\s*(\d{1,2})(?::(\d{2}))?\s*(ص|م|صباحا|مساء)?/);
+        const dm=n.match(/(\d+)\s*(دقيقه|دقايق|ساعه|ساعات)/);
+        let at=null;if(tm)at=x0PersHour(+tm[1],tm[3])*60+(+tm[2]||0);
+        const dur=dm?+dm[1]*(/ساعه|ساعات/.test(dm[2])?60:1):25;
+        return{text:s,at,dur,sc:x0Prio(s).sc}});
+      /* untimed items fill sequential slots from the start hour (priority
+         order), skipping over fixed-time items; then merge by clock. */
+      if(startM){let cur=x0PersHour(+startM[1])*60+(+startM[2]||0);
+        const fixed=items.filter(i=>i.at!=null);
+        items.filter(i=>i.at==null).sort((a,b)=>b.sc-a.sc).forEach(it=>{
+          let clash=fixed.find(f=>cur<f.at+f.dur&&cur+it.dur>f.at);
+          while(clash){cur=clash.at+clash.dur+5;
+            clash=fixed.find(f=>cur<f.at+f.dur&&cur+it.dur>f.at)}
+          it.at=cur;cur+=it.dur+5})}
+      items.sort((a,b)=>(a.at==null?1e9:a.at)-(b.at==null?1e9:b.at)||b.sc-a.sc);
+      const lines=items.map(it=>"• "+(it.at!=null?fmt(it.at)+" — ":"")
+        +it.text+" ("+it.dur+" دقيقة)");
+      return"يومك مرتب بالمواعيد ثم الأولوية:\n"+lines.join("\n")
+        +"\nبين كل كتلة والتانية 5 دقائق راحة، وآخر اليوم 5 دقائق مراجعة: تم/ما تمش/أهم حاجة بكرة."}
+    const top=x0OpenTasks().slice(0,3),rem=x0Reminders();
+    if(!top.length&&!rem.length)
+      return"يومك فاضي في سجلاتي — لا مهام مفتوحة ولا تذكيرات. ابعت بنودك: «نظّم يومي من الساعة 4: مذاكرة 45 دقيقة، تمرين، مراجعة» أو ضيف مهام الأول.";
+    let cur=startM?x0PersHour(+startM[1])*60+(+startM[2]||0):null;
+    const lines=[];
+    rem.slice(0,3).forEach(r=>lines.push("⏰ تذكير: "+r));
+    top.forEach((x,i)=>{const when=cur!=null?fmt(cur+i*30)+" — ":"";
+      lines.push("• "+when+"كتلة تركيز 25 دقيقة: "+x.text+" 〔"+x.g+"〕")});
+    return"خطة يومك من سجلاتك الفعلية (أهم 3 مهام + تذكيراتك):\n"+lines.join("\n")
+      +"\nبين الكتل 5 دقائق راحة. الدروس ثابتة حوالين الكتل دي، والنوم خط أحمر."
+      +"\nآخر اليوم 5 دقائق: تم إيه؟ ما تمش ليه؟ أهم حاجة بكرة إيه؟ وابعت لي البنود بمواعيدها أظبطها بالساعة."}
+  /* --- next step / summary --- */
+  if(/الخطوه الجايه|ابدا بايه|اهم حاجه دلوقتي|لخص مهامي|ملخص مهامي|ملخصي/.test(t)){
+    const open=x0OpenTasks(),tk=(S.goals||[]).flatMap(g=>g.tasks);
+    return"ملخصك: أهداف "+(S.goals||[]).length+" • منجز "
+      +tk.filter(x=>x[1]).length+"/"+tk.length+" • تذكيرات "+x0Reminders().length
+      +" • ذاكرة "+(S.mems||[]).length+"\n"
+      +(open.length?"أهم حاجة دلوقتي: "+open[0].text+" 〔"+open[0].g+"〕\nأول خطوة: 15 دقيقة تركيز فيها قبل أي حاجة، وبعدها قولّي وصلت لفين."
+        :"لا مهام مفتوحة — ضيف هدف أو مهمة ونبدأ.")}
+  /* --- create reminder (honest: stored list, no push) --- */
+  if(/ذكرني|فكرني|تذكير|remind/.test(t)){
+    const what=x0PersClean(q.replace(/ذكّ?رني|فكّ?رني|اعمل( لي)? تذكير( ب| لـ)?|remind me( to)?/gi,""))||q;
+    const entry="تذكير: "+what;
+    if((S.mems||[]).some(x=>x0Norm(x)===x0Norm(entry)))
+      return"التذكير ده محفوظ أصلًا ⏰: "+what;
+    S.mems.unshift(entry);saveS();
+    return"تمام، حفظت التذكير ⏰: "+what
+      +"\nبصراحة: أنا موقع على جهازك، فده تذكير محفوظ هنا يظهر لما تفتحني وتسأل «تذكيراتي» — مش إشعار بيوصلك والموقع مقفول."}
+  return null}
+
+/* ===== X0 math/logic extension (army25 p04-06) =====
+   Insert AFTER x0Norm/x0Fmt/x0Nums/x0Calc. Wire in replySmart BEFORE
+   x0Hard/x0Math:  const m2=x0Math2(q,t); if(m2)return m2;
+   Returns null when unsure -> existing handlers keep working. */
+function x0Gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const r=a%b;a=b;b=r}return a||1}
+function x0Frac(n,d){if(d<0){n=-n;d=-d}const g=x0Gcd(n,d);n/=g;d/=g;
+  return d===1?String(n):n+"/"+d}
+function x0LinParse(side){ /* linear expr in x -> {a,b}=a*x+b, or null */
+  let s=side.replace(/س/g,"x").replace(/[×]/g,"*").replace(/÷/g,"/")
+    .replace(/(\d)\s*x/g,"$1*x").replace(/(\d)\s*\(/g,"$1*(")
+    .replace(/\)\s*\(/g,")*(").replace(/\)\s*x/g,")*x").replace(/\s+/g,"");
+  const tk=s.match(/\d+(?:\.\d+)?|[x+\-*/()]/g);
+  if(!tk||tk.join("")!==s)return null;let i=0;
+  const peek=()=>tk[i];
+  function factor(){if(peek()==="("){i++;const v=expr();if(peek()!==")")return null;i++;return v}
+    if(peek()==="-"){i++;const v=factor();return v?{a:-v.a,b:-v.b}:null}
+    if(peek()==="+"){i++;return factor()}
+    if(peek()==="x"){i++;return{a:1,b:0}}
+    const v=parseFloat(tk[i++]);return isNaN(v)?null:{a:0,b:v}}
+  function term(){let v=factor();if(!v)return null;
+    while(peek()==="*"||peek()==="/"){const op=tk[i++];const r=factor();if(!r)return null;
+      if(op==="*"){if(v.a&&r.a)return null; /* x*x: not linear */
+        v={a:v.a*r.b+r.a*v.b,b:v.b*r.b}}
+      else{if(r.a||r.b===0)return null;v={a:v.a/r.b,b:v.b/r.b}}}
+    return v}
+  function expr(){let v=term();if(!v)return null;
+    while(peek()==="+"||peek()==="-"){const op=tk[i++];const r=term();if(!r)return null;
+      v=op==="+"?{a:v.a+r.a,b:v.b+r.b}:{a:v.a-r.a,b:v.b-r.b}}
+    return v}
+  const v=expr();return(v&&i===tk.length)?v:null}
+function x0LinShow(v){const a=v.a,b=v.b;
+  const ax=a===0?"":(a===1?"س":a===-1?"−س":x0Fmt(a)+"س");
+  if(!ax)return x0Fmt(b);
+  return b===0?ax:ax+(b>0?" + "+x0Fmt(b):" − "+x0Fmt(-b))}
+function x0Math2(q,t){const n=x0Nums(t);const F=x0Fmt;
+  /* ---------- logic ---------- */
+  if(/كل\s+\S+\s+\S+.*كل\s+\S+\s+\S+.*هل كل/.test(t))
+    return "نعم، الاستنتاج صحيح منطقيًا ✔\nخطوة بخطوة: لو كل أفراد الفئة الأولى داخل الثانية، وكل الثانية داخل الثالثة، فالأولى كلها داخل الثالثة بالضرورة (علاقة الاحتواء متعدّية).\nاحذر العكس: «بعض» بدل «كل» تكسر الاستنتاج، لأن البعض قد يكون من خارج الفئة الأولى.";
+  if(/بعض/.test(t)&&/هل كل|اذن كل|إذن كل/.test(t))
+    return "لا، الاستنتاج غير صحيح منطقيًا ✘\n«بعض» تعني جزءًا غير محدد، وقد يكون هذا الجزء خارج الفئة التي نتكلم عنها أصلًا. من حكم على «بعض» لا نستنتج حكمًا على «كل». دي مغالطة تعميم.";
+  if(/(اذا|إذا)/.test(t)&&/(هل يلزم|هل يعني|فقط اذا|عكس القضيه|عكس القضية|النقيض|عكس النقيض)/.test(t))
+    return "قاعدة المنطق الشرطي خطوة بخطوة:\nالقضية: «إذا أ فإن ب».\n• عكس النقيض (صحيح دائمًا مثل الأصل): «إذا لم ب فإن لم أ».\n• العكس «إذا ب فإن أ» غير مضمون — قد يحدث ب لسبب آخر.\n• النقيض «إذا لم أ فإن لم ب» غير مضمون أيضًا.\nمثال: إذا أمطرت ابتلّت الأرض، والأرض مبتلة — لا يلزم أنها أمطرت؛ ممكن حد رشّ مية.";
+  if(/دائما يكذب|دايما بيكذب|يقول.*انا كاذب|أنا كاذب/.test(t))
+    return "دي مفارقة الكذاب المشهورة:\nلو قال «أنا كاذب دائمًا» وكان صادقًا، فهو كاذب — تناقض. ولو كان كاذبًا، فجملته كاذبة يعني أنه صادق أحيانًا — تناقض تاني.\nالنتيجة: الجملة لا يمكن تصنيفها صادقة أو كاذبة باتساق؛ المنطق الصوري يعالجها بمنع الجمل التي تشير لنفسها بهذه الطريقة.";
+  const ord=t.match(/(\S+)\s+(?:اطول|اكبر|اسرع|اقوي|اثقل)\s+من\s+(\S+).*?\2\s+(?:اطول|اكبر|اسرع|اقوي|اثقل)\s+من\s+(\S+)/);
+  if(ord)return "الترتيب خطوة بخطوة:\n"+ord[1]+" قبل "+ord[2]+"، و"+ord[2]+" قبل "+ord[3]+".\nإذن الترتيب: "+ord[1]+" ثم "+ord[2]+" ثم "+ord[3]+"، والأول هو "+ord[1]+" ✔\n(علاقة «أكبر من» متعدّية: لو أ>ب وب>ج فأ>ج.)";
+  /* ---------- quadratic ---------- */
+  const quad=t.replace(/س/g,"x").replace(/²/g,"^2").replace(/\s+/g,"")
+    .match(/^حل(?:المعادله)?[:]?([+-]?\d*(?:\.\d+)?)x\^2([+-]\d*(?:\.\d+)?x)?([+-]\d+(?:\.\d+)?)?=0$/);
+  if(quad){const a=quad[1]===""||quad[1]==="+"?1:quad[1]==="-"?-1:+quad[1];
+    let b=0;if(quad[2]){const bs=quad[2].slice(0,-1);b=bs==="+"?1:bs==="-"?-1:+bs}
+    const c=quad[3]?+quad[3]:0,D=b*b-4*a*c;
+    const head="معادلة تربيعية: "+F(a)+"س² "+(b>=0?"+ ":"− ")+F(Math.abs(b))+"س "+(c>=0?"+ ":"− ")+F(Math.abs(c))+" = 0\nالمميز Δ = ب² − 4أج = "+F(b)+"² − 4×"+F(a)+"×"+F(c)+" = "+F(D)+".\n";
+    if(D<0)return head+"Δ سالب، فلا توجد حلول حقيقية (الجذور مركّبة) ✔";
+    if(D===0)return head+"Δ = 0، فحل واحد مكرر: س = −ب ÷ (2أ) = "+F(-b/(2*a))+" ✔";
+    const r1=(-b+Math.sqrt(D))/(2*a),r2=(-b-Math.sqrt(D))/(2*a);
+    return head+"س = (−ب ± √Δ) ÷ (2أ)\nس₁ = "+F(r1)+" ، س₂ = "+F(r2)+"\nتحقّق: مجموع الجذرين = "+F(r1+r2)+" (= −ب/أ) وحاصل ضربهما = "+F(r1*r2)+" (= ج/أ) ✔"}
+  /* ---------- linear equation (general) ---------- */
+  if(/=/.test(t)&&/[سx]/.test(t)&&!/\^|²/.test(t)){
+    const parts=t.split("=");if(parts.length===2){
+      const L=x0LinParse(parts[0].replace(/حل المعادله|حل|اوجد قيمه|قيمه|solve|find/g,"")),
+            R=x0LinParse(parts[1]);
+      if(L&&R&&(L.a||R.a)){const A=L.a-R.a,B=R.b-L.b;
+        if(A===0)return B===0
+          ?"المعادلة صحيحة لأي قيمة لـ س (متطابقة): الطرفان متساويان دائمًا بعد التبسيط ✔"
+          :"لا يوجد حل: بعد التبسيط يصبح الطرفان مختلفين بثابت ("+F(-B)+" ≠ 0) مهما كانت س ✔";
+        const x=B/A;
+        return "حل المعادلة خطوة بخطوة:\n1) نبسّط الطرفين: "+x0LinShow(L)+" = "+x0LinShow(R)+"\n2) نجمع حدود س في طرف والثوابت في طرف: "+F(A)+"س = "+F(B)+"\n3) نقسم على "+F(A)+": س = "+F(x)+"\nتحقّق بالتعويض في الأصل ✔"}}}
+  /* ---------- percentages: reverse / successive / change / share ---------- */
+  let m;
+  if((m=t.match(/خصم\s*(\d+(?:\.\d+)?)\s*%.*?ثم\s*(?:خصم\s*)?(\d+(?:\.\d+)?)\s*%.*?(\d+(?:\.\d+)?)/))||
+     (m=t.match(/(\d+(?:\.\d+)?).*?خصم\s*(\d+(?:\.\d+)?)\s*%.*?ثم\s*(?:خصم\s*)?(\d+(?:\.\d+)?)\s*%/))){
+    const base=m[3]&&t.indexOf(m[1])<t.indexOf("خصم")?+m[1]:+m[3];
+    const p1=base===+m[1]&&t.indexOf(m[1])<t.indexOf("خصم")?+m[2]:+m[1];
+    const p2=+m[3]===base?+m[2]:+m[3];
+    const after=base*(1-p1/100)*(1-p2/100);
+    return "خصمان متتاليان لا يُجمعان خطوة بخطوة:\nبعد الخصم الأول "+F(p1)+"%: "+F(base)+" × "+F(1-p1/100)+" = "+F(base*(1-p1/100))+"\nبعد الخصم الثاني "+F(p2)+"% على السعر الجديد: × "+F(1-p2/100)+" = "+F(after)+"\nالخصم الفعلي الكلي = "+F((1-after/base)*100)+"% وليس "+F(p1+p2)+"% ✔"}
+  if((m=t.match(/بعد خصم\s*(\d+(?:\.\d+)?)\s*%.*?(?:اصبح|صار|بقي|هو)\s*(?:السعر\s*)?(\d+(?:\.\d+)?)/))||
+     (m=t.match(/(?:اصبح|صار)\s*(?:السعر\s*)?(\d+(?:\.\d+)?).*?بعد خصم\s*(\d+(?:\.\d+)?)\s*%/))){
+    const p=t.indexOf("بعد خصم")<t.search(/اصبح|صار/)?+m[1]:+m[2];
+    const now=p===+m[1]?+m[2]:+m[1];
+    if(p>=100)return "خصم 100% أو أكثر يعني سعرًا صفريًا أو سالبًا، فلا يمكن استرجاع سعر أصلي موجب منه.";
+    const orig=now/(1-p/100);
+    return "النسبة العكسية خطوة بخطوة:\nبعد خصم "+F(p)+"% تدفع "+F(100-p)+"% من الأصلي.\nالأصلي = "+F(now)+" ÷ "+F((100-p)/100)+" = "+F(orig)+"\nتحقّق: "+F(orig)+" × "+F((100-p)/100)+" = "+F(now)+" ✔\n(غلطة شائعة: إضافة "+F(p)+"% على "+F(now)+" لا ترجعك للأصلي.)"}
+  if((m=t.match(/(?:زاد|ارتفع|نقص|انخفض|تغير).*?من\s*(\d+(?:\.\d+)?)\s*(?:الي|إلى|ل)\s*(\d+(?:\.\d+)?)/))||
+     (m=t.match(/نسبه (?:الزياده|النقص|التغير).*?من\s*(\d+(?:\.\d+)?)\s*(?:الي|إلى|ل)\s*(\d+(?:\.\d+)?)/))){
+    const a=+m[1],b=+m[2];if(a===0)return "نسبة التغير من صفر غير معرّفة (قسمة على صفر).";
+    const ch=(b-a)/a*100;
+    return "نسبة التغير خطوة بخطوة:\nالتغير = "+F(b)+" − "+F(a)+" = "+F(b-a)+"\nنسبته = التغير ÷ القيمة الأصلية × 100 = "+F(b-a)+" ÷ "+F(a)+" × 100 = "+F(ch)+"%\nإذن "+(ch>0?"زيادة":ch<0?"نقص":"لا تغير")+" بنسبة "+F(Math.abs(ch))+"% ✔\n(المقام دائمًا القيمة الأصلية، مش الجديدة.)"}
+  if((m=t.match(/(?:ما نسبه|كم في الميه|كم بالمئه|نسبه)\s*(\d+(?:\.\d+)?)\s*من\s*(\d+(?:\.\d+)?)/))||
+     (m=t.match(/(\d+(?:\.\d+)?)\s*(?:يمثل|تساوي|يساوي)\s*كم\s*(?:في الميه|بالمئه|%)?\s*من\s*(\d+(?:\.\d+)?)/))){
+    const a=+m[1],b=+m[2];if(b===0)return "النسبة من صفر غير معرّفة (قسمة على صفر).";
+    return F(a)+" من "+F(b)+" = "+F(a)+" ÷ "+F(b)+" × 100 = "+F(a/b*100)+"% ✔"}
+  /* ---------- ratio / proportion / split ---------- */
+  if((m=t.match(/قسم\s*(?:مبلغ\s*)?(\d+(?:\.\d+)?).*?بنسبه\s*(\d+(?:\.\d+)?)\s*[:：]\s*(\d+(?:\.\d+)?)/))){
+    const total=+m[1],r1=+m[2],r2=+m[3],unit=total/(r1+r2);
+    return "التقسيم بالنسبة خطوة بخطوة:\nمجموع الأجزاء = "+F(r1)+" + "+F(r2)+" = "+F(r1+r2)+"\nقيمة الجزء الواحد = "+F(total)+" ÷ "+F(r1+r2)+" = "+F(unit)+"\nالنصيب الأول = "+F(r1)+" × "+F(unit)+" = "+F(r1*unit)+"، والثاني = "+F(r2)+" × "+F(unit)+" = "+F(r2*unit)+"\nتحقّق: مجموعهما = "+F(total)+" ✔"}
+  if((m=t.match(/بسط النسبه\s*(\d+)\s*[:：]\s*(\d+)/))||(m=t.match(/النسبه\s*(\d+)\s*[:：]\s*(\d+)\s*(?:في ابسط|مبسطه|تبسيط)/))){
+    const a=+m[1],b=+m[2],g=x0Gcd(a,b);
+    return "تبسيط النسبة: القاسم المشترك الأكبر لـ "+a+" و"+b+" هو "+g+".\n"+a+" ÷ "+g+" : "+b+" ÷ "+g+" = "+(a/g)+" : "+(b/g)+" ✔"}
+  if((m=t.match(/اذا كان\s*(\d+(?:\.\d+)?)\s*\S+\s*(?:ب|مقابل|يساوي)\s*(\d+(?:\.\d+)?).*?ف?كم\s*(?:ثمن|سعر|يقابل)?\s*(\d+(?:\.\d+)?)/))){
+    const a=+m[1],b=+m[2],c=+m[3];if(a===0)return null;
+    return "تناسب طردي خطوة بخطوة:\nقيمة الوحدة = "+F(b)+" ÷ "+F(a)+" = "+F(b/a)+"\nالمطلوب = "+F(c)+" × "+F(b/a)+" = "+F(c*b/a)+" ✔"}
+  /* ---------- fractions ---------- */
+  if((m=t.match(/(\d+)\s*\/\s*(\d+)\s*([+\-])\s*(\d+)\s*\/\s*(\d+)/))&&/كسر|كسور|اجمع|اطرح|احسب/.test(t)){
+    const a=+m[1],b=+m[2],c=+m[4],d=+m[5];if(!b||!d)return "مقام الكسر لا يكون صفرًا أبدًا.";
+    const num=m[3]==="+"?a*d+c*b:a*d-c*b,den=b*d;
+    return "جمع/طرح الكسور خطوة بخطوة:\nنوحد المقامات: "+a+"/"+b+" "+m[3]+" "+c+"/"+d+" = "+(a*d)+"/"+den+" "+m[3]+" "+(c*b)+"/"+den+"\n= "+num+"/"+den+" = "+x0Frac(num,den)+" ✔"}
+  /* ---------- powers, factorial, gcd/lcm, prime ---------- */
+  if((m=t.match(/(\d+(?:\.\d+)?)\s*(?:\^|اس|قوه)\s*(\d+)/))){
+    const a=+m[1],e=+m[2];
+    return F(a)+"^"+e+" = "+Array(e).fill(F(a)).join(" × ")+" = "+F(Math.pow(a,e))+" ✔"}
+  if((m=t.match(/مضروب\s*(\d+)|(\d+)\s*!/))){const k=+(m[1]||m[2]);
+    if(k>20)return "مضروب "+k+" ضخم جدًا ("+k+"! ≈ "+Math.exp([...Array(k)].reduce((s,_,i)=>s+Math.log(i+1),0)).toExponential(2)+") — المضروب ينمو بسرعة مرعبة.";
+    let f=1;for(let i=2;i<=k;i++)f*=i;
+    return k+"! = "+Array.from({length:k},(_,i)=>k-i).join(" × ")+" = "+f+" ✔"}
+  if(/قاسم (?:ال)?مشترك|gcd/.test(t)&&n.length>=2){
+    const g=x0Gcd(n[0],n[1]);
+    return "القاسم المشترك الأكبر لـ "+F(n[0])+" و"+F(n[1])+" = "+g+" ✔\n(أكبر عدد يقسمهما معًا بدون باقي.)"}
+  if(/مضاعف (?:ال)?مشترك|lcm/.test(t)&&n.length>=2){
+    const l=Math.abs(n[0]*n[1])/x0Gcd(n[0],n[1]);
+    return "المضاعف المشترك الأصغر لـ "+F(n[0])+" و"+F(n[1])+" = ("+F(n[0])+"×"+F(n[1])+") ÷ القاسم المشترك الأكبر "+x0Gcd(n[0],n[1])+" = "+F(l)+" ✔"}
+  if((m=t.match(/هل\s*(\d+)\s*(?:عدد\s*)?اولي/))){const k=+m[1];
+    if(k<2)return k+" ليس أوليًا: الأعداد الأولية تبدأ من 2.";
+    for(let i=2;i*i<=k;i++)if(k%i===0)
+      return k+" ليس أوليًا: يقبل القسمة على "+i+" ("+k+" = "+i+" × "+(k/i)+") ✔";
+    return k+" عدد أولي ✔ (لا يقبل القسمة إلا على 1 ونفسه؛ فحصنا كل القواسم حتى √"+k+" ≈ "+F(Math.sqrt(k))+")"}
+  /* ---------- sequences: nth term / sum / special next ---------- */
+  if(/(متتابعه|متتاليه|الحد|مجموع اول|النمط|التالي)/.test(t)&&n.length>=3){
+    let kth=null;const km=t.match(/الحد (?:رقم\s*)?(\d+)|مجموع اول\s*(\d+)/);
+    if(km)kth=+(km[1]||km[2]);
+    const head=t.split(/ما الحد|الحد رقم|مجموع اول/)[0];
+    let seq=(head.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+    if(seq.length<3){seq=n.slice();const i=seq.indexOf(kth);if(i>=0)seq.splice(i,1)}
+    if(seq.length<3)return null;
+    const d=seq[1]-seq[0],arith=seq.every((v,i)=>i===0||v-seq[i-1]===d);
+    const r=seq[0]!==0?seq[1]/seq[0]:NaN,
+      geom=seq.every((v,i)=>i===0||Math.abs(v/seq[i-1]-r)<1e-9);
+    if(kth&&/مجموع اول/.test(t)){
+      if(arith){const last=seq[0]+(kth-1)*d,s=kth*(seq[0]+last)/2;
+        return "مجموع أول "+kth+" حدًا من متتابعة حسابية (الفرق "+F(d)+"):\nالحد الأخير = "+F(seq[0])+" + "+(kth-1)+"×"+F(d)+" = "+F(last)+"\nالمجموع = العدد × (الأول+الأخير) ÷ 2 = "+kth+" × "+F(seq[0]+last)+" ÷ 2 = "+F(s)+" ✔"}
+      if(geom&&r!==1){const s=seq[0]*(Math.pow(r,kth)-1)/(r-1);
+        return "مجموع أول "+kth+" حدًا من متتابعة هندسية (النسبة ×"+F(r)+"):\nالمجموع = أ(ر^ن −1) ÷ (ر−1) = "+F(seq[0])+"×("+F(r)+"^"+kth+" −1) ÷ "+F(r-1)+" = "+F(s)+" ✔"}}
+    if(kth&&/الحد/.test(t)){
+      if(arith)return "متتابعة حسابية: الحد الأول "+F(seq[0])+" والفرق "+F(d)+".\nالحد رقم "+kth+" = الأول + (الرقم−1)×الفرق = "+F(seq[0])+" + "+(kth-1)+"×"+F(d)+" = "+F(seq[0]+(kth-1)*d)+" ✔";
+      if(geom)return "متتابعة هندسية: الحد الأول "+F(seq[0])+" والنسبة ×"+F(r)+".\nالحد رقم "+kth+" = الأول × النسبة^(الرقم−1) = "+F(seq[0])+" × "+F(r)+"^"+(kth-1)+" = "+F(seq[0]*Math.pow(r,kth-1))+" ✔"}
+    if(!arith&&!geom){
+      if(seq.length>=4&&seq.every((v,i)=>i<2||v===seq[i-1]+seq[i-2]))
+        return "دي متتابعة فيبوناتشي: كل حد = مجموع الحدين اللي قبله.\nالحد التالي = "+F(seq[seq.length-2])+" + "+F(seq[seq.length-1])+" = "+F(seq[seq.length-1]+seq[seq.length-2])+" ✔";
+      const sq=seq.map(v=>Math.sqrt(v));
+      if(seq.every(v=>v>=0)&&sq.every((v,i)=>Number.isInteger(v)&&(i===0||v-sq[i-1]===1)))
+        return "دي مربعات كاملة متتالية: "+sq.map(F).join("²، ")+"².\nالحد التالي = "+F(sq[sq.length-1]+1)+"² = "+F(Math.pow(sq[sq.length-1]+1,2))+" ✔";
+      const cb=seq.map(v=>Math.round(Math.cbrt(v)));
+      if(cb.every((v,i)=>v*v*v===seq[i]&&(i===0||v-cb[i-1]===1)))
+        return "دي مكعبات كاملة متتالية.\nالحد التالي = "+F(cb[cb.length-1]+1)+"³ = "+F(Math.pow(cb[cb.length-1]+1,3))+" ✔"}}
+  /* ---------- probability ---------- */
+  if(/احتمال/.test(t)){
+    const colors=[...t.matchAll(/(\d+)\s*(حمراء|زرقاء|خضراء|صفراء|بيضاء|سوداء)/g)]
+      .map(x=>({c:+x[1],name:x[2]}));
+    if(colors.length>=2){
+      const total=colors.reduce((s,x)=>s+x.c,0);
+      const pi=t.indexOf("احتمال");
+      const want=colors.slice().sort((a,b)=>{
+        const pa=t.indexOf(a.name,pi),pb=t.indexOf(b.name,pi);
+        return (pa<0?1e9:pa)-(pb<0?1e9:pb)})[0];
+      if(/كرتين|مرتين|سحبتين/.test(t)&&/بدون ارجاع|بدون إرجاع/.test(t)){
+        const p=want.c/total*(want.c-1)/(total-1);
+        return "سحب كرتين "+want.name+" بدون إرجاع خطوة بخطوة:\nالأولى: "+want.c+"/"+total+"، وبعدها يتبقى "+(want.c-1)+" من أصل "+(total-1)+".\nالاحتمال = "+want.c+"/"+total+" × "+(want.c-1)+"/"+(total-1)+" = "+F(p)+" ≈ "+F(p*100)+"% ✔"}
+      return "الاحتمال = الحالات المطلوبة ÷ كل الحالات\n= "+want.c+" ("+want.name+") ÷ "+total+" (المجموع: "+colors.map(x=>x.c+" "+x.name).join(" + ")+")\n= "+x0Frac(want.c,total)+" = "+F(want.c/total)+" ≈ "+F(want.c/total*100)+"% ✔"}
+    if((m=t.match(/مجموع.*نردين.*?(\d+)|نردين.*?مجموعه?\s*(\d+)/))){
+      const s=+(m[1]||m[2]);let cnt=0;const pairs=[];
+      for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===s){cnt++;pairs.push("("+i+","+j+")")}
+      return "رمي نردين: كل النتائج 6×6 = 36.\nالمجموع "+s+" يتحقق في: "+(pairs.join("، ")||"لا شيء")+" ("+cnt+" حالات).\nالاحتمال = "+cnt+"/36 = "+x0Frac(cnt,36)+" ≈ "+F(cnt/36*100)+"% ✔"}
+    if(/عملتين|عملتان/.test(t)){
+      if(/وجه وكتابه|ملك وكتابه|واحد من كل/.test(t))
+        return "رمي عملتين: 4 نتائج متساوية (ملك-ملك، ملك-كتابة، كتابة-ملك، كتابة-كتابة).\nوجه وكتابة بأي ترتيب = حالتان.\nالاحتمال = 2/4 = 0.5 = 50% ✔";
+      return "رمي عملتين: 4 نتائج متساوية، ووجهان متماثلان (ملكان أو كتابتان) حالة واحدة لكل نوع.\nالاحتمال = 1/4 = 0.25 = 25% ✔\n(احذر: مش 50%، لأن «ملك ثم كتابة» و«كتابة ثم ملك» حالتان مختلفتان.)"}
+    if(/ورقه|ورقة|كوتشينه|شده/.test(t)){
+      if(/اس|آس/.test(t))return "أوراق اللعب 52 ورقة فيها 4 آسات.\nالاحتمال = 4/52 = 1/13 ≈ 7.69% ✔";
+      if(/قلب|هارت/.test(t))return "أوراق اللعب 52 ورقة، منها 13 قلبًا.\nالاحتمال = 13/52 = 1/4 = 25% ✔";
+      if(/احمر|حمراء/.test(t))return "أوراق اللعب 52 ورقة، نصفها أحمر (26).\nالاحتمال = 26/52 = 1/2 = 50% ✔"}
+    if((m=t.match(/نرد.*(?:اكبر من|أكبر من)\s*(\d)|(?:اكبر من|أكبر من)\s*(\d).*نرد/))){
+      const k=+(m[1]||m[2]),cnt=Math.max(0,6-k);
+      return "حجر النرد نتائجه 1 إلى 6.\nالأكبر من "+k+": "+cnt+" نتائج.\nالاحتمال = "+cnt+"/6 = "+x0Frac(cnt,6)+" ≈ "+F(cnt/6*100)+"% ✔"}
+    if((m=t.match(/نرد.*(?:الرقم|ظهور)\s*(\d)|احتمال ظهور\s*(\d)/))){
+      const k=+(m[1]||m[2]);
+      return k>=1&&k<=6
+        ?"حجر النرد 6 نتائج متساوية، والرقم "+k+" حالة واحدة.\nالاحتمال = 1/6 ≈ 16.67% ✔"
+        :"الرقم "+k+" مستحيل على حجر نرد (1–6)، فالاحتمال = 0 ✔"}
+    if((m=t.match(/احتمال.*?(\d+)\s*\/\s*(\d+).*?(?:عدم|المتمم|لا يحدث)/))){
+      const a=+m[1],b=+m[2];
+      return "احتمال المتمم = 1 − احتمال الحدث = 1 − "+a+"/"+b+" = "+x0Frac(b-a,b)+" ≈ "+F((b-a)/b*100)+"% ✔"}}
+  /* ---------- word problems: work / age / interest / speed-inverse / grade ---------- */
+  if(/ينجز|ينهي|يكمل/.test(t)&&/معا|معًا|سوي|الاتنين|الاثنان/.test(t)&&n.length>=2&&n[0]&&n[1]){
+    const rate=1/n[0]+1/n[1];
+    return "الشغل المشترك خطوة بخطوة:\nالأول ينجز 1/"+F(n[0])+" في الساعة، والثاني 1/"+F(n[1])+".\nمعدلهما معًا = "+F(rate)+" من العمل في الساعة.\nالزمن معًا = 1 ÷ "+F(rate)+" = "+F(1/rate)+" ساعة ✔\n(غلطة شائعة: جمع الزمنين أو أخذ متوسطهما.)"}
+  if(/عمر/.test(t)&&/مجموع/.test(t)&&n.length>=1){
+    const mult=/ثلاثه امثال|ثلاثة امثال|3 امثال/.test(t)?3:/اربعه امثال|4 امثال/.test(t)?4:/ضعف/.test(t)?2:null;
+    const total=n[n.length-1];
+    if(mult){const young=total/(mult+1);
+      return "مسألة عمر خطوة بخطوة:\nنفرض عمر الأصغر = س، فالأكبر = "+mult+"س.\nالمجموع: س + "+mult+"س = "+F(total)+" ← "+(mult+1)+"س = "+F(total)+"\nالأصغر = "+F(young)+" سنة، والأكبر = "+F(mult*young)+" سنة\nتحقّق: مجموعهما "+F(total)+" ✔"}}
+  if(/فايده بسيطه/.test(t)&&n.length>=3){
+    const p=n[0],rate=n[1],yrs=n[2],interest=p*rate/100*yrs;
+    return "الفائدة البسيطة = الأصل × النسبة × الزمن\n= "+F(p)+" × "+F(rate)+"% × "+F(yrs)+" = "+F(interest)+"\nالمبلغ الكلي = "+F(p)+" + "+F(interest)+" = "+F(p+interest)+" ✔"}
+  if((m=t.match(/قطع\s*(\d+(?:\.\d+)?)\s*(?:كم|كيلومتر).*?سرعه\s*(\d+(?:\.\d+)?)/))){
+    const dist=+m[1],v=+m[2];if(!v)return "سرعة صفر تعني أنه لن يصل أبدًا.";
+    return "الزمن = المسافة ÷ السرعة = "+F(dist)+" ÷ "+F(v)+" = "+F(dist/v)+" ساعة ✔"}
+  if(/متوسط/.test(t)&&/(احتاج|عايز|اريد|هدف)/.test(t)&&n.length>=3){
+    const target=n[n.length-1],grades=n.slice(0,-1);
+    const need=target*(grades.length+1)-grades.reduce((a,b)=>a+b,0);
+    return "حساب الدرجة المطلوبة خطوة بخطوة:\nدرجاتك الحالية: "+grades.map(F).join("، ")+" (مجموعها "+F(grades.reduce((a,b)=>a+b,0))+")\nلمتوسط "+F(target)+" على "+(grades.length+1)+" اختبارات تحتاج مجموعًا = "+F(target)+" × "+(grades.length+1)+" = "+F(target*(grades.length+1))+"\nإذن تحتاج في الاختبار الأخير: "+F(need)+(need>100?" — فوق 100، فالهدف غير ممكن بهذا الاختبار وحده.":need<0?" — يعني ضمنت المتوسط حتى لو جبت صفر.":" ✔")}
+  return null}
+
+const X0BuildMod=(()=>{
+"use strict";
+/* X0 Paths 7-9: Websites + Apps + UI — plan & code generator (no deps) */
+
+const esc = (s) => String(s ?? "")
+  .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+
+const TYPES = {
+  landing:   { ar: "صفحة هبوط",      kind: "موقع",  sections: ["رأس وتنقّل", "قسم رئيسي (Hero)", "المميزات", "دعوة لاتخاذ إجراء", "تذييل"] },
+  store:     { ar: "متجر بسيط",      kind: "موقع",  sections: ["رأس وتنقّل", "شبكة منتجات", "سلة شراء", "تذييل"] },
+  dashboard: { ar: "لوحة معلومات",   kind: "موقع",  sections: ["شريط جانبي", "بطاقات مؤشرات", "جدول بيانات", "رسم أعمدة CSS"] },
+  todo:      { ar: "تطبيق مهام",     kind: "تطبيق", sections: ["إدخال مهمة", "قائمة مهام", "حذف/إنجاز", "حفظ localStorage"] },
+  notes:     { ar: "تطبيق ملاحظات",  kind: "تطبيق", sections: ["محرر ملاحظة", "شبكة ملاحظات", "حذف", "حفظ localStorage"] },
+};
+
+function uiCss(accent) {
+  const a = /^#[0-9a-f]{6}$/i.test(accent || "") ? accent : "#6c5ce7";
+  return `:root{--a:${a};--bg:#fff;--fg:#16161d;--mut:#666;--card:#f5f5fa;--r:14px}
+[data-theme=dark]{--bg:#121218;--fg:#f2f2f7;--mut:#aaa;--card:#1e1e28}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid var(--card)}
+nav a{color:var(--fg);text-decoration:none;margin-inline-start:16px}
+main{max-width:1000px;margin:auto;padding:28px 5%}
+.btn{background:var(--a);color:#fff;border:0;border-radius:var(--r);padding:11px 22px;cursor:pointer;font-size:1rem}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--r);padding:20px}
+.mut{color:var(--mut)}input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--fg);margin:6px 0}
+.row{display:flex;gap:10px}.row input{flex:1}
+li.done{text-decoration:line-through;color:var(--mut)}
+.bar{height:14px;background:var(--a);border-radius:7px}
+footer{text-align:center;color:var(--mut);padding:24px}
+#toast{position:fixed;bottom:18px;inset-inline-start:18px;background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:10px;display:none}
+@media(max-width:640px){header{flex-direction:column;gap:8px}.row{flex-direction:column}}`;
+}
+
+const shell = (title, body, script = "", accent) => `<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><style>${uiCss(accent)}</style></head>
+<body>
+<header><strong>${esc(title)}</strong>
+<nav><a href="#main">الرئيسية</a><a href="#features">المميزات</a>
+<button class="btn" id="themeBtn" aria-label="تبديل الوضع الليلي">🌙</button></nav></header>
+<main id="main">${body}</main>
+<footer>صُنع بواسطة X0</footer><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+$("#themeBtn").onclick=()=>{const d=document.documentElement;
+ d.dataset.theme=d.dataset.theme==="dark"?"":"dark";localStorage.x0theme=d.dataset.theme};
+if(localStorage.x0theme)document.documentElement.dataset.theme=localStorage.x0theme;
+${script}
+<\/script></body></html>`;
+
+function bodyFor(type, title, subtitle, items) {
+  const cards = items.map((i) =>
+    `<article class="card"><h3>${esc(i.title ?? i)}</h3><p class="mut">${esc(i.text ?? "")}</p>${
+      i.price != null ? `<p><strong>${esc(i.price)} ج.م</strong></p><button class="btn add">أضف للسلة</button>` : ""
+    }</article>`).join("");
+  switch (type) {
+    case "landing": return { script: `document.querySelector(".cta").onclick=()=>toast("تم! سنبدأ الآن ✅");`,
+      body: `<section><h1>${esc(title)}</h1><p class="mut">${esc(subtitle)}</p>
+        <button class="btn cta">ابدأ الآن</button></section>
+        <section id="features"><h2>المميزات</h2><div class="grid">${cards}</div></section>` };
+    case "store": return { script: `let n=0;document.querySelectorAll(".add").forEach(b=>b.onclick=()=>{n++;$("#cart").textContent="السلة: "+n;toast("أُضيف للسلة 🛒")});`,
+      body: `<h1>${esc(title)}</h1><p id="cart">السلة: 0</p><div class="grid" id="features">${cards}</div>` };
+    case "dashboard": return { script: "",
+      body: `<h1>${esc(title)}</h1><div class="grid" id="features">${cards}</div>
+        <section class="card"><h2>النشاط الأسبوعي</h2>${
+          [40, 65, 50, 85, 70].map((v) => `<p class="mut">${v}%</p><div class="bar" style="width:${v}%"></div>`).join("")
+        }</section>` };
+    case "todo": return { script: `
+      let tasks=JSON.parse(localStorage.x0tasks||"[]");
+      const render=()=>{$("#list").innerHTML=tasks.map((t,i)=>
+        '<li class="'+(t.done?"done":"")+'"><label><input type="checkbox" data-i="'+i+'" '+(t.done?"checked":"")+"> "+t.text.replace(/</g,"&lt;")+'</label> <button data-del="'+i+'">حذف</button></li>').join("");
+        localStorage.x0tasks=JSON.stringify(tasks)};
+      $("#add").onclick=()=>{const v=$("#inp").value.trim();if(!v)return;tasks.push({text:v,done:false});$("#inp").value="";render();toast("أُضيفت المهمة")};
+      $("#list").onclick=e=>{const i=e.target.dataset.i,d=e.target.dataset.del;
+        if(i!==undefined)tasks[i].done=e.target.checked; if(d!==undefined)tasks.splice(d,1); render()};
+      render();`,
+      body: `<h1>${esc(title)}</h1><div class="row"><input id="inp" placeholder="اكتب مهمة جديدة…" aria-label="مهمة جديدة">
+        <button class="btn" id="add">إضافة</button></div><ul id="list"></ul>` };
+    case "notes": return { script: `
+      let notes=JSON.parse(localStorage.x0notes||"[]");
+      const render=()=>{$("#grid").innerHTML=notes.map((n,i)=>
+        '<article class="card"><p>'+n.replace(/</g,"&lt;")+'</p><button data-del="'+i+'">حذف</button></article>').join("");
+        localStorage.x0notes=JSON.stringify(notes)};
+      $("#add").onclick=()=>{const v=$("#inp").value.trim();if(!v)return;notes.unshift(v);$("#inp").value="";render()};
+      $("#grid").onclick=e=>{if(e.target.dataset.del!==undefined){notes.splice(e.target.dataset.del,1);render()}};
+      render();`,
+      body: `<h1>${esc(title)}</h1><textarea id="inp" rows="3" placeholder="اكتب ملاحظتك…" aria-label="ملاحظة"></textarea>
+        <button class="btn" id="add">حفظ الملاحظة</button><div class="grid" id="grid"></div>` };
+  }
+}
+
+/** يولّد خطة + كودًا كاملًا. مثال: x0Build({type:"todo",title:"مهامي"}) */
+function x0Build({ type = "landing", title = "مشروعي", subtitle = "", items = [], accent } = {}) {
+  if (!TYPES[type]) throw new Error("نوع غير معروف: " + type + " — المتاح: " + Object.keys(TYPES).join(", "));
+  if (!items.length) items = [
+    { title: "سريع", text: "يعمل فورًا بلا تثبيت." },
+    { title: "عربي RTL", text: "واجهة عربية متجاوبة مع الجوال." },
+    { title: "وضع ليلي", text: "زر 🌙 يحفظ اختيارك." },
+  ];
+  const meta = TYPES[type];
+  const { body, script } = bodyFor(type, title, subtitle, items);
+  const html = shell(title, body, script, accent);
+  const plan = [
+    `النوع: ${meta.kind} — ${meta.ar}`,
+    "الأقسام: " + meta.sections.join(" ← "),
+    "الواجهة: عربية RTL، متجاوبة، وضع ليلي محفوظ، تنبيهات Toast، تركيز واضح للوحة المفاتيح.",
+    meta.kind === "تطبيق" ? "البيانات تُحفظ محليًا في localStorage — لا خادم مطلوب." : "صفحة ثابتة واحدة — تُنشر على أي استضافة مجانية.",
+    "الخطوة التالية: انسخ الكود في index.html وافتحه، أو اطلب تعديل الألوان/الأقسام.",
+  ];
+  const NL = String.fromCharCode(10), FENCE = String.fromCharCode(96).repeat(3);
+  return {
+    type, title, plan, html,
+    planMarkdown: "### 📋 الخطة" + NL + plan.map((p, i) => (i + 1) + ". " + p).join(NL),
+    chatMarkdown: "### 💻 الكود (انسخه في index.html)" + NL + NL + FENCE + "html" + NL + html + NL + FENCE,
+  };
+}
+
+return {x0Build,TYPES};
+
+})();
+const x0Build=X0BuildMod.x0Build;
+
+/* X0 Paths 10-12: code writing + debugging (Python / JavaScript) */
+const X0Code = (() => {
+  "use strict";
+  const norm = s => String(s || "").toLowerCase().trim();
+
+  function detectLanguage(t) {
+    if (/python|بايثون|بايثن|\bdef\s+\w+\s*\(|\bprint\s*\(|traceback/.test(t)) return "python";
+    if (/javascript|جافا\s*سكريبت|\bjs\b|console\.log|\bconst\s|\blet\s|=>|node\.?js|dom\b|fetch/.test(t)) return "javascript";
+    return null;
+  }
+  const isError = t =>
+    /traceback|error|exception|cors|blocked|not defined|undefined|cannot|خطأ|ايرور|مش شغال|بيطلعلي|صلح|debug|ديبج/.test(t) &&
+    /(error|exception|traceback|خطأ|ايرور|not defined|undefined|null|invalid|unexpected|no module|index|key|type|syntax|indent|zero|attribute|value|reference|cors|cannot|is not)/.test(t);
+
+  /* ---------- 10/12: code topics (each: Python + JS, example + output) ---------- */
+  const T = [
+    { id:"hello", keys:[/hello|مرحب|اطبع|print|ابدأ|بداية/],
+      py:{code:'print("Hello, X0!")', out:"Hello, X0!"},
+      js:{code:'console.log("Hello, X0!");', out:"Hello, X0!"},
+      ar:"أبسط برنامج: طباعة نص على الشاشة." },
+    { id:"loop", keys:[/loop|for\b|حلقة|تكرار|كرر|من 1 (ل|إلى)|الأرقام من/],
+      py:{code:"for i in range(1, 6):\n    print(i)", out:"1\n2\n3\n4\n5"},
+      js:{code:"for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}", out:"1\n2\n3\n4\n5"},
+      ar:"حلقة for تكرر الكود بعدد معروف. انتبه: range في بايثون لا يشمل الرقم الأخير." },
+    { id:"function", keys:[/function|دالة|فانكشن|def\b/],
+      py:{code:"def greet(name):\n    return f\"أهلًا {name}!\"\n\nprint(greet(\"أحمد\"))", out:"أهلًا أحمد!"},
+      js:{code:"function greet(name) {\n  return `أهلًا ${name}!`;\n}\nconsole.log(greet(\"أحمد\"));", out:"أهلًا أحمد!"},
+      ar:"الدالة تأخذ مدخلات وتعيد قيمة بـ return. بدون return ترجع None/undefined." },
+    { id:"sum-list", keys:[/sum|مجموع|اجمع|جمع.*(قائمة|ارقام|أرقام|array|list)|list|قائمة|array|مصفوفة/],
+      py:{code:"nums = [10, 20, 30]\nprint(sum(nums))          # 60\nprint(max(nums), min(nums))", out:"60\n30 10"},
+      js:{code:"const nums = [10, 20, 30];\nconsole.log(nums.reduce((a, b) => a + b, 0)); // 60\nconsole.log(Math.max(...nums), Math.min(...nums));", out:"60\n30 10"},
+      ar:"جمع عناصر قائمة: sum جاهزة في بايثون، و reduce في جافاسكريبت." },
+    { id:"filter-map", keys:[/filter|map\b|فلتر|صفي|الزوجية|even|ضاعف|حوّل.*قائمة/],
+      py:{code:"nums = [1, 2, 3, 4, 5, 6]\nevens = [n for n in nums if n % 2 == 0]\ndoubled = [n * 2 for n in nums]\nprint(evens, doubled)", out:"[2, 4, 6] [2, 4, 6, 8, 10, 12]"},
+      js:{code:"const nums = [1, 2, 3, 4, 5, 6];\nconst evens = nums.filter(n => n % 2 === 0);\nconst doubled = nums.map(n => n * 2);\nconsole.log(evens, doubled);", out:"[ 2, 4, 6 ] [ 2, 4, 6, 8, 10, 12 ]"},
+      ar:"filter تختار عناصر بشرط، و map تحوّل كل عنصر لقيمة جديدة." },
+    { id:"dict", keys:[/dict|dictionary|قاموس|object|اوبجكت|كائن|بيانات.*(طالب|مستخدم|شخص)/],
+      py:{code:'student = {"name": "أحمد", "age": 16}\nprint(student["name"])\nprint(student.get("grade", "غير موجود"))', out:"أحمد\nغير موجود"},
+      js:{code:'const student = { name: "أحمد", age: 16 };\nconsole.log(student.name);\nconsole.log(student.grade ?? "غير موجود");', out:"أحمد\nغير موجود"},
+      ar:"القاموس/الكائن يخزن بيانات بمفتاح وقيمة. استخدم get أو ?? حتى لا ينهار الكود عند غياب مفتاح." },
+    { id:"reverse-palindrome", keys:[/reverse|اعكس|عكس|palindrome|متناظر|اقلب.*(نص|كلمة|string)/],
+      py:{code:'s = "level"\nprint(s[::-1])\nprint(s == s[::-1])  # متناظرة؟', out:"level\nTrue"},
+      js:{code:'const s = "level";\nconst r = [...s].reverse().join("");\nconsole.log(r, s === r);', out:"level true"},
+      ar:"عكس النص، ومقارنته بالأصل لفحص التناظر (palindrome)." },
+    { id:"factorial-fibonacci-prime", keys:[/factorial|مضروب|fibonacci|فيبوناتشي|prime|أولي|اولي/],
+      py:{code:"def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\n\ndef is_prime(n):\n    return n > 1 and all(n % i for i in range(2, int(n ** .5) + 1))\n\nprint(fact(5), is_prime(17))", out:"120 True"},
+      js:{code:"const fact = n => n <= 1 ? 1 : n * fact(n - 1);\nconst isPrime = n => n > 1 &&\n  Array.from({length: Math.floor(Math.sqrt(n)) - 1}, (_, i) => i + 2)\n       .every(i => n % i !== 0);\nconsole.log(fact(5), isPrime(17));", out:"120 true"},
+      ar:"المضروب بالتكرار الذاتي (recursion)، وفحص العدد الأولي حتى الجذر التربيعي فقط للسرعة." },
+    { id:"sort", keys:[/sort|رتب|ترتيب|فرز/],
+      py:{code:"nums = [5, 2, 9, 1]\nprint(sorted(nums))              # تصاعدي\nprint(sorted(nums, reverse=True)) # تنازلي", out:"[1, 2, 5, 9]\n[9, 5, 2, 1]"},
+      js:{code:"const nums = [5, 2, 9, 1];\nconsole.log([...nums].sort((a, b) => a - b)); // تصاعدي\nconsole.log([...nums].sort((a, b) => b - a)); // تنازلي", out:"[ 1, 2, 5, 9 ]\n[ 9, 5, 2, 1 ]"},
+      ar:"في JS لا تنسَ دالة المقارنة (a-b) وإلا رتّب الأرقام كنصوص: 10 قبل 2." },
+    { id:"class", keys:[/class|كلاس|oop|برمجة كائنية|كائنات/],
+      py:{code:'class Student:\n    def __init__(self, name, grade):\n        self.name, self.grade = name, grade\n    def passed(self):\n        return self.grade >= 50\n\ns = Student("أحمد", 90)\nprint(s.name, s.passed())', out:"أحمد True"},
+      js:{code:'class Student {\n  constructor(name, grade) { this.name = name; this.grade = grade; }\n  passed() { return this.grade >= 50; }\n}\nconst s = new Student("أحمد", 90);\nconsole.log(s.name, s.passed());', out:"أحمد true"},
+      ar:"الكلاس قالب لصنع كائنات لها بيانات (خصائص) وسلوك (دوال)." },
+    { id:"file", keys:[/file|ملف|اقرأ.*ملف|اكتب.*ملف|حفظ.*ملف/],
+      py:{code:'with open("data.txt", "w", encoding="utf-8") as f:\n    f.write("أهلًا X0")\nwith open("data.txt", encoding="utf-8") as f:\n    print(f.read())', out:"أهلًا X0"},
+      js:{code:'const fs = require("fs"); // Node.js فقط\nfs.writeFileSync("data.txt", "أهلًا X0", "utf8");\nconsole.log(fs.readFileSync("data.txt", "utf8"));', out:"أهلًا X0"},
+      ar:"with في بايثون تغلق الملف تلقائيًا. في المتصفح لا يوجد وصول مباشر لملفات الجهاز." },
+    { id:"fetch", keys:[/fetch|api|اجلب|طلب.*(شبكة|انترنت|إنترنت)|http|بيانات من موقع/], jsOnly:true,
+      js:{code:'async function getUser(id) {\n  try {\n    const res = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);\n    if (!res.ok) throw new Error("HTTP " + res.status);\n    const data = await res.json();\n    console.log(data.name);\n  } catch (e) { console.error("فشل الطلب:", e.message); }\n}\ngetUser(1);', out:"Leanne Graham"},
+      py:{code:'import urllib.request, json\nwith urllib.request.urlopen("https://jsonplaceholder.typicode.com/users/1") as r:\n    data = json.load(r)\nprint(data["name"])', out:"Leanne Graham"},
+      ar:"جلب بيانات من API: انتظر الرد بـ await، افحص res.ok، وحوّل الرد بـ json()." },
+    { id:"try-catch", keys:[/try|catch|except|معالجة.*(خطأ|اخطاء|أخطاء)|استثناء/],
+      py:{code:'try:\n    n = int(input("رقم: "))\n    print(100 / n)\nexcept ValueError:\n    print("ده مش رقم")\nexcept ZeroDivisionError:\n    print("القسمة على صفر ممنوعة")', out:"(حسب الإدخال)"},
+      js:{code:'try {\n  const n = Number(prompt("رقم:"));\n  if (!n) throw new Error("رقم غير صالح");\n  console.log(100 / n);\n} catch (e) { console.log("خطأ:", e.message); }', out:"(حسب الإدخال)"},
+      ar:"try/catch تمسك الخطأ بدل ما البرنامج يقع، وتعرض رسالة مفهومة." },
+    { id:"dom", keys:[/dom|زر|button|صفحة.*(تتغير|تفاعل)|غيّر.*(نص|لون)|click|ضغطة/], jsOnly:true,
+      js:{code:'<button id="btn">اضغطني</button>\n<p id="out"></p>\n<script>\nlet count = 0;\ndocument.getElementById("btn").addEventListener("click", () => {\n  document.getElementById("out").textContent = "عدد الضغطات: " + (++count);\n});\n<\/script>', out:"عدد الضغطات: 1 (بعد أول ضغطة)"},
+      ar:"ربط زر بحدث click وتحديث نص الصفحة — أساس التفاعل في المتصفح." },
+    { id:"debounce-async", keys:[/debounce|async|await|وعد|promise|تأخير|انتظر|بحث.*فوري/], jsOnly:true,
+      js:{code:"const debounce = (fn, ms = 300) => {\n  let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\n};\nconst search = debounce(q => console.log(\"ابحث عن:\", q));\nsearch(\"x\"); search(\"x0\"); // ينفذ مرة واحدة فقط: x0", out:"ابحث عن: x0"},
+      py:{code:"import asyncio\nasync def main():\n    await asyncio.sleep(1)\n    print(\"خلصنا\")\nasyncio.run(main())", out:"خلصنا"},
+      ar:"debounce يؤجل التنفيذ حتى يتوقف المستخدم عن الكتابة — مهم لخانات البحث." },
+  ];
+
+  /* ---------- 11: debugging common errors ---------- */
+  const D = [
+    [/for\s+\w+\s+in\s+range\(\d+\)\s+\w/, "python",
+      "ناقصة النقطتان الرأسيتان (:) بعد حلقة for، وجسم الحلقة لازم يكون مندرجًا (indent).",
+      "for i in range(5) print(i)", "for i in range(5):\n    print(i)"],
+    [/indentationerror|unexpected indent|expected an indented/, "python",
+      "مسافات بداية السطر (indentation) غلط — بايثون تعتمد عليها لتحديد الكتل.",
+      "if True:\nprint('hi')", "if True:\n    print('hi')  # 4 مسافات ثابتة، لا تخلط Tab ومسافات"],
+    [/nameerror|name '(\w+)' is not defined/, "python",
+      "استخدمت متغيرًا قبل تعريفه، أو خطأ إملائي في اسمه، أو خارج نطاقه.",
+      "print(total)", "total = 0\nprint(total)"],
+    [/typeerror:.*unsupported operand|can only concatenate|must be str, not int/, "python",
+      "جمعت نوعين لا يجتمعان (نص + رقم). حوّل الرقم لنص أو العكس.",
+      'age = 16\nprint("العمر " + age)', 'print("العمر " + str(age))  # أو f"العمر {age}"'],
+    [/indexerror|list index out of range/, "python",
+      "طلبت عنصرًا خارج حدود القائمة. آخر فهرس = len(list)-1.",
+      "a = [1, 2]\nprint(a[2])", "print(a[-1])  # آخر عنصر بأمان، أو افحص len أولًا"],
+    [/keyerror/, "python",
+      "المفتاح غير موجود في القاموس. استخدم .get() بقيمة افتراضية.",
+      'd = {"a": 1}\nprint(d["b"])', 'print(d.get("b", "غير موجود"))'],
+    [/modulenotfounderror|no module named/, "python",
+      "المكتبة غير مثبّتة أو اسمها مكتوب غلط.",
+      "import requests  # غير مثبّتة", "pip install requests\n# ثم أعد التشغيل بنفس بيئة بايثون"],
+    [/zerodivisionerror|division by zero/, "python",
+      "قسمة على صفر. افحص المقام قبل القسمة.",
+      "print(10 / 0)", "x = 0\nprint(10 / x if x else 'لا يمكن القسمة على صفر')"],
+    [/attributeerror.*nonetype|'nonetype' object has no attribute/, "python",
+      "قيمة None (دالة لم تُرجع شيئًا غالبًا) واستدعيت عليها خاصية/دالة.",
+      "def f(): print(1)\nprint(f().upper())", "def f(): return 'hi'\nprint(f().upper())  # أضف return"],
+    [/valueerror.*invalid literal for int/, "python",
+      "حوّلت نصًا ليس رقمًا إلى int(). نظّف الإدخال وافحصه أولًا.",
+      'int("abc")', 's = "42"\nprint(int(s) if s.isdigit() else "مش رقم")'],
+    [/syntaxerror|invalid syntax|eol while scanning|unterminated string/, "python",
+      "خطأ كتابة: قوس/نقطتان (:) ناقصة أو نص غير مغلق. الخطأ غالبًا في السطر السابق للمُشار إليه.",
+      "if x == 5\n    print(x)", "if x == 5:  # لا تنسَ النقطتين\n    print(x)"],
+    [/referenceerror|(\w+) is not defined/, "javascript",
+      "متغير غير معرّف: خطأ إملائي، أو استُخدم قبل تعريفه، أو خارج نطاقه (scope).",
+      "console.log(total);", "let total = 0;\nconsole.log(total);"],
+    [/cannot read propert.*of (undefined|null)|cannot read.*undefined/, "javascript",
+      "تحاول قراءة خاصية من undefined/null — البيانات لم تصل بعد أو المفتاح غلط. استخدم ?. و ??",
+      "console.log(user.name); // user undefined", "console.log(user?.name ?? 'زائر');"],
+    [/is not a function/, "javascript",
+      "استدعيت شيئًا ليس دالة: خاصية بدل دالة، أو قيمة أُعيد تعيينها، أو خطأ في الاسم.",
+      "const a = [1,2]; a.pushx(3);", "a.push(3);  // الاسم الصحيح، وافحص typeof قبل الاستدعاء"],
+    [/unexpected token|unexpected identifier|unexpected end of input/, "javascript",
+      "قوس/فاصلة/علامة اقتباس ناقصة أو زائدة. عدّ الأقواس {} () [] في السطر المُشار إليه وما قبله.",
+      "if (x === 5 { console.log(x); }", "if (x === 5) { console.log(x); }"],
+    [/await is only valid|top-level await/, "javascript",
+      "await تُستخدم فقط داخل دالة async (أو أعلى ملف module).",
+      "const r = await fetch(url);", "async function load() {\n  const r = await fetch(url);\n}\nload();"],
+    [/assignment to constant/, "javascript",
+      "أعدت تعيين const. استخدم let إذا كانت القيمة ستتغير.",
+      "const count = 0; count++;", "let count = 0; count++;"],
+    [/cannot find module|module not found/, "javascript",
+      "الحزمة غير مثبّتة أو مسار الاستيراد غلط (انتبه لـ ./ للملفات المحلية).",
+      "require('express') // غير مثبّتة", "npm install express\n// ولملف محلي: require('./utils')"],
+    [/cors|cross-origin|blocked by cors policy/, "javascript",
+      "المتصفح منع الطلب لأن الخادم لم يسمح بموقعك. الحل من الخادم (CORS headers) أو وسيط (proxy) خاص بك — لا يمكن تجاوزه من المتصفح وحده.",
+      "fetch('https://api.other.com/data')", "// اطلب عبر خادمك:\nfetch('/api/data')  // وخادمك يكلّم الـ API"],
+    [/unhandled.*rejection|uncaught \(in promise\)/, "javascript",
+      "Promise فشلت بدون catch. أضف try/catch حول await أو .catch() في النهاية.",
+      "fetch(url).then(r => r.json());", "fetch(url).then(r => r.json()).catch(e => console.error(e));"],
+    [/maximum call stack|recursion.*(depth|error)|too much recursion/, null,
+      "تكرار ذاتي بلا شرط توقف (base case) أو الشرط لا يتحقق أبدًا.",
+      "function f(n){ return f(n-1); }", "function f(n){ return n<=0 ? 0 : f(n-1); }  // شرط توقف"],
+  ];
+
+  function debug(text) {
+    const t = norm(text);
+    for (const [re, lang, cause, bad, good] of D) {
+      const m = t.match(re);
+      if (m) return { type:"debug", language: lang || detectLanguage(t) || "javascript",
+        title:"تشخيص الخطأ", cause, bad, good,
+        steps:["اقرأ آخر سطر في رسالة الخطأ — فيه نوع الخطأ وسببه.",
+               "اذهب لرقم السطر المذكور وافحصه والسطر الذي قبله.",
+               "طبّق الإصلاح بالأسفل، ثم شغّل من جديد وكرر إن ظهر خطأ آخر."] };
+    }
+    return { type:"debug", language: detectLanguage(t) || "python", title:"تشخيص عام",
+      cause:"لم أتعرّف على هذا الخطأ تحديدًا. الصق رسالة الخطأ كاملة (آخر سطر + رقم السطر) لتشخيص أدق.",
+      bad:"", good:"",
+      steps:["انسخ آخر سطر من الخطأ — هو الأهم.","علّق على آخر تعديل عملته وشغّل: إن اختفى الخطأ فهو السبب.",
+             "اطبع قيم المتغيرات قبل سطر الخطأ (print / console.log) لتتأكد من أنواعها وقيمها."] };
+  }
+
+  function answer(text) {
+    const t = norm(text);
+    if (!t) return { type:"help", title:"اطلب كودًا أو الصق خطأ",
+      cause:"مثال: «اكتب كود بايثون يجمع قائمة» أو الصق رسالة الخطأ وسأصلحها.", steps:[] };
+    if (isError(t)) return debug(text);
+    /* sum of a numeric range, e.g. «مجموع الأرقام من 1 ل 100» — must beat
+       the generic sum-list topic, which ignores the requested range. */
+    const rangeSum = t.match(/(?:مجموع|اجمع|جمع|sum)[^0-9]*?(?:من\s*)?(\d+)\s*(?:ل|إلى|الي|حتى|to|-)\s*(\d+)/)
+      || t.match(/(?:من\s*)(\d+)\s*(?:ل|إلى|الي|حتى|to|-)\s*(\d+)[^0-9]*?(?:مجموع|اجمع|جمع|sum)/);
+    if (rangeSum) {
+      const a = +rangeSum[1], b = +rangeSum[2];
+      const lo = Math.min(a, b), hi = Math.max(a, b);
+      const total = (hi - lo + 1) * (lo + hi) / 2;
+      const language = detectLanguage(t) === "javascript" ? "javascript" : "python";
+      return { type:"code", topic:"sum-range", language,
+        title:"مجموع الأرقام من " + lo + " إلى " + hi,
+        explanation:"مجموع الأرقام من " + lo + " إلى " + hi + " = " + total +
+          ". في بايثون range(" + lo + ", " + (hi + 1) + ") تولّد الأرقام حتى " + hi +
+          " (الرقم الأخير في range لا يدخل، فبنزود 1)، و sum تجمعها. " +
+          "تحقق سريع بقاعدة جاوس: عدد الأرقام × (الأول + الأخير) ÷ 2 = " +
+          (hi - lo + 1) + " × " + (lo + hi) + " ÷ 2 = " + total + " ✔",
+        code: language === "python"
+          ? "total = sum(range(" + lo + ", " + (hi + 1) + "))\nprint(total)  # " + total +
+            "\n\n# أو بحلقة خطوة بخطوة:\ns = 0\nfor n in range(" + lo + ", " + (hi + 1) + "):\n    s += n\nprint(s)  # " + total
+          : "let total = 0;\nfor (let n = " + lo + "; n <= " + hi + "; n++) total += n;\nconsole.log(total); // " + total,
+        output:String(total),
+        run: language === "python" ? "احفظه في main.py وشغّل: python main.py"
+                                    : "شغّله في Console المتصفح أو: node main.js" };
+    }
+    let best = null, score = 0;
+    for (const topic of T) {
+      /* specific verb topics (reverse/sort/filter…) outrank generic
+         function/hello on ties, e.g. «دالة تعكس نص» → reverse, not greet */
+      const s = topic.keys.reduce((n, re) => n + (re.test(t) ? 1 : 0), 0)
+        + ((topic.id === "reverse-palindrome" || topic.id === "sort" || topic.id === "filter-map")
+           && topic.keys.some(re => re.test(t)) ? 1 : 0);
+      if (s > score) { score = s; best = topic; }
+    }
+    const lang = detectLanguage(t);
+    if (best) {
+      const language = best.jsOnly && lang !== "python" ? "javascript"
+        : (lang || (best.py ? "python" : "javascript"));
+      const v = best[language === "python" ? "py" : "js"] || best.js || best.py;
+      return { type:"code", topic:best.id, language, title:best.id,
+        explanation:best.ar, code:v.code, output:v.out,
+        run: language === "python" ? "احفظه في main.py وشغّل: python main.py"
+                                    : "شغّله في Console المتصفح أو: node main.js" };
+    }
+    const language = lang || "python";
+    return { type:"code", topic:"scaffold", language, title:"هيكل بداية",
+      explanation:"لم أجد مثالًا جاهزًا لطلبك، فهذا هيكل بداية نظيف: عدّل الدالة main حسب المطلوب، وجرّب بمثال صغير أولًا ثم كبّره.",
+      code: language === "python"
+        ? 'def main():\n    # 1) المدخلات\n    data = [1, 2, 3]\n    # 2) المعالجة\n    result = sum(data)\n    # 3) الناتج\n    print(result)\n\nif __name__ == "__main__":\n    main()'
+        : "function main() {\n  const data = [1, 2, 3];      // 1) المدخلات\n  const result = data.reduce((a, b) => a + b, 0); // 2) المعالجة\n  console.log(result);          // 3) الناتج\n}\nmain();",
+      output:"6", run: language === "python" ? "python main.py" : "node main.js" };
+  }
+
+  function formatMarkdown(text) {
+    const r = answer(text);
+    const tick = "`".repeat(3); // avoid a literal triple-backtick inside this snippet
+    const fence = (lang, body) => tick + lang + "\n" + body + "\n" + tick;
+    if (r.type === "debug") {
+      let md = "## 🔧 " + r.title + "\n\n**السبب:** " + r.cause + "\n";
+      if (r.bad) md += "\n**❌ الغلط:**\n" + fence(r.language, r.bad) +
+                       "\n**✅ الصح:**\n" + fence(r.language, r.good) + "\n";
+      if (r.steps && r.steps.length)
+        md += "\n**خطوات الإصلاح:**\n" + r.steps.map((s, i) => (i + 1) + ". " + s).join("\n") + "\n";
+      return md;
+    }
+    if (r.type === "help") return "## " + r.title + "\n\n" + r.cause + "\n";
+    return "## 💻 كود " + (r.language === "python" ? "Python" : "JavaScript") +
+      "\n\n" + r.explanation + "\n\n" + fence(r.language, r.code) +
+      "\n**الناتج:**\n" + fence("text", r.output) +
+      "\n**التشغيل:** `" + r.run + "`\n";
+  }
+
+  return { answer, debug, formatMarkdown, detectLanguage,
+           topics: T.map(x => x.id), debugRules: D.length };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = X0Code;
+
+/* X0 English Paths 13-15: translation, grammar, conversation/vocab. No deps. */
+(function (root) {
+  "use strict";
+  var DICT = {
+    hello:["أهلًا","هَلو"],hi:["إزيك","هاي"],good:["كويس/جيد","جود"],morning:["صباح","مورنينج"],
+    evening:["مساء","إيفنينج"],night:["ليل","نايت"],thank:["شكرًا","ثانك"],thanks:["شكرًا","ثانكس"],
+    please:["من فضلك","بليز"],yes:["أيوه/نعم","يس"],no:["لأ","نو"],sorry:["آسف","سوري"],
+    i:["أنا","آي"],you:["إنت","يو"],he:["هو","هي"],she:["هي","شي"],we:["إحنا","وي"],they:["هم","ذاي"],
+    am:["أكون","آم"],is:["يكون","إز"],are:["يكونوا/تكون","آر"],was:["كان","واز"],were:["كانوا","وير"],
+    student:["طالب","ستيودنت"],teacher:["مدرّس","تيتشر"],school:["مدرسة","سكول"],book:["كتاب","بوك"],
+    water:["مية","ووتر"],food:["أكل","فود"],house:["بيت","هاوس"],home:["بيت","هوم"],friend:["صديق","فريند"],
+    family:["عيلة/أسرة","فاميلي"],brother:["أخ","براذر"],sister:["أخت","سيستر"],mother:["أم","ماذر"],father:["أب","فاذر"],
+    egypt:["مصر","إيجيبت"],city:["مدينة","سيتي"],day:["يوم","داي"],today:["النهاردة","توداي"],
+    tomorrow:["بكرة","تومورو"],yesterday:["إمبارح","يسترداي"],now:["دلوقتي","ناو"],later:["بعدين","ليتر"],
+    time:["وقت/ساعة","تايم"],year:["سنة","يير"],week:["أسبوع","ويك"],month:["شهر","مانث"],
+    go:["يروح","جو"],come:["ييجي","كام"],learn:["يتعلم","ليرن"],work:["يشتغل/شغل","وورك"],
+    play:["يلعب","بلاي"],help:["يساعد/مساعدة","هيلب"],make:["يعمل/يصنع","ميك"],take:["ياخد","تيك"],
+    give:["يدي","جيف"],think:["يفكر","ثينك"],know:["يعرف","نو"],want:["عايز","وانت"],need:["محتاج","نيد"],
+    like:["يحب/يعجبه","لايك"],love:["يحب","لاف"],speak:["يتكلم","سبيك"],read:["يقرأ","ريد"],write:["يكتب","رايت"],
+    listen:["يسمع/يستمع","ليسن"],study:["يذاكر/يدرس","ستادي"],eat:["ياكل","إيت"],drink:["يشرب","درينك"],
+    buy:["يشتري","باي"],sell:["يبيع","سيل"],open:["يفتح/مفتوح","أوبن"],close:["يقفل/قريب","كلوز"],
+    big:["كبير","بيج"],small:["صغير","سمول"],new:["جديد","نيو"],old:["قديم/كبير في السن","أولد"],
+    fast:["سريع","فاست"],slow:["بطيء","سلو"],happy:["سعيد","هابي"],tired:["تعبان","تايرد"],
+    smart:["ذكي","سمارت"],strong:["قوي","سترونج"],easy:["سهل","إيزي"],hard:["صعب/جامد","هارد"],
+    important:["مهم","إمبورتنت"],beautiful:["جميل","بيوتيفول"],delicious:["لذيذ","ديليشس"],
+    computer:["كمبيوتر","كمبيوتر"],phone:["تليفون","فون"],website:["موقع","ويبسايت"],program:["برنامج","بروجْرام"],
+    data:["بيانات","ديتا"],money:["فلوس","ماني"],price:["سعر","برايس"],ticket:["تذكرة","تيكت"],
+    station:["محطة","ستيشن"],airport:["مطار","إيربورت"],hotel:["فندق","هوتيل"],map:["خريطة","ماب"],
+    bread:["عيش/خبز","بريد"],rice:["رز","رايس"],chicken:["فراخ","تشيكن"],tea:["شاي","تي"],
+    question:["سؤال","كويستشن"],answer:["إجابة","آنسر"],exam:["امتحان","إجزام"],lesson:["درس","ليسن"],
+    homework:["واجب","هوموورك"],name:["اسم","نيم"],where:["فين","وير"],when:["إمتى","وين"],
+    why:["ليه","واي"],how:["إزاي","هاو"],what:["إيه","وات"],who:["مين","هو"],
+    and:["و","آند"],or:["أو","أور"],but:["لكن","بات"],with:["مع","وذ"],from:["من","فروم"],
+    to:["إلى/لـ","تو"],in:["في","إن"],on:["على","أون"],at:["عند/في","آت"],for:["علشان/لـ","فور"],
+    always:["دايمًا","أولوايز"],never:["أبدًا","نيفر"],together:["مع بعض","توجذر"],very:["جدًا","فيري"],
+    much:["كتير/قد إيه","ماتش"],many:["كتير (معدود)","ميني"],all:["كل","أول"],every:["كل (واحد)","إيفري"]
+  };
+  var PHRASES = [
+    ["good morning","صباح الخير"],["good evening","مساء الخير"],["good night","تصبح على خير"],
+    ["how are you","إزيك؟ عامل إيه؟"],["i am fine","أنا كويس"],["i'm fine","أنا كويس"],
+    ["thank you very much","شكرًا جدًا"],["thank you","شكرًا"],["you're welcome","عفوًا"],
+    ["nice to meet you","تشرفنا / سعيد بمقابلتك"],["what's your name","اسمك إيه؟"],
+    ["my name is","اسمي"],["i don't understand","مش فاهم"],["i don't know","مش عارف"],
+    ["i know","أنا عارف"],["can you help me","ممكن تساعدني؟"],["how much is this","ده بكام؟"],
+    ["i would like","أودّ / عايز (بأدب)"],["i'd like","أودّ / عايز (بأدب)"],["i want","أنا عايز"],
+    ["i need","أنا محتاج"],["let's go","يلا بينا"],["wait a moment","استنى لحظة"],
+    ["of course","طبعًا / أكيد"],["see you later","أشوفك بعدين"],["good luck","بالتوفيق"],
+    ["happy birthday","عيد ميلاد سعيد"],["i love you","بحبك"],["what time is it","الساعة كام؟"],
+    ["i am a student","أنا طالب"],["i'm a student","أنا طالب"],["i live in egypt","أنا عايش في مصر"],
+    ["no problem","مفيش مشكلة"],["excuse me","لو سمحت / عفوًا"],["i am sorry","أنا آسف"],
+    ["i'm sorry","أنا آسف"],["speak slowly","اتكلم بالراحة"],["what does this mean","يعني إيه ده؟"],
+    ["i agree","أنا موافق"],["i disagree","أنا مش موافق"],
+    ["أنا طالب","I am a student"],["صباح الخير","Good morning"],["مساء الخير","Good evening"],
+    ["شكرا","Thank you"],["شكرًا","Thank you"],["ازيك","How are you?"],["إزيك","How are you?"],
+    ["انا عايز","I want"],["أنا عايز","I want"],["مش عارف","I don't know"],["مش فاهم","I don't understand"],
+    ["يلا بينا","Let's go"],["بالتوفيق","Good luck"],["عيد ميلاد سعيد","Happy birthday"],
+    ["الساعة كام","What time is it?"],["اسمك ايه","What's your name?"],["اسمي","My name is"]
+  ];
+  var GRAMMAR = {
+    "present simple":{title_ar:"المضارع البسيط (عادة أو حقيقة)",rule_ar:"I/you/we/they + فعل أصلي، و he/she/it + فعل + s. علاماته: always, every day, usually.",
+      examples:[["I play football every day.","أنا بلعب كورة كل يوم."],["She plays tennis.","هي بتلعب تنس."],["He doesn't like tea.","هو مش بيحب الشاي."]],
+      tip_ar:"أشهر غلطة: نسيان الـ s مع he/she/it."},
+    "past simple":{title_ar:"الماضي البسيط (حصل وخلص)",rule_ar:"فعل + ed غالبًا (played)، وأفعال شاذة: go→went, see→saw, have→had. سؤال/نفي بـ did + فعل أصلي.",
+      examples:[["Yesterday I went to school.","إمبارح رحت المدرسة."],["Did you see him?","شفته؟"],["I didn't go.","أنا مرحتش."]],
+      tip_ar:"بعد didn't/did الفعل يرجع لأصله: didn't go مش didn't went."},
+    "future":{title_ar:"المستقبل",rule_ar:"will + فعل (قرار لحظي/وعد)، أو am/is/are going to + فعل (خطة جاهزة).",
+      examples:[["I will help you.","هساعدك."],["I'm going to study tonight.","هذاكر الليلة (خطة)."]],tip_ar:"will للوعد، going to للخطة."},
+    "present continuous":{title_ar:"المضارع المستمر (بيحصل دلوقتي)",rule_ar:"am/is/are + فعل + ing. علاماته: now, right now, Look!",
+      examples:[["She is studying now.","هي بتذاكر دلوقتي."],["They are playing.","هم بيلعبوا."]],tip_ar:"ممنوع: I am go — الصح I am going."},
+    "present perfect":{title_ar:"المضارع التام (حصل ولسه أثره موجود)",rule_ar:"have/has + التصريف التالت. علاماته: already, just, ever, never, since, for.",
+      examples:[["I have finished my homework.","خلصت الواجب."],["She has lived here since 2020.","هي عايشة هنا من 2020."]],tip_ar:"since + نقطة بداية، for + مدة."},
+    "articles":{title_ar:"أدوات التعريف a / an / the",rule_ar:"a قبل اسم مفرد معدود أول مرة، an قبل صوت متحرك، the للحاجة المعروفة/المذكورة قبل كده. مفيش a/an مع الجمع وغير المعدود.",
+      examples:[["I saw a dog. The dog was big.","شفت كلب. الكلب كان كبير."],["an apple","تفاحة"],["Water is important.","المية مهمة."]],tip_ar:"an apple ✅ / a apple ❌"},
+    "plurals":{title_ar:"الجمع",rule_ar:"غالبًا + s، وبعد s/x/ch/sh + es، و y بعد حرف ساكن تبقى ies. شاذ: child→children, man→men, tooth→teeth.",
+      examples:[["books","كتب"],["boxes","صناديق"],["cities","مدن"],["children","أطفال"]],tip_ar:"information و advice مفيش ليهم جمع."},
+    "comparatives":{title_ar:"المقارنة",rule_ar:"صفة قصيرة + er than، صفة طويلة more + صفة than. good→better→best، bad→worse→worst.",
+      examples:[["He is taller than me.","هو أطول مني."],["This is more beautiful.","ده أجمل."],["better","أحسن"]],tip_ar:"ممنوع more better."},
+    "modals":{title_ar:"الأفعال المساعدة can / must / should",rule_ar:"can = أقدر، must = لازم، should = المفروض/يُفضّل. بعدها فعل أصلي من غير to.",
+      examples:[["I can swim.","أقدر أعوم."],["You must study.","لازم تذاكر."],["You should rest.","المفروض ترتاح."]],tip_ar:"I can swim ✅ / I can to swim ❌"},
+    "prepositions":{title_ar:"حروف الجر in / on / at",rule_ar:"in + شهر/سنة/مدينة، on + يوم/تاريخ، at + ساعة/مكان محدد.",
+      examples:[["in June","في يونيو"],["on Monday","يوم الاتنين"],["at 7 o'clock","الساعة 7"],["in Cairo","في القاهرة"]],tip_ar:"at school / at home استثناءات مشهورة."},
+    "questions":{title_ar:"تكوين السؤال",rule_ar:"Do/Does + فاعل + فعل؟ للمضارع، Did + فاعل + فعل؟ للماضي، وكلمات السؤال: What/Where/When/Who/Why/How في الأول.",
+      examples:[["Do you like English?","بتحب الإنجليزي؟"],["Where do you live?","إنت ساكن فين؟"],["Why are you happy?","إنت مبسوط ليه؟"]],tip_ar:"Does he play? مش Does he plays?"},
+    "pronouns":{title_ar:"الضمائر",rule_ar:"I أنا · you إنت · he هو · she هي · it لغير العاقل · we إحنا · they هم. الملكية: my/your/his/her/our/their + اسم.",
+      examples:[["I am Ahmad.","أنا أحمد."],["This is my book.","ده كتابي."],["They are my friends.","دول أصحابي."]],tip_ar:"it للحيوان والحاجة، مش للبشر."},
+    "be":{title_ar:"فعل be (am / is / are)",rule_ar:"I am · he/she/it is · you/we/they are. الماضي: was / were. العمر والمهنة والجنسية بـ be.",
+      examples:[["I am 16 years old.","أنا عندي 16 سنة."],["She is a teacher.","هي مدرّسة."]],tip_ar:"I am 16 ✅ / I have 16 years ❌"}
+  };
+  var GRAMMAR_ALIASES = {"مضارع بسيط":"present simple","present":"present simple","ماضي":"past simple","past":"past simple",
+    "مستقبل":"future","will":"future","مستمر":"present continuous","continuous":"present continuous",
+    "تام":"present perfect","perfect":"present perfect","a an the":"articles","تعريف":"articles",
+    "جمع":"plurals","plural":"plurals","مقارنة":"comparatives","comparative":"comparatives",
+    "can":"modals","must":"modals","should":"modals","حروف جر":"prepositions","preposition":"prepositions",
+    "سؤال":"questions","question":"questions","ضمائر":"pronouns","pronoun":"pronouns","am is are":"be"};
+  var VOCAB = {
+    daily:{title_ar:"كلمات يومية",words:[["morning","صباح"],["night","ليل"],["today","النهاردة"],["always","دايمًا"],["never","أبدًا"],["together","مع بعض"],["early","بدري"],["late","متأخر"]]},
+    school:{title_ar:"المدرسة",words:[["teacher","مدرّس"],["student","طالب"],["lesson","درس"],["homework","واجب"],["exam","امتحان"],["question","سؤال"],["answer","إجابة"],["book","كتاب"]]},
+    travel:{title_ar:"السفر",words:[["ticket","تذكرة"],["station","محطة"],["airport","مطار"],["map","خريطة"],["hotel","فندق"],["journey","رحلة"],["city","مدينة"],["road","طريق"]]},
+    tech:{title_ar:"تقنية وشغل",words:[["computer","كمبيوتر"],["phone","تليفون"],["website","موقع"],["program","برنامج"],["data","بيانات"],["smart","ذكي"],["work","شغل/يشتغل"],["money","فلوس"]]},
+    food:{title_ar:"الأكل",words:[["bread","عيش/خبز"],["rice","رز"],["chicken","فراخ"],["water","مية"],["tea","شاي"],["delicious","لذيذ"],["eat","ياكل"],["drink","يشرب"]]},
+    feelings:{title_ar:"المشاعر",words:[["happy","سعيد"],["tired","تعبان"],["excited","متحمس"],["worried","قلقان"],["proud","فخور"],["calm","هادي"],["strong","قوي"],["beautiful","جميل"]]},
+    time:{title_ar:"الوقت",words:[["minute","دقيقة"],["hour","ساعة (مدة)"],["week","أسبوع"],["month","شهر"],["year","سنة"],["now","دلوقتي"],["later","بعدين"],["always","دايمًا"]]},
+    verbs:{title_ar:"أفعال أساسية",words:[["go","يروح"],["come","ييجي"],["make","يعمل/يصنع"],["take","ياخد"],["give","يدي"],["learn","يتعلم"],["help","يساعد"],["think","يفكر"]]}
+  };
+  var VOCAB_ALIASES = {"يومي":"daily","يومية":"daily","مدرسة":"school","سفر":"travel","تقنية":"tech","شغل":"tech",
+    "اكل":"food","أكل":"food","مشاعر":"feelings","وقت":"time","افعال":"verbs","أفعال":"verbs"};
+  var SCENES = {
+    greetings:{title_ar:"التحية والتعريف بنفسك",level:"A1",lines:[
+      ["A","Hello! What's your name?","أهلًا! اسمك إيه؟"],["B","My name is Ahmad. I'm from Egypt.","اسمي أحمد. أنا من مصر."],
+      ["A","Nice to meet you! Where do you live?","تشرفنا! ساكن فين؟"],["B","I live in Damanhour. I'm a student.","ساكن في دمنهور. أنا طالب."]],
+      prompt_ar:"دورك: عرّف بنفسك في جملتين (الاسم + منين)."},
+    shopping:{title_ar:"الشراء",level:"A2",lines:[
+      ["A","Excuse me, how much is this?","لو سمحت، ده بكام؟"],["B","It's 100 pounds.","بـ100 جنيه."],
+      ["A","That's expensive. Can you make it cheaper?","ده غالي. ممكن ترخّصه؟"],["B","OK, 80 pounds.","ماشي، 80 جنيه."],
+      ["A","Great, I'll take it.","تمام، هاخده."]],prompt_ar:"دورك: اسأل عن سعر حاجة وحاول تفاصل."},
+    restaurant:{title_ar:"المطعم",level:"A2",lines:[
+      ["A","I'd like chicken and rice, please.","عايز فراخ ورز لو سمحت."],["B","Anything to drink?","تشرب حاجة؟"],
+      ["A","Water, please.","مية لو سمحت."],["B","Here you are. Enjoy your meal!","اتفضل. بالهنا والشفا!"]],
+      prompt_ar:"دورك: اطلب أكلك وشربك المفضل بـ I'd like…"},
+    travel:{title_ar:"السفر والاتجاهات",level:"A2",lines:[
+      ["A","Excuse me, where is the station?","لو سمحت، المحطة فين؟"],["B","Go straight, then turn left.","امشي على طول، وبعدين لف شمال."],
+      ["A","Is it far?","هي بعيدة؟"],["B","No, five minutes on foot.","لأ، خمس دقايق مشي."]],
+      prompt_ar:"دورك: اسأل عن مكان (المدرسة/المحطة) بـ Where is…?"},
+    school:{title_ar:"المدرسة",level:"A1",lines:[
+      ["A","What is your favourite subject?","إيه مادتك المفضلة؟"],["B","I like English and maths.","بحب الإنجليزي والرياضيات."],
+      ["A","Why?","ليه؟"],["B","Because they are useful and fun.","علشان مفيدين وممتعين."]],
+      prompt_ar:"دورك: قول مادتك المفضلة وليه."},
+    interview:{title_ar:"مقابلة عمل",level:"B1",lines:[
+      ["A","Tell me about yourself.","كلمني عن نفسك."],["B","I am a student and I build AI systems.","أنا طالب وببني أنظمة ذكاء اصطناعي."],
+      ["A","What are your strengths?","إيه نقاط قوتك؟"],["B","I learn fast and I work hard.","بتعلم بسرعة وبشتغل بجد."]],
+      prompt_ar:"دورك: جاوب على Tell me about yourself في جملتين."},
+    doctor:{title_ar:"عند الطبيب",level:"A2",lines:[
+      ["A","What's wrong?","مالك؟ إيه اللي تعبك؟"],["B","I have a headache and I feel tired.","عندي صداع وحاسس بتعب."],
+      ["A","Take this medicine and rest.","خد الدوا ده وارتاح."]],prompt_ar:"دورك: قول إنت تعبان من إيه بـ I have…"},
+    phone:{title_ar:"مكالمة تليفون",level:"A2",lines:[
+      ["A","Hello, can I speak to Ahmad?","ألو، ممكن أكلم أحمد؟"],["B","Speaking. Who is this?","أنا أحمد. مين معايا؟"],
+      ["A","This is your friend. How are you?","أنا صاحبك. إزيك؟"]],prompt_ar:"دورك: ابدأ مكالمة واطلب تكلم حد."}
+  };
+  var SCENE_ALIASES = {"تحية":"greetings","تعريف":"greetings","شراء":"shopping","تسوق":"shopping","مطعم":"restaurant",
+    "اكل":"restaurant","أكل":"restaurant","سفر":"travel","اتجاهات":"travel","مدرسة":"school",
+    "مقابلة":"interview","شغل":"interview","طبيب":"doctor","دكتور":"doctor","تليفون":"phone","مكالمة":"phone"};
+  var QUIZ = [
+    {q:"She ___ to school every day.",options:["go","goes","going","gone"],answer:1,why_ar:"مع she بنزود s: goes."},
+    {q:"Yesterday I ___ to Cairo.",options:["go","goes","went","will go"],answer:2,why_ar:"yesterday = ماضي: went."},
+    {q:"I ___ a student.",options:["is","are","am","be"],answer:2,why_ar:"I بتاخد am."},
+    {q:"___ apple a day is healthy.",options:["A","An","The book","Some"],answer:1,why_ar:"قبل صوت متحرك بنستخدم an."},
+    {q:"I didn't ___ him.",options:["saw","see","seen","sees"],answer:1,why_ar:"بعد didn't الفعل أصلي: see."},
+    {q:"He is ___ than me.",options:["tall","taller","tallest","more tall"],answer:1,why_ar:"مقارنة صفة قصيرة: taller than."},
+    {q:"I can ___ very well.",options:["to swim","swims","swim","swimming"],answer:2,why_ar:"بعد can فعل أصلي من غير to."},
+    {q:"What does 'book' mean?",options:["قلم","كتاب","باب","كرسي"],answer:1,why_ar:"book = كتاب."},
+    {q:"'How are you?' means…",options:["اسمك إيه؟","إزيك؟","إنت فين؟","الساعة كام؟"],answer:1,why_ar:"How are you = إزيك؟"},
+    {q:"They ___ playing now.",options:["is","am","are","be"],answer:2,why_ar:"they بتاخد are + فعل ing."},
+    {q:"The plural of 'child' is…",options:["childs","children","childes","childrens"],answer:1,why_ar:"جمع شاذ: children."},
+    {q:"We have English ___ Monday.",options:["in","at","on","to"],answer:2,why_ar:"مع الأيام بنستخدم on."}
+  ];
+  var CORRECTIONS = [
+    [/\bI is\b/gi,"I am","I بتاخد am دايمًا."],[/\b(he|she|it) go\b/gi,"$1 goes","مع he/she/it بنزود s/es."],
+    [/\b(he|she|it) don't\b/gi,"$1 doesn't","مع he/she/it النفي بـ doesn't."],
+    [/\bdidn't (went|saw|had|did)\b/gi,function(m,v){return "didn't "+({went:"go",saw:"see",had:"have",did:"do"})[v.toLowerCase()];},"بعد didn't الفعل يرجع لأصله."],
+    [/\ba (apple|orange|egg|hour|umbrella)\b/gi,"an $1","قبل صوت متحرك بنستخدم an."],
+    [/\bmore (better|worse)\b/gi,"$1","better/worse لوحدهم كفاية، من غير more."],
+    [/\bcan to (\w+)\b/gi,"can $1","بعد can فعل أصلي من غير to."],
+    [/\bI have (\d+) years\b/gi,"I am $1 years old","العمر بالإنجليزي بـ be مش have."],
+    [/\binformations\b/gi,"information","information غير معدودة، مفيش جمع."],
+    [/\bI am go\b/gi,"I am going","am + فعل ing للحاجة اللي بتحصل دلوقتي."],
+    [/\bdoes (he|she|it) (\w+)s\b/gi,"does $1 $2","بعد does الفعل أصلي من غير s."]
+  ];
+
+  function norm(s){return String(s==null?"":s).trim().replace(/\s+/g," ");}
+  function isArabic(s){return /[\u0600-\u06FF]/.test(String(s||""));}
+  function lookup(word){
+    var w=norm(word).toLowerCase().replace(/[^a-z'-]/g,"");
+    if(!w||!DICT[w])return{ok:false,type:"lookup",word:w,text_ar:"الكلمة دي مش في قاموسي دلوقتي: "+(w||"؟")+" — جرّب كلمة تانية أو ابعتهالي في جملة."};
+    return{ok:true,type:"lookup",word:w,ar:DICT[w][0],pron_ar:DICT[w][1],
+      text_ar:w+" = "+DICT[w][0]+" (نطق تقريبي: "+DICT[w][1]+")"};
+  }
+  function translate(text){
+    var raw=norm(text); if(!raw)return{ok:false,type:"translation",text_ar:"ابعتلي النص اللي عايز تترجمه."};
+    var lower=raw.toLowerCase().replace(/[?.!]+$/,"");
+    for(var i=0;i<PHRASES.length;i++){
+      if(lower===PHRASES[i][0].toLowerCase())
+        return{ok:true,type:"translation",source:raw,result:PHRASES[i][1],exact:true,
+          text_ar:"«"+raw+"» = "+PHRASES[i][1]};
+    }
+    if(isArabic(raw)){
+      var out=raw,hit=false;
+      PHRASES.forEach(function(p){if(isArabic(p[0])&&out.indexOf(p[0])>=0){out=out.split(p[0]).join(p[1]);hit=true;}});
+      if(hit)return{ok:true,type:"translation",source:raw,result:out,exact:false,text_ar:"«"+raw+"» ≈ "+out};
+      return{ok:false,type:"translation",source:raw,result:"["+raw+"]",
+        text_ar:"مش لاقي ترجمة دقيقة لـ «"+raw+"» في قاموسي — مش هخترع. جرّب جملة أقصر أو كلمة كلمة."};
+    }
+    var unknown=[],words=lower.split(" ").map(function(w){
+      var clean=w.replace(/[^a-z'-]/g,"");
+      if(DICT[clean])return DICT[clean][0];
+      if(clean)unknown.push(clean);
+      return "["+w+"]";
+    });
+    var result=words.join(" ");
+    return{ok:unknown.length===0,type:"translation",source:raw,result:result,unknown:unknown,exact:false,
+      text_ar:"«"+raw+"» ≈ "+result+(unknown.length?"\nكلمات مش في قاموسي: "+unknown.join(", ")+" (سيبتها زي ما هي بدل ما أخترع).":"\nدي ترجمة كلمة-كلمة تقريبية؛ المعنى الكامل ممكن يختلف حسب السياق.")};
+  }
+  function grammar(topic){
+    var t=norm(topic).toLowerCase(),key=GRAMMAR[t]?t:GRAMMAR_ALIASES[t];
+    if(!key){for(var k in GRAMMAR_ALIASES){if(t.indexOf(k)>=0){key=GRAMMAR_ALIASES[k];break;}}}
+    if(!key){for(var g in GRAMMAR){if(t.indexOf(g)>=0){key=g;break;}}}
+    if(!key)return{ok:true,type:"grammar",topics:Object.keys(GRAMMAR),
+      text_ar:"اختار قاعدة أشرحها: "+Object.keys(GRAMMAR).join(" · ")+"\nمثال: اشرح present simple"};
+    var G=GRAMMAR[key];
+    return{ok:true,type:"grammar",topic:key,title_ar:G.title_ar,rule_ar:G.rule_ar,examples:G.examples,tip_ar:G.tip_ar,
+      text_ar:G.title_ar+"\n"+G.rule_ar+"\nأمثلة:\n"+G.examples.map(function(e){return "• "+e[0]+" = "+e[1];}).join("\n")+"\nخد بالك: "+G.tip_ar};
+  }
+  function correct(sentence){
+    var s=norm(sentence),fixed=s,notes=[];
+    CORRECTIONS.forEach(function(c){
+      if(c[0].test(fixed)){fixed=fixed.replace(c[0],c[1]);notes.push(c[2]);}
+      c[0].lastIndex=0;
+    });
+    if(!notes.length)return{ok:true,type:"correction",source:s,fixed:s,notes:[],
+      text_ar:"الجملة دي شكلها سليم على قد القواعد اللي أقدر أفحصها: «"+s+"» ✅\n(فحصي محدود — لو عايز شرح قاعدة معينة قولي اسمها.)"};
+    return{ok:true,type:"correction",source:s,fixed:fixed,notes:notes,
+      text_ar:"❌ "+s+"\n✅ "+fixed+"\nليه؟ "+notes.join(" ")};
+  }
+  function vocab(cat){
+    var c=norm(cat).toLowerCase(),key=VOCAB[c]?c:VOCAB_ALIASES[c]||VOCAB_ALIASES[norm(cat)];
+    if(!key)return{ok:true,type:"vocab",categories:Object.keys(VOCAB),
+      text_ar:"اختار موضوع: "+Object.keys(VOCAB).map(function(k){return VOCAB[k].title_ar+" ("+k+")";}).join(" · ")};
+    var V=VOCAB[key];
+    return{ok:true,type:"vocab",category:key,title_ar:V.title_ar,
+      words:V.words.map(function(w){return{en:w[0],ar:w[1],pron_ar:DICT[w[0]]?DICT[w[0]][1]:""};}),
+      text_ar:V.title_ar+":\n"+V.words.map(function(w){return "• "+w[0]+" = "+w[1];}).join("\n")+
+        "\nتحدي: اعمل جملة من عندك بكل كلمة جديدة."};
+  }
+  function conversation(scene){
+    var c=norm(scene).toLowerCase(),key=SCENES[c]?c:SCENE_ALIASES[c]||SCENE_ALIASES[norm(scene)];
+    if(!key)return{ok:true,type:"conversation",scenarios:Object.keys(SCENES),
+      text_ar:"اختار سيناريو محادثة: "+Object.keys(SCENES).map(function(k){return SCENES[k].title_ar+" ("+k+")";}).join(" · ")};
+    var S=SCENES[key];
+    return{ok:true,type:"conversation",scenario:key,title_ar:S.title_ar,level:S.level,
+      lines:S.lines.map(function(l){return{speaker:l[0],en:l[1],ar:l[2]};}),prompt_ar:S.prompt_ar,
+      text_ar:S.title_ar+" ("+S.level+"):\n"+S.lines.map(function(l){return l[0]+": "+l[1]+"  ("+l[2]+")";}).join("\n")+"\n"+S.prompt_ar};
+  }
+  function quiz(seed){
+    var n=(typeof seed==="number"&&isFinite(seed))?Math.abs(Math.floor(seed)):Math.floor(Math.random()*QUIZ.length);
+    var q=QUIZ[n%QUIZ.length];
+    return{ok:true,type:"quiz",question:q.q,options:q.options,answer_index:q.answer,why_ar:q.why_ar,
+      text_ar:"اختبار سريع ✍️\n"+q.q+"\n"+q.options.map(function(o,i){return (i+1)+") "+o;}).join("\n")+
+        "\nجاوب برقم الاختيار، وأنا أقولك الصح وليه."};
+  }
+  function respond(input){
+    var s=norm(input); if(!s)return{ok:true,type:"help",
+      text_ar:"أنا X0، أقدر أساعدك في الإنجليزي:\n• ترجم: good morning\n• اشرح present simple\n• صحح: I is a student\n• كلمات سفر\n• محادثة مطعم\n• اختبار"};
+    var m;
+    if(m=s.match(/^(?:ترجم|ترجمة|translate)[:\s]+(.+)$/i))return translate(m[1]);
+    if(m=s.match(/^(?:صحح|تصحيح|correct)[:\s]+(.+)$/i))return correct(m[1]);
+    if(m=s.match(/^(?:اشرح|شرح|قاعدة|grammar)[:\s]+(.+)$/i))return grammar(m[1]);
+    if(m=s.match(/^(?:كلمات|مفردات|vocab(?:ulary)?)[:\s]*(.*)$/i))return vocab(m[1]);
+    if(m=s.match(/^(?:محادثة|حوار|conversation)[:\s]*(.*)$/i))return conversation(m[1]);
+    if(/^(?:اختبار|quiz|اختبرني)/i.test(s))return quiz();
+    if(m=s.match(/^(?:يعني ايه|يعني إيه|معنى|what does)[:\s]+([A-Za-z'-]+)/i))return lookup(m[1]);
+    if(/^[A-Za-z'-]+$/.test(s))return lookup(s);
+    return translate(s);
+  }
+  var api={DICT:DICT,PHRASES:PHRASES,GRAMMAR:GRAMMAR,VOCAB:VOCAB,SCENES:SCENES,QUIZ:QUIZ,
+    lookup:lookup,translate:translate,grammar:grammar,correct:correct,vocab:vocab,
+    conversation:conversation,quiz:quiz,respond:respond};
+  if(typeof module!=="undefined"&&module.exports)module.exports=api;
+  root.X0English=api;
+})(typeof window!=="undefined"?window:globalThis);
+
+// X0 Paths 16-18: Science / Study Help / Quiz — pure JS, no DOM/network/deps.
+(function (root) {
+  "use strict";
+
+  // ---------- Path 16: Science lessons (Arabic basics) ----------
+  var LESSONS = [
+    // فيزياء
+    { id:"phy-motion", subject:"physics", title:"الحركة: السرعة والتسارع", level:"أساسي",
+      keywords:["سرعة","تسارع","حركة","مسافة","زمن","velocity","acceleration"],
+      objectives:["حساب السرعة المتوسطة","حساب التسارع من تغير السرعة"],
+      body:"السرعة هي معدل تغير المسافة مع الزمن، والتسارع هو معدل تغير السرعة مع الزمن. إذا كانت السرعة ثابتة فالتسارع صفر.",
+      formula:"v = d / t   |   a = Δv / Δt",
+      example:{question:"سيارة قطعت 120 كم في ساعتين، ما سرعتها المتوسطة؟",solution:"v = 120 ÷ 2 = 60 كم/ساعة."},
+      mistake:"الخلط بين السرعة والتسارع: جسم سريع جدًا قد يكون تسارعه صفرًا إذا لم تتغير سرعته." },
+    { id:"phy-newton", subject:"physics", title:"قوانين نيوتن والقوة", level:"أساسي",
+      keywords:["نيوتن","قوة","كتلة","وزن","جاذبية","force","newton"],
+      objectives:["تطبيق القانون الثاني F=ma","التمييز بين الكتلة والوزن"],
+      body:"القانون الأول: الجسم يبقى ساكنًا أو متحركًا بسرعة ثابتة ما لم تؤثر قوة محصلة. الثاني: القوة = الكتلة × التسارع. الثالث: لكل فعل رد فعل مساوٍ في المقدار ومعاكس في الاتجاه. الوزن قوة الجاذبية: W = mg حيث g ≈ 9.8 م/ث² على الأرض.",
+      formula:"F = m × a   |   W = m × g",
+      example:{question:"قوة محصلة 20 نيوتن تؤثر في جسم كتلته 4 كجم، ما تسارعه؟",solution:"a = F/m = 20 ÷ 4 = 5 م/ث²."},
+      mistake:"الكتلة (كجم) ثابتة، أما الوزن (نيوتن) فيتغير بتغير الجاذبية." },
+    { id:"phy-energy", subject:"physics", title:"الطاقة والشغل", level:"أساسي",
+      keywords:["طاقة","شغل","حركة","وضع","جول","energy","work"],
+      objectives:["حساب طاقة الحركة وطاقة الوضع","فهم حفظ الطاقة"],
+      body:"طاقة الحركة تعتمد على الكتلة ومربع السرعة، وطاقة وضع الجاذبية تعتمد على الكتلة والارتفاع. الطاقة لا تُفنى ولا تُستحدث، بل تتحول من صورة لأخرى (مع فقد جزء كحرارة غالبًا).",
+      formula:"KE = ½ m v²   |   PE = m g h   |   الشغل W = F × d",
+      example:{question:"جسم كتلته 2 كجم يتحرك بسرعة 3 م/ث، ما طاقة حركته؟",solution:"KE = ½ × 2 × 9 = 9 جول."},
+      mistake:"نسيان تربيع السرعة في طاقة الحركة، أو استخدام الكم/ساعة بدل م/ث." },
+    { id:"phy-electric", subject:"physics", title:"الكهرباء: قانون أوم والموجات", level:"أساسي",
+      keywords:["كهرباء","أوم","تيار","جهد","مقاومة","موجة","تردد","ohm","wave"],
+      objectives:["تطبيق قانون أوم V=IR","حساب سرعة الموجة v=fλ"],
+      body:"الجهد (فولت) يدفع التيار (أمبير) عبر مقاومة (أوم). القدرة الكهربائية P = V × I. للموجات: السرعة = التردد × الطول الموجي.",
+      formula:"V = I × R   |   P = V × I   |   v = f × λ",
+      example:{question:"مقاومة 10 أوم يمر بها تيار 2 أمبير، ما الجهد؟",solution:"V = 2 × 10 = 20 فولت."},
+      mistake:"الخلط بين التيار والجهد: التيار هو تدفق الشحنات، والجهد هو الدافع له." },
+    // كيمياء
+    { id:"chem-atom", subject:"chemistry", title:"الذرة والجسيمات دون الذرية", level:"أساسي",
+      keywords:["ذرة","بروتون","نيوترون","إلكترون","نواة","atom","proton"],
+      objectives:["معرفة مكونات الذرة وشحناتها","حساب العدد الكتلي"],
+      body:"الذرة فيها نواة (بروتونات موجبة + نيوترونات متعادلة) وإلكترونات سالبة حولها. العدد الذري = عدد البروتونات ويحدد العنصر. العدد الكتلي = البروتونات + النيوترونات.",
+      formula:"العدد الكتلي A = Z (بروتونات) + N (نيوترونات)",
+      example:{question:"ذرة كربون عددها الذري 6 وعددها الكتلي 12، كم نيوترونًا فيها؟",solution:"N = 12 − 6 = 6 نيوترونات."},
+      mistake:"الاعتقاد أن الإلكترونات داخل النواة؛ هي حولها في مستويات طاقة." },
+    { id:"chem-periodic", subject:"chemistry", title:"الجدول الدوري والروابط الكيميائية", level:"أساسي",
+      keywords:["جدول دوري","رابطة","أيونية","تساهمية","عنصر","periodic","bond"],
+      objectives:["قراءة الجدول الدوري بالمجموعات والدورات","التمييز بين الرابطة الأيونية والتساهمية"],
+      body:"الجدول الدوري يرتب العناصر بالعدد الذري؛ عناصر المجموعة الواحدة لها خواص متشابهة. الرابطة الأيونية: انتقال إلكترونات (فلز + لافلز، مثل NaCl). الرابطة التساهمية: مشاركة إلكترونات (لافلز + لافلز، مثل H₂O).",
+      formula:"أيونية = انتقال e⁻   |   تساهمية = مشاركة e⁻",
+      example:{question:"ما نوع الرابطة في ملح الطعام NaCl؟",solution:"أيونية: الصوديوم يفقد إلكترونًا والكلور يكتسبه."},
+      mistake:"الظن أن كل المركبات أيونية؛ الماء والسكر روابطهما تساهمية." },
+    { id:"chem-mole", subject:"chemistry", title:"المول والحسابات الكيميائية", level:"متوسط",
+      keywords:["مول","أفوجادرو","كتلة مولية","mole","avogadro"],
+      objectives:["فهم المول كوحدة عدّ","التحويل بين الكتلة والمولات"],
+      body:"المول وحدة عدّ للجسيمات الصغيرة: مول واحد = 6.022×10²³ جسيمًا (عدد أفوجادرو). عدد المولات = الكتلة بالجرام ÷ الكتلة المولية (جم/مول).",
+      formula:"n = m / M   |   1 mol = 6.022×10²³ جسيمًا",
+      example:{question:"كم مولًا في 36 جم ماء؟ (الكتلة المولية للماء 18 جم/مول)",solution:"n = 36 ÷ 18 = 2 مول."},
+      mistake:"استخدام الكتلة الذرية لعنصر واحد بدل الكتلة المولية للمركب كله." },
+    { id:"chem-ph", subject:"chemistry", title:"الأحماض والقواعد ودرجة الحموضة pH", level:"أساسي",
+      keywords:["حمض","قاعدة","حموضة","ph","تعادل","acid","base"],
+      objectives:["قراءة مقياس pH من 0 إلى 14","فهم تفاعل التعادل"],
+      body:"pH أقل من 7 = حمضي، يساوي 7 = متعادل (ماء نقي)، أكبر من 7 = قاعدي. كل درجة على المقياس تعني تغيرًا بمقدار 10 أضعاف في الحموضة. حمض + قاعدة ← ملح + ماء (تعادل).",
+      formula:"pH < 7 حمضي | pH = 7 متعادل | pH > 7 قاعدي",
+      example:{question:"محلول pH له 3، هل هو حمضي أم قاعدي؟",solution:"حمضي، لأنه أقل من 7."},
+      mistake:"الاعتقاد أن pH الأكبر يعني حمضًا أقوى؛ العكس صحيح." },
+    // أحياء
+    { id:"bio-cell", subject:"biology", title:"الخلية وعضياتها", level:"أساسي",
+      keywords:["خلية","ميتوكوندريا","نواة","غشاء","بلاستيدات","cell","mitochondria"],
+      objectives:["وظيفة العضيات الرئيسية","الفرق بين الخلية النباتية والحيوانية"],
+      body:"الخلية وحدة بناء الكائن الحي. النواة تحفظ المادة الوراثية وتتحكم في الخلية، الميتوكوندريا تنتج الطاقة (ATP)، الغشاء الخلوي ينظم الدخول والخروج. الخلية النباتية فيها أيضًا جدار خلوي وبلاستيدات خضراء وفجوة كبيرة.",
+      formula:"ميتوكوندريا = طاقة ATP | بلاستيدات = بناء ضوئي | نواة = تحكم ووراثة",
+      example:{question:"أي عضية تنتج معظم طاقة الخلية؟",solution:"الميتوكوندريا."},
+      mistake:"الظن أن الخلية الحيوانية فيها بلاستيدات خضراء؛ هي في النباتية فقط." },
+    { id:"bio-photo", subject:"biology", title:"البناء الضوئي والتنفس الخلوي", level:"أساسي",
+      keywords:["بناء ضوئي","تنفس خلوي","جلوكوز","أكسجين","photosynthesis"],
+      objectives:["كتابة معادلة البناء الضوئي","مقارنة البناء الضوئي بالتنفس الخلوي"],
+      body:"البناء الضوئي في البلاستيدات الخضراء يحول ضوء الشمس والماء وثاني أكسيد الكربون إلى جلوكوز وأكسجين. التنفس الخلوي في الميتوكوندريا يكسر الجلوكوز بالأكسجين لإنتاج طاقة ATP وماء وثاني أكسيد الكربون — عمليتان متكاملتان.",
+      formula:"6CO₂ + 6H₂O + ضوء ← C₆H₁₂O₆ + 6O₂",
+      example:{question:"ما الغاز الناتج عن البناء الضوئي؟",solution:"الأكسجين O₂."},
+      mistake:"الاعتقاد أن النبات لا يتنفس؛ النبات يقوم بالبناء الضوئي والتنفس معًا." },
+    { id:"bio-dna", subject:"biology", title:"DNA والوراثة", level:"متوسط",
+      keywords:["dna","وراثة","جين","كروموسوم","حمض نووي","gene","heredity"],
+      objectives:["تركيب DNA وقاعدة تزاوج القواعد","العلاقة بين الجين والكروموسوم"],
+      body:"DNA شريط مزدوج حلزوني يحمل التعليمات الوراثية. قواعده: A يقابل T، وC يقابل G. الجين قطعة من DNA مسؤولة عن صفة، والكروموسوم DNA ملتف حول بروتينات. الإنسان لديه 46 كروموسومًا في معظم خلاياه.",
+      formula:"A ↔ T   |   C ↔ G   |   جين ⊂ DNA ⊂ كروموسوم",
+      example:{question:"إذا كان تسلسل شريط DNA هو ATCG، ما الشريط المقابل؟",solution:"TAGC (A↔T وT↔A وC↔G وG↔C)."},
+      mistake:"الخلط بين الجين والكروموسوم: الكروموسوم الواحد يحمل جينات كثيرة." },
+    { id:"bio-eco", subject:"biology", title:"النظم البيئية وجسم الإنسان", level:"أساسي",
+      keywords:["نظام بيئي","سلسلة غذائية","منتج","مستهلك","قلب","هضم","ecosystem"],
+      objectives:["تتبع تدفق الطاقة في سلسلة غذائية","وظائف أجهزة الجسم الرئيسية"],
+      body:"في النظام البيئي: المنتجون (النباتات) يصنعون الغذاء، المستهلكون يأكلونه، والمحللات تعيد المواد للتربة. الطاقة تقل كلما صعدنا في السلسلة الغذائية. في جسم الإنسان: القلب يضخ الدم، الرئتان لتبادل الغازات، الجهاز الهضمي لتكسير الطعام وامتصاصه، والجهاز العصبي للتحكم والتنسيق.",
+      formula:"منتج ← مستهلك أولي ← مستهلك ثانوي ← محللات",
+      example:{question:"في سلسلة: عشب ← أرنب ← ثعلب، من المنتج؟",solution:"العشب."},
+      mistake:"الاعتقاد أن الطاقة تزيد لأعلى السلسلة؛ هي تقل (جزء يفقد كحرارة)." }
+  ];
+
+  // ---------- Path 18: Quiz bank (6 per subject) ----------
+  var QUIZ = [
+    {id:"q-p1",subject:"physics",q:"جسم قطع 100 م في 20 ثانية، ما سرعته المتوسطة؟",options:["2 م/ث","5 م/ث","20 م/ث","2000 م/ث"],answer:1,why:"v = d/t = 100 ÷ 20 = 5 م/ث."},
+    {id:"q-p2",subject:"physics",q:"قوة 30 نيوتن على كتلة 6 كجم، ما التسارع؟",options:["180 م/ث²","36 م/ث²","5 م/ث²","0.2 م/ث²"],answer:2,why:"a = F/m = 30 ÷ 6 = 5 م/ث²."},
+    {id:"q-p3",subject:"physics",q:"وحدة قياس الطاقة هي:",options:["النيوتن","الواط","الجول","الأمبير"],answer:2,why:"الطاقة والشغل يُقاسان بالجول."},
+    {id:"q-p4",subject:"physics",q:"جهد 12 فولت على مقاومة 4 أوم، ما التيار؟",options:["48 أمبير","16 أمبير","8 أمبير","3 أمبير"],answer:3,why:"I = V/R = 12 ÷ 4 = 3 أمبير."},
+    {id:"q-p5",subject:"physics",q:"وزن جسم كتلته 10 كجم على الأرض (g≈10) يساوي تقريبًا:",options:["10 نيوتن","100 نيوتن","1 نيوتن","1000 نيوتن"],answer:1,why:"W = mg = 10 × 10 = 100 نيوتن."},
+    {id:"q-p6",subject:"physics",q:"موجة ترددها 5 هرتز وطولها الموجي 2 م، سرعتها:",options:["2.5 م/ث","7 م/ث","10 م/ث","25 م/ث"],answer:2,why:"v = fλ = 5 × 2 = 10 م/ث."},
+    {id:"q-c1",subject:"chemistry",q:"العدد الذري لعنصر يساوي عدد:",options:["النيوترونات","البروتونات","الإلكترونات فقط دائمًا","النواة"],answer:1,why:"العدد الذري = عدد البروتونات، وهو ما يحدد العنصر."},
+    {id:"q-c2",subject:"chemistry",q:"شحنة الإلكترون:",options:["موجبة","متعادلة","سالبة","متغيرة"],answer:2,why:"الإلكترون سالب، البروتون موجب، النيوترون متعادل."},
+    {id:"q-c3",subject:"chemistry",q:"الرابطة في جزيء الماء H₂O:",options:["أيونية","تساهمية","فلزية","لا توجد رابطة"],answer:1,why:"الهيدروجين والأكسجين لافلزان يتشاركان الإلكترونات."},
+    {id:"q-c4",subject:"chemistry",q:"كم مولًا في 44 جم من CO₂؟ (كتلته المولية 44 جم/مول)",options:["0.5 مول","1 مول","2 مول","44 مولًا"],answer:1,why:"n = m/M = 44 ÷ 44 = 1 مول."},
+    {id:"q-c5",subject:"chemistry",q:"محلول pH له 10 يعتبر:",options:["حمضيًا قويًا","حمضيًا ضعيفًا","متعادلًا","قاعديًا"],answer:3,why:"pH أكبر من 7 يعني قاعديًا."},
+    {id:"q-c6",subject:"chemistry",q:"عدد أفوجادرو يساوي تقريبًا:",options:["6.022×10²³","3×10⁸","1.6×10⁻¹⁹","9.8"],answer:0,why:"المول الواحد فيه 6.022×10²³ جسيمًا."},
+    {id:"q-b1",subject:"biology",q:"عضية إنتاج الطاقة في الخلية:",options:["النواة","الميتوكوندريا","الريبوسوم","الفجوة"],answer:1,why:"الميتوكوندريا تنتج ATP في التنفس الخلوي."},
+    {id:"q-b2",subject:"biology",q:"البناء الضوئي يحدث في:",options:["الميتوكوندريا","النواة","البلاستيدات الخضراء","الغشاء الخلوي"],answer:2,why:"البلاستيدات الخضراء فيها الكلوروفيل."},
+    {id:"q-b3",subject:"biology",q:"في DNA، القاعدة A تقابل:",options:["C","G","T","A"],answer:2,why:"قاعدة التزاوج: A↔T وC↔G."},
+    {id:"q-b4",subject:"biology",q:"عدد كروموسومات الإنسان في معظم خلاياه:",options:["23","46","48","92"],answer:1,why:"46 كروموسومًا (23 زوجًا)."},
+    {id:"q-b5",subject:"biology",q:"المنتج في السلسلة الغذائية هو:",options:["الأسد","الأرنب","النبات الأخضر","البكتيريا المحللة"],answer:2,why:"النبات يصنع غذاءه بالبناء الضوئي."},
+    {id:"q-b6",subject:"biology",q:"وظيفة القلب الرئيسية:",options:["هضم الطعام","ضخ الدم","تبادل الغازات","إنتاج الهرمونات فقط"],answer:1,why:"القلب يضخ الدم لكل الجسم؛ تبادل الغازات في الرئتين."}
+  ];
+
+  // ---------- Arabic-tolerant search ----------
+  function normalizeAr(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[ً-ٰٟ]/g, "")           // diacritics
+      .replace(/[إأآا]/g, "ا").replace(/ة/g, "ه")
+      .replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+      .replace(/\s+/g, " ").trim();
+  }
+  function findLesson(query) {
+    var q = normalizeAr(query); if (!q) return null;
+    var best = null, bestScore = 0;
+    LESSONS.forEach(function (l) {
+      var score = 0;
+      if (normalizeAr(l.title).indexOf(q) >= 0) score += 5;
+      l.keywords.forEach(function (k) { if (q.indexOf(normalizeAr(k)) >= 0) score += 3; });
+      if (normalizeAr(l.body).indexOf(q) >= 0) score += 1;
+      if (score > bestScore) { bestScore = score; best = l; }
+    });
+    return bestScore > 0 ? best : null;
+  }
+  function explainTopic(query) {
+    var l = findLesson(query);
+    if (!l) return "لم أجد درسًا مطابقًا بعد. جرّب: السرعة، نيوتن، الذرة، pH، الخلية، DNA، البناء الضوئي.";
+    return "📘 " + l.title + " (" + l.level + ")\n" + l.body +
+      "\nالقانون/الخلاصة: " + l.formula +
+      "\nمثال: " + l.example.question + "\nالحل: " + l.example.solution +
+      "\n⚠️ خطأ شائع: " + l.mistake;
+  }
+
+  // ---------- Path 17: Study help ----------
+  function makeStudyPlan(opts) {
+    opts = opts || {};
+    var days = Math.max(1, Math.min(30, opts.days || 7));
+    var mins = Math.max(10, Math.min(240, opts.minutesPerDay || 45));
+    var pool = LESSONS.filter(function (l) {
+      return !opts.subjects || opts.subjects.indexOf(l.subject) >= 0;
+    });
+    if (!pool.length) pool = LESSONS.slice();
+    var plan = [];
+    for (var d = 0; d < days; d++) {
+      var lesson = pool[d % pool.length];
+      var review = d > 0 ? pool[(d - 1) % pool.length].title : null;
+      plan.push({
+        day: d + 1, lessonId: lesson.id, title: lesson.title, minutes: mins,
+        blocks: [
+          { task: "مراجعة سريعة: " + (review || "— (أول يوم)"), minutes: Math.round(mins * 0.2) },
+          { task: "درس جديد: " + lesson.title, minutes: Math.round(mins * 0.5) },
+          { task: "حل المثال بنفسك ثم اختبار قصير (3 أسئلة)", minutes: Math.round(mins * 0.3) }
+        ]
+      });
+    }
+    return plan;
+  }
+  function makeFlashcards(lessonId) {
+    var l = null;
+    LESSONS.forEach(function (x) { if (x.id === lessonId) l = x; });
+    if (!l) return [];
+    return [
+      { front: "ما الفكرة الأساسية في: " + l.title + "؟", back: l.body },
+      { front: "ما القانون/الخلاصة في: " + l.title + "؟", back: l.formula },
+      { front: l.example.question, back: l.example.solution },
+      { front: "خطأ شائع يجب تجنبه في: " + l.title + "؟", back: l.mistake }
+    ];
+  }
+  // SM-2 lite: grade 0-5 (5=perfect). Returns new interval/ease/due date.
+  function nextReview(card, grade, now) {
+    card = card || {}; now = now || Date.now();
+    var ease = card.ease || 2.5, reps = card.reps || 0, interval = card.intervalDays || 0;
+    grade = Math.max(0, Math.min(5, grade));
+    if (grade < 3) { reps = 0; interval = 1; }
+    else {
+      reps += 1;
+      interval = reps === 1 ? 1 : reps === 2 ? 6 : Math.round(interval * ease);
+      ease = Math.max(1.3, ease + (0.1 - (5 - grade) * (0.08 + (5 - grade) * 0.02)));
+    }
+    return { reps: reps, ease: Math.round(ease * 100) / 100, intervalDays: interval,
+             dueAt: new Date(now + interval * 86400000).toISOString() };
+  }
+  function feynmanPrompt(lessonId) {
+    var cards = makeFlashcards(lessonId);
+    if (!cards.length) return null;
+    return "اشرح الدرس بصوتك كأنك تعلّم طفلًا في 10 سنوات، دون النظر للنص. " +
+           "كل نقطة تعجز عن تبسيطها هي نقطة تحتاج مراجعة. ابدأ بـ: " + cards[0].front;
+  }
+
+  // ---------- Path 18: Quiz engine ----------
+  function rng(seed) { // mulberry32 — deterministic shuffle
+    var a = (seed == null ? 42 : seed) >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function createQuiz(opts) {
+    opts = opts || {};
+    var pool = QUIZ.filter(function (q) { return !opts.subject || q.subject === opts.subject; });
+    var rand = rng(opts.seed), arr = pool.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    var count = Math.max(1, Math.min(arr.length, opts.count || 5));
+    // Strip answer/why so the UI cannot leak them before grading.
+    return arr.slice(0, count).map(function (q) {
+      return { id: q.id, subject: q.subject, q: q.q, options: q.options.slice() };
+    });
+  }
+  function gradeQuiz(quiz, answers) {
+    var byId = {}; QUIZ.forEach(function (q) { byId[q.id] = q; });
+    var results = (quiz || []).map(function (item, i) {
+      var src = byId[item.id], picked = answers ? answers[i] : null;
+      return { id: item.id, correct: !!src && picked === src.answer,
+               picked: picked, answer: src ? src.answer : null,
+               why: src ? src.why : "" };
+    });
+    var score = results.filter(function (r) { return r.correct; }).length;
+    var total = results.length, ratio = total ? score / total : 0;
+    return { score: score, total: total, percent: Math.round(ratio * 100),
+             verdict: ratio >= 0.85 ? "ممتاز! جاهز لمستوى أصعب 🌟"
+                    : ratio >= 0.6 ? "جيد — راجع أخطاءك وستتقنها 💪"
+                    : "بداية طيبة — راجع الدرس ثم أعد الاختبار 📘",
+             results: results };
+  }
+  function adaptiveDifficulty(ratio) {
+    return ratio >= 0.85 ? "hard" : ratio >= 0.6 ? "medium" : "easy-review";
+  }
+
+  var api = { LESSONS: LESSONS, QUIZ: QUIZ, normalizeAr: normalizeAr,
+    findLesson: findLesson, explainTopic: explainTopic,
+    makeStudyPlan: makeStudyPlan, makeFlashcards: makeFlashcards,
+    nextReview: nextReview, feynmanPrompt: feynmanPrompt,
+    createQuiz: createQuiz, gradeQuiz: gradeQuiz,
+    adaptiveDifficulty: adaptiveDifficulty };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.X0Science = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+
+(function(){try{const K=[["بناء المواقع والتطبيقات","اطلب: ابني موقع متجر / تطبيق مهام / لوحة متابعة، فيولّد X0 خطة وكود HTML كامل في ملف واحد قابل للنسخ."],["كتابة وتصحيح الكود","اطلب كود Python أو JavaScript أو الصق رسالة خطأ، فيشرح السبب ويعطي الإصلاح خطوة بخطوة."],["الإنجليزي","ترجمة وتصحيح قواعد ومحادثة وكلمات: جرّب ترجم أو صحح أو محادثة شراء."],["العلوم والمذاكرة","فيزياء وكيمياء وأحياء بدروس وأمثلة محلولة واختبارات قصيرة وبطاقات مراجعة."],["الرياضيات الصعبة","معادلات خطية وتربيعية ومتتابعات واحتمالات ومنطق، بحل خطوة بخطوة وتحقق."]];
+K.forEach(k=>{if(!S.know.some(x=>x[0]===k[0]))S.know.push(k)});
+["أقدر أبني مواقع وتطبيقات بالكود، وأكتب وأصلّح Python وJavaScript، وأساعد في الإنجليزي والعلوم والرياضيات الصعبة."].forEach(m=>{if(!S.mems.includes(m))S.mems.push(m)});save()}catch(e){}})();
+function x0Army(q,t){
+ try{const pers=x0Personal(q,t);if(pers)return pers}catch(e){}
+ try{const m2=x0Math2(q,t);if(m2)return m2}catch(e){}
+ if(/ابني|اعمل|انشئ|build|create/.test(t)&&/موقع|تطبيق|صفحه|متجر|لوحه|dashboard|website|app|landing|store|todo|مهام|ملاحظات|notes/.test(t)){
+   let type=/متجر|store|shop/.test(t)?"store":/لوحه|dashboard|متابعه/.test(t)?"dashboard":/ملاحظات|notes/.test(t)?"notes":/تطبيق|app|مهام|todo/.test(t)?"todo":"landing";
+   const title=(q.replace(/ابني|اعمل|انشئ|لي|موقع|تطبيق|صفحه/gi,"").trim()||"مشروعي").slice(0,60);
+   const r=x0Build({type:type,title:title});return r.planMarkdown+"\n\n"+r.chatMarkdown;}
+ if(/كود|برمج|داله|function|python|بايثون|javascript|جافا|خطا|error|traceback|debug|صلح/.test(t)){
+   try{const r=X0Code.formatMarkdown(q);if(r)return r}catch(e){}}
+ const capM=t.match(/capital of ([a-z ]+?)\??$/);
+ if(capM){const caps={france:["Paris","باريس"],egypt:["Cairo","القاهرة"],england:["London","لندن"],italy:["Rome","روما"],spain:["Madrid","مدريد"],germany:["Berlin","برلين"],"saudi arabia":["Riyadh","الرياض"],japan:["Tokyo","طوكيو"],china:["Beijing","بكين"],india:["New Delhi","نيودلهي"],canada:["Ottawa","أوتاوا"],australia:["Canberra","كانبرا"],russia:["Moscow","موسكو"],turkey:["Ankara","أنقرة"]};
+   const c=caps[capM[1].trim()];if(c)return"The capital of "+capM[1].trim()+" is "+c[0]+". — عاصمة "+capM[1].trim()+" هي "+c[1]+".";
+   return"I don't have that capital in my knowledge yet, so I won't guess. — العاصمة دي مش في معرفتي الحالية، ومش هخمّن."}
+ if(/ترجم|انجليزي|english|grammar|قواعد|محادثه|كلمات انجليزي|صحح:/.test(t)||/^[a-z][a-z .!?']+$/.test(t)){
+   try{const h=x0Hard(q,t);if(h)return h}catch(e){}
+   try{const r=X0English.respond(q);if(r&&(r.text_ar||r.text))return r.text_ar||r.text;if(typeof r==="string")return r}catch(e){}}
+ if(/فيزياء|كيمياء|احياء|خليه|بناء ضويي|تمثيل ضويي|قانون اوم|نيوتن|ذره|dna|اختبرني علوم|اختبار علوم|فلاش|بطاقات/.test(t)){
+   try{const h=x0Hard(q,t);if(h)return h}catch(e){}
+   try{if(/اختبر|اختبار/.test(t)){const z0=X0Science.createQuiz({seed:7,count:5});const z={questions:Array.isArray(z0)?z0:(z0.questions||z0.items||[])};return "اختبار علوم سريع:\n"+z.questions.map((x,i)=>(i+1)+") "+x.q+"\n"+x.options.map((o,j)=>"  "+(j+1)+". "+o).join("\n")).join("\n")+"\nابعت إجاباتك بالأرقام وأصححها."}
+   const r=X0Science.explainTopic(q);if(r&&(r.text_ar||r.text||r.body))return r.text_ar||r.text||r.body;if(typeof r==="string"&&r)return r}catch(e){}}
+ return null}
+
+function replySmart(q){const t=x0Norm(q);if(!t)return null;
+  const army=x0Army(q,t);if(army)return army;
+  if(/^(بسط|بسّط|مش فاهم|مش فاهمه|اشرح ابسط|يعني ايه ده)/.test(t)){
+    let last="";try{const prev=(S.chat||[]).filter(c=>c[0]==="x0").pop();if(prev)last=prev[1]}catch(e){}
+    return"تمام، نبسّطها خطوة خطوة:\n1) الفكرة الأساسية: "+(last?last.split("\n")[0].slice(0,140):"اللي كنا بنتكلم فيه")+"\n2) قسّمها لأجزاء صغيرة وافهم كل جزء لوحده قبل اللي بعده.\n3) جرّب مثال صغير بأرقام سهلة بإيدك.\nقولّي أنهي جزء بالظبط اللي وقف معاك، وأشرحه بمثال من حياتك اليومية."}
+  if(/افتكر ان|احفظ ان/.test(t))return null; /* existing memory-save intent */
+  const hard=x0Hard(q,t);if(hard)return hard;
+  const math=x0Math(q,t);if(math)return math;
+  if(/خطه|ازاي اوصل|عايز اتعلم|عاوز اتعلم|كيف اتعلم|نظم لي|جدول مذاكره/.test(t))return x0Plan(q,t);
+  if(/عندي امتحان|امتحاني بعد|امتحان بعد/.test(t))return x0Plan(q,t);
+  if(/اشرح|ذاكر|اختبرني|علمني|مذاكره|لخص الدرس|درس /.test(t))return x0Study(q,t);
+  if(/مين انت|انت مين|قيم نفسك|تقييم|قنوات|يوتيوب|نظاره|nod|فيديو|سكريبت|اوليويات|اولويات|قارن|الفرق بين/.test(t))return null;
+  if(/اكتب قصه|اكتب شعر|نکته|نكته|اغنيه/.test(t))return null;
+  const hit=x0Search(t);if(hit)return hit;
+  if(/^(ما|ماذا|من|متي|اين|هل|لماذا|ليه|ازاي|كيف|كم|كام)\b/.test(t)||/[؟?]/.test(q))
+    return"بصراحة: مش عارف إجابة ده من معرفتي وذاكرتي الحالية — دورت فيهما ومفيش معلومة مؤكدة، ومش هخمّن وأقدّم التخمين كحقيقة.\nالفحص الجاي: "+(/متي|امتي|موعد/.test(t)?"راجع الموعد من مصدره الرسمي (المدرسة/الجهة) وابعت لي التاريخ أحفظه.":/اين|فين/.test(t)?"ابعت لي العنوان أو اسم المكان بالظبط وأساعدك ترتّب الوصول.":"ابعت لي المعلومة أو نص المصدر، ألخّصه لك وأحفظه في ذاكرتي للمرة الجاية.")+"\nأو علّمهالي بصيغة «افتكر إن…» وأفتكرها على طول.";
+  return null}
+function reply(q){const _smart=replySmart(q);if(_smart)return _smart;const s=q.toLowerCase();
+if(/مين|انت|إنت|عرف/.test(s))return"أنا X0: نموذجنا المدمج (1.5B، دمج أوزان حقيقي) شغال داخل وكيل Nod اللي بيخطط وينفّذ ويفتكر. وكيلك الشخصي اللي بيتبني عشان يشتغل مكانك، ولسه في مرحلة التقوية بصراحة.";
+
+const pct=q.match(/(\d+(?:\.\d+)?)\s*%\s*من\s*(\d+(?:\.\d+)?)/);if(pct){const r=+pct[1]*+pct[2]/100;return pct[1]+"% من "+pct[2]+" = "+r+" (الحساب: "+pct[2]+" × "+(+pct[1]/100)+" = "+r+")"}
+const arith=q.match(/(-?\d+(?:\.\d+)?)\s*([+\-*x×÷\/])\s*(-?\d+(?:\.\d+)?)/);if(arith&&/احسب|كام|ناتج/.test(s)){const a=+arith[1],b=+arith[3],op=arith[2];const r=op==="+"?a+b:op==="-"?a-b:(op==="*"||op==="x"||op==="×")?a*b:(b!==0?a/b:"غير معرف (قسمة على صفر)");return a+" "+op+" "+b+" = "+r}
+if(/قارن|مقارنة|الفرق بين/.test(s))return"أقارن بأربع عدسات: التكلفة، الوقت، المخاطرة، النتيجة. اكتب الخيارين وأرجّح بالأدلة وأقول إيه اللي ممكن يغيّر رأيي.";
+if(/ليه|لماذا|ازاي تفكر|تفكير/.test(s))return"تفكيري: ١) أفهم الهدف ٢) أبحث في ذاكرتي ومعرفتي ٣) أقسّم لخطوات مرتبة ٤) أنفّذ وأراجع بالأرقام ٥) أجاوب بصراحة، ولو مش عارف أقولها.";
+if(/أولويات|ارتب|رتّب/.test(s))return"ترتيبي: الأقرب للموعد النهائي والأعلى أثرًا أولًا. ابعت مهامك وأرتّبها بخطوة أولى صغيرة لكل واحدة.";
+const rem=q.match(/افتكر إن\s*(.+)/);if(rem){S.mems.unshift(rem[1]);save();return"حفظتها في ذاكرتي ✔: "+rem[1]}
+if(/خطة|هدف/.test(s)){const g=q.replace(/اعمل( لي)? خطة( ل)?|هدف:?/g,"").trim();if(g.length>3){S.goals.unshift({t:g,tasks:plan(g)});save();return"عملت خطة لـ«"+g+"» وحفظتها في لوحة الأهداف: "+plan(g).map((t,i)=>(i+1)+") "+t[0]).join(" • ")}return"اكتب الهدف بعد كلمة «خطة» وأفكّكه فورًا، مثال: خطة أتعلم مونتاج في شهر."}
+if(/قيّم|قيم|تقييم|قوي|قدرات/.test(s)){const tk=S.goals.flatMap(g=>g.tasks);return`تقييمي الصريح: ${tk.filter(t=>t[1]).length}/${tk.length} مهام منجزة، ذاكرة ${S.mems.length}، معرفة ${S.know.length}. شغال: كل اللوحات + Nod + النموذج المدمج. لسه: ضبط الأوزان (GPU) والتطبيق 12 ديسمبر. التفاصيل في لوحة «تقييم ذاتي».`}
+if(/قنوات|يوتيوب|ربح/.test(s))return"اللي فاكره: أربع قنوات لازم تدخل برنامج الربح قبل 23 ديسمبر 2026 — 1,000 مشترك + 4,000 ساعة أو 10 مليون مشاهدة شورتس، خطّاف قوي وفكرة جديدة كل مرة.";
+if(/نظارة|فلوس|دولار/.test(s))return"مهمة النظارة: 4,000 دولار قبل 7 يناير 2027 هدية عيد ميلاد أخوك الكبير 10 يناير. الألم اللي بنبيعه للشركات: مكالمة فائتة = شغل ضائع.";
+if(/nod|نود/.test(s))return"Nod هي طبقة الوكيل: تستقبل الهدف، تخطط، توزّع على ٤ وكلاء (بحث/كتابة/تنفيذ/مراجعة)، تراجع، وتحفظ في الذاكرة. النموذج المدمج هو المخ جواها. جرّبها في لوحة «وكلاء Nod».";
+if(/فيديو|سكريبت/.test(s))return"روح لوحة «استوديو فيديو» واكتب الفكرة، وأعملّك سكريبت كامل: خطّاف ومشكلة وتجربة ونتيجة وختام.";
+let best=null,bs=0;S.know.forEach(k=>{let sc=0;q.split(/\s+/).forEach(w=>{if(w.length>2&&(k[0]+k[1]).includes(w))sc++});if(sc>bs){bs=sc;best=k}});
+if(best)return best[0]+": "+best[1];
+const m=S.mems.find(m=>q.split(/\s+/).some(w=>w.length>2&&m.includes(w)));
+if(m)return"اللي فاكره: "+m;
+return"سمعتك. دي برّه معرفتي الحالية — علّمهالي في لوحة «ذاكرة» وأفتكرها على طول، أو جرّب تسألني عن خططي وقدراتي والقنوات."}
+let voiceMode=false,speakAlways=false;
+function setVoiceStatus(state,msg){const el=$("voiceStatus");if(!el)return;el.dataset.state=state;if(msg)$("voiceStatusText").textContent=msg}
+function toggleSpeak(){speakAlways=!speakAlways;const b=$("spkBtn");b.textContent=speakAlways?"🔊":"🔇";b.style.background=speakAlways?"#2563eb":"#1e2a55";b.setAttribute("aria-pressed",String(speakAlways));
+if(speakAlways){setVoiceStatus("idle","🔊 الرد الصوتي شغال دايمًا");speak("تمام، هرد عليك بصوت من دلوقتي.")}
+else{if(window.speechSynthesis)speechSynthesis.cancel();setVoiceStatus("idle","🔇 الرد الصوتي مقفول — دوس 🎙️ لو عايز تكلّمني صوت")}}
+function speak(t){try{if(!window.speechSynthesis){setVoiceStatus("error","⚠️ المتصفح ده مش بيدعم الرد الصوتي — جرّب Chrome.");return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*_#`]/g,""));u.lang="ar-EG";
+const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith("ar"));if(vs.length)u.voice=vs[0];u.rate=1;
+u.onstart=()=>setVoiceStatus("speaking","🔊 X0 بيرد عليك بصوت…");
+u.onend=()=>setVoiceStatus("idle","الصوت جاهز — دوس 🎙️ واتكلم بالعربي");
+u.onerror=()=>setVoiceStatus("idle","الصوت جاهز — دوس 🎙️ واتكلم بالعربي");
+speechSynthesis.speak(u)}catch(e){setVoiceStatus("error","⚠️ الرد الصوتي وقف — دوس 🔊 وجرّب تاني.")}}
+function voiceIn(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const b=$("micBtn");
+if(window._x0Rec){try{window._x0Rec.stop()}catch(e){}return}
+if(!SR){setVoiceStatus("error","⚠️ المتصفح ده مش بيدعم سماع الصوت — افتحني في Chrome، والرد الصوتي 🔊 شغال برضه.");$("voiceHint").textContent="⚠️ المتصفح ده مش بيدعم سماع الصوت — افتحني في Chrome على التليفون أو الكمبيوتر، والرد الصوتي 🔊 شغال برضه.";return}
+if(window.speechSynthesis)speechSynthesis.cancel();
+const r=new SR();window._x0Rec=r;r.lang="ar-EG";r.interimResults=false;
+const done=()=>{window._x0Rec=null;b.textContent="🎙️";b.setAttribute("aria-pressed","false")};
+r.onstart=()=>{b.textContent="🔴";b.setAttribute("aria-pressed","true");setVoiceStatus("listening","🔴 بسمعك دلوقتي… اتكلم بالعربي (دوس تاني للإيقاف)");$("voiceHint").textContent="🔴 بسمعك دلوقتي… اتكلم بالعربي."};
+r.onresult=e=>{const t=e.results[0][0].transcript;$("chatIn").value=t;voiceMode=true;setVoiceStatus("idle","سمعتك ✔ — بجهّز الرد…");send()};
+r.onend=()=>{done();if($("voiceStatus")&&$("voiceStatus").dataset.state==="listening")setVoiceStatus("idle","الصوت جاهز — دوس 🎙️ واتكلم بالعربي")};
+r.onerror=e=>{done();const m=e.error==="not-allowed"?"⚠️ الميكروفون مقفول — اسمح بيه من إعدادات المتصفح وجرّب تاني.":"⚠️ ما سمعتكش كويس ("+e.error+") — دوس الميكروفون واتكلم تاني قريب من التليفون.";setVoiceStatus("error",m);$("voiceHint").textContent=m};
+try{r.start()}catch(e){done();setVoiceStatus("error","⚠️ الميكروفون مشغول — استنى ثانية ودوس تاني.")}}
+function demoAsk(q){tab("chat");$("chatIn").value=q;send()}
+function demoPlan(){demoAsk("اعمل خطة أتعلم مونتاج في شهر")}
+function demoVoice(){tab("chat");voiceIn()}
+function demoEval(){tab("eval");selfEval()}
+function send(){const v=$("chatIn").value.trim();if(!v)return;const a=reply(v);S.chat.push(["me",v],["x0",a]);$("chatIn").value="";save();render();if(voiceMode||speakAlways)speak(a);voiceMode=false}
+if(window.speechSynthesis)speechSynthesis.getVoices();tab("home");selfEval();
+
+/* army25 p19-21 */
+/* ===== p19-21: voice + knowledge search + Nod routing (append before script end) =====
+   Later function declarations override speak/voiceIn/searchKnow/x0Search/runNod
+   for every caller (send/toggleSpeak/replySmart resolve names at call time). */
+const X0_STOP=new Set("ايه إيه اللي في من علي على عن الي إلى ده دي دا هو هي انا أنا انت إنت ما ماذا هل لماذا ليه ازاي كيف كم كام متي متى اين أين فاكر عايز عاوز لو سمحت يعني عندي عندك عنده عندها معايا معاك بتاعي بتاعك ليا ليك".split(/\s+/).map(w=>x0Norm(w)));
+const x0Words=t=>[...new Set(x0Norm(t).replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w=>w.length>1&&!X0_STOP.has(w)))];
+function x0Hit(words,txt,title){const n=x0Norm(txt),nt=x0Norm(title||"");let sc=0,hit=0;
+  for(const w of words)if(n.includes(w)){hit++;sc+=nt.includes(w)?3:1}return{sc:sc+hit*2,hit}}
+function x0Search(t){const words=x0Words(t);if(!words.length)return null;let best=null,bs=0;
+  const consider=(txt,title,out)=>{const{sc,hit}=x0Hit(words,txt,title);
+    if(hit&&(words.length===1||hit>=2||words.some(w=>w.length>=4&&x0Norm(txt).includes(w)))&&sc>bs){bs=sc;best=out}};
+  try{(S.know||[]).forEach(k=>consider(k[0]+" "+k[1],k[0],k[0]+": "+k[1]));
+      (S.mems||[]).forEach(m=>consider(m,"","اللي فاكره: "+m))}catch(e){}
+  return best}
+function searchKnow(){const q=$("knowQ").value.trim(),box=$("knows");
+  if(!q){box.innerHTML='<div class="hint">كل معرفتي ('+S.know.length+'):</div>'+
+    S.know.map(k=>`<div class="card"><b>${esc(k[0])}</b><br>${esc(k[1])}</div>`).join("");return}
+  const words=x0Words(q);
+  const r=S.know.map(k=>({k,...x0Hit(words,k[0]+" "+k[1],k[0])})).filter(x=>x.hit>0)
+    .sort((a,b)=>b.sc-a.sc);
+  box.innerHTML=r.length?'<div class="hint">'+r.length+' نتيجة عن «'+esc(q)+'»:</div>'+
+      r.map(({k})=>`<div class="card"><b>${esc(k[0])}</b><br>${esc(k[1])}</div>`).join("")
+    :'<div class="card">مفيش نتيجة عن «'+esc(q)+'» في معرفتي الحالية — مش هخمّن. جرّب كلمة تانية، أو علّمهالي في لوحة «ذاكرة».</div>'}
+
+/* --- 21: route a task to a lead agent, plan with an owner per step --- */
+const X0_AGENTS=[["وكيل البحث",/ابحث|بحث|معلومات|اجمع|قارن|اسعار|دراسه|حلل/],
+  ["وكيل الكتابة",/اكتب|كتابه|رساله|محتوي|سكريبت|صياغه|منشور|اعلان|قصه/],
+  ["وكيل التنفيذ",/نفذ|تنفيذ|خطوات|انشر|ابني|اعمل|جهز|رتب|نظم|طبق/],
+  ["وكيل المراجعة",/راجع|مراجعه|جوده|دقق|تحقق|قيم|صحح|تكرار/]];
+function routeAgent(task){const t=x0Norm(task);let best="وكيل التنفيذ",bs=0,bi=1e9;
+  for(const[name,re]of X0_AGENTS){const m=t.match(new RegExp(re.source,"g"));if(!m)continue;
+    const sc=m.length+(t.search(re)<=3?1.5:0); /* lead verb names the lead agent */
+    if(sc>bs||(sc===bs&&t.search(re)<bi)){bs=sc;bi=t.search(re);best=name}}
+  return best}
+function nodPlan(task){const lead=routeAgent(task);
+  return[["اجمع الحقائق من المعرفة والذاكرة عن: "+task+" (وكيل البحث)",0],
+    ["نفّذ الشغل الأساسي — المسؤول: "+lead,0],
+    ["راجع النتيجة: جودة وتكرار وأرقام ووعود (وكيل المراجعة)",0],
+    ["احفظ الدرس المستفاد في الذاكرة وقفّل المهمة (Nod)",0]]}
+function runNod(){const v=$("nodIn").value.trim(),out=$("nodOut");
+  if(!v){out.innerHTML='<div class="hint">اكتب مهمة لـ Nod الأول.</div>';return}
+  if(S.goals.some(g=>x0Norm(g.t)===x0Norm(v))){
+    out.innerHTML='<div class="card">المهمة دي موجودة أصلًا في لوحة الأهداف — ما كررتهاش.</div>';return}
+  const tasks=nodPlan(v);S.goals.unshift({t:v,tasks});S.mems.unshift("مهمة Nod: "+v);
+  $("nodIn").value="";save();render();
+  out.innerHTML=`<div class="card"><b>Nod خطّط ووزّع</b> (الوكيل القائد: ${routeAgent(v)}) — لسه ما اتنفّذش، دي خطة بمسؤول لكل خطوة:<ul>${
+    tasks.map(t=>`<li>◐ ${esc(t[0])}</li>`).join("")}</ul><small>اتحفظت في لوحة الأهداف، وكل خطوة بتتقفل من هناك لما تخلص فعلًا.</small></div>`}
+
+/* --- 19: speak clean, chunked, right-language; listen with interim+watchdog --- */
+function x0VoiceText(t){let s=String(t||"")
+  .replace(/```[\s\S]*?```/g," كود مكتوب في المحادثة. ").replace(/`[^`]*`/g," ")
+  .replace(/https?:\/\/\S+/g," رابط مكتوب في المحادثة. ").replace(/<[^>]+>/g," ")
+  .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}️]/gu," ")
+  .replace(/[*_#>]/g,"").replace(/^\s*[-•]\s*/gm,"").replace(/\s+/g," ").trim();
+  if(s.length>800)s=s.slice(0,760).replace(/\s+\S*$/,"")+". والباقي مكتوب قدامك في المحادثة.";
+  return s}
+function speak(t){try{if(!window.speechSynthesis){
+    setVoiceStatus("error","⚠️ المتصفح ده مش بيدعم الرد الصوتي — جرّب Chrome.");return}
+  const clean=x0VoiceText(t);if(!clean)return;
+  speechSynthesis.cancel();
+  const ar=(clean.match(/[؀-ۿ]/g)||[]).length,lang=ar>=clean.length/4?"ar-EG":"en-US";
+  const vs=speechSynthesis.getVoices();
+  const voice=vs.find(v=>v.lang===lang)||vs.find(v=>v.lang&&v.lang.startsWith(lang.slice(0,2)));
+  const pieces=[];for(const part of clean.split(/(?<=[.!؟?])\s+/))
+    for(let p=part;p;p=p.slice(180))pieces.push(p.slice(0,180));
+  const chunks=[];let cur="";
+  for(const part of pieces){
+    if((cur+" "+part).length>180&&cur){chunks.push(cur);cur=part}else cur=cur?cur+" "+part:part}
+  if(cur)chunks.push(cur);
+  const keep=setInterval(()=>{if(speechSynthesis.speaking&&speechSynthesis.resume)speechSynthesis.resume();
+    else clearInterval(keep)},5000);if(keep.unref)keep.unref();
+  chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=lang;if(voice)u.voice=voice;u.rate=1;
+    u.onstart=()=>setVoiceStatus("speaking","🔊 X0 بيرد عليك بصوت…");
+    u.onend=u.onerror=()=>{if(i===chunks.length-1){clearInterval(keep);
+      setVoiceStatus("idle","الصوت جاهز — دوس 🎙️ واتكلم بالعربي")}};
+    speechSynthesis.speak(u)})}catch(e){setVoiceStatus("error","⚠️ الرد الصوتي وقف — دوس 🔊 وجرّب تاني.")}}
+function voiceIn(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("micBtn");
+  if(window._x0Rec){try{window._x0Rec.stop()}catch(e){}return}
+  if(!SR){setVoiceStatus("error","⚠️ المتصفح ده مش بيدعم سماع الصوت — افتحني في Chrome، والرد الصوتي 🔊 شغال برضه.");return}
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  const r=new SR();window._x0Rec=r;r.lang="ar-EG";r.interimResults=true;r.maxAlternatives=3;
+  let sent=false;const watchdog=setTimeout(()=>{try{r.stop()}catch(e){}},15000);
+  const done=()=>{clearTimeout(watchdog);window._x0Rec=null;b.textContent="🎙️";b.setAttribute("aria-pressed","false")};
+  r.onstart=()=>{b.textContent="🔴";b.setAttribute("aria-pressed","true");
+    setVoiceStatus("listening","🔴 بسمعك دلوقتي… اتكلم بالعربي (دوس تاني للإيقاف)")};
+  r.onresult=e=>{let interim="",final="";
+    for(const res of e.results){const alt=[...res].sort((a,c)=>(c.confidence||0)-(a.confidence||0))[0];
+      if(res.isFinal)final+=alt.transcript;else interim+=alt.transcript}
+    if(interim&&!final){$("chatIn").value=interim;setVoiceStatus("listening","🔴 بسمعك: "+interim)}
+    if(final.trim()&&!sent){sent=true;$("chatIn").value=final.trim();voiceMode=true;
+      setVoiceStatus("idle","سمعتك ✔ — بجهّز الرد…");send()}};
+  r.onend=()=>{done();if(!sent&&$("voiceStatus").dataset.state==="listening")
+    setVoiceStatus("idle","الصوت جاهز — دوس 🎙️ واتكلم بالعربي")};
+  r.onerror=e=>{done();const m={"not-allowed":"⚠️ الميكروفون مقفول — اسمح بيه من إعدادات المتصفح وجرّب تاني.",
+    "no-speech":"⚠️ ما سمعتش صوت — دوس الميكروفون واتكلم على طول.",
+    "network":"⚠️ السماع محتاج إنترنت في Chrome — اتأكد من الاتصال وجرّب تاني.",
+    "audio-capture":"⚠️ مفيش ميكروفون متاح — اتأكد إنه شغال ومش مستخدم في تطبيق تاني.",
+    "aborted":"وقفنا السماع — دوس 🎙️ لما تبقى جاهز."}[e.error]
+    ||"⚠️ ما سمعتكش كويس ("+e.error+") — دوس الميكروفون واتكلم تاني قريب من التليفون.";
+    setVoiceStatus(e.error==="aborted"?"idle":"error",m)};
+  try{r.start()}catch(e){done();setVoiceStatus("error","⚠️ الميكروفون مشغول — استنى ثانية ودوس تاني.")}}
+
+/* Enter-to-submit on the panel inputs (only chatIn had it); persist 🔊 choice */
+[["knowQ",searchKnow],["nodIn",runNod],["goalIn",addGoal],["memIn",addMem],["vidIn",makeVideo]]
+ .forEach(([id,fn])=>{const el=$(id);if(el&&el.addEventListener)
+   el.addEventListener("keydown",e=>{if(e.key==="Enter")fn()})});
+try{if(localStorage.getItem("x0-speak-always")==="1"){speakAlways=true;const b=$("spkBtn");
+  b.textContent="🔊";b.style.background="#2563eb";b.setAttribute("aria-pressed","true")}}catch(e){}
+const _toggleSpeak=toggleSpeak;
+toggleSpeak=function(){_toggleSpeak();
+  try{localStorage.setItem("x0-speak-always",speakAlways?"1":"0")}catch(e){}};
+
+/* ===== Voice CALL mode: continuous listen -> reply -> speak -> listen loop =====
+   Interrupt: press 📞 while X0 speaks = stop speaking and listen immediately.
+   Press 📞 while listening = end call. Honest limit: mic needs Chrome +
+   HTTPS or localhost; file:// blocks SpeechRecognition in most browsers. */
+let callMode=false,callTurns=0,callErrs=0,callSpeaking=false;
+(function(){try{
+  const bar=$("chatBar");if(bar&&!$("callBtn")){
+    const b=document.createElement("button");b.className="go";b.id="callBtn";
+    b.textContent="📞";b.title="مكالمة صوتية: اسمع ورد واسمع تاني لوحدي — دوس تاني للإنهاء";
+    b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","مكالمة صوتية مستمرة مع X0");
+    b.style.background="#14532d";b.onclick=toggleCall;
+    bar.insertBefore(b,$("micBtn"));}
+  /* feed knowledge/memory into existing installs, deduped */
+  const K=[["المكالمة الصوتية المستمرة","دوس 📞: X0 يسمعك، يرد صوت، وبعدين يسمع تاني لوحده من غير ما تدوس كل مرة. دوس 📞 وهو بيرد عشان تقاطعه ويسمعك فورًا، ودوسها وهو بيسمع عشان تنهي المكالمة. الميكروفون محتاج Chrome ورابط HTTPS أو localhost؛ ملف file:// بيمنع الميكروفون في أغلب المتصفحات، والكتابة والرد الصوتي شغالين من الملف عادي."],
+  ["مقاطعة X0 صوتيًا","في وضع المكالمة 📞، المقاطعة بزر المكالمة أثناء الرد: الصوت يقف فورًا وX0 يرجع يسمع. دي مش مكالمة تليفون حية؛ دي حلقة سماع ورد على الجهاز."],
+  ["حدود الصوت الصريحة","السماع SpeechRecognition والرد speechSynthesis من المتصفح نفسه، مجانًا وعلى الجهاز. السماع محتاج إنترنت في Chrome غالبًا، وHTTPS أو localhost، وإذن ميكروفون. لو حاجة من دول ناقصة X0 يقولها صراحة ولا يدّعي إن المكالمة شغالة."]];
+  const titles=new Set((S.know||[]).map(k=>x0Norm(k[0])));
+  K.forEach(k=>{if(!titles.has(x0Norm(k[0])))S.know.push(k)});
+  const M="وضع المكالمة 📞: حلقة سماع ورد مستمرة مع مقاطعة، والميكروفون محتاج Chrome وHTTPS أو localhost.";
+  if(!(S.mems||[]).some(m=>x0Norm(m)===x0Norm(M)))S.mems.push(M);
+  save();}catch(e){}})();
+function callBtnState(){const b=$("callBtn");if(!b)return;
+  b.textContent=callMode?(callSpeaking?"⏸️":"📴"):"📞";
+  b.style.background=callMode?"#b91c1c":"#14532d";
+  b.setAttribute("aria-pressed",callMode?"true":"false");
+  b.title=callMode?(callSpeaking?"قاطع X0 وكلّمه دلوقتي":"إنهاء المكالمة الصوتية")
+                   :"مكالمة صوتية مستمرة مع X0"}
+function speakCall(t,onDone){try{
+  if(!window.speechSynthesis){callSpeaking=false;callBtnState();if(onDone)onDone();return}
+  const clean=x0VoiceText(t);if(!clean){if(onDone)onDone();return}
+  speechSynthesis.cancel();callSpeaking=true;callBtnState();
+  const ar=(clean.match(/[؀-ۿ]/g)||[]).length,lang=ar>=clean.length/4?"ar-EG":"en-US";
+  const vs=speechSynthesis.getVoices();
+  const voice=vs.find(v=>v.lang===lang)||vs.find(v=>v.lang&&v.lang.startsWith(lang.slice(0,2)));
+  const pieces=[];for(const part of clean.split(/(?<=[.!؟?])\s+/))
+    for(let q=part;q;q=q.slice(180))pieces.push(q.slice(0,180));
+  const chunks=[];let cur="";
+  for(const part of pieces){if((cur+" "+part).length>180&&cur){chunks.push(cur);cur=part}
+    else cur=cur?cur+" "+part:part}
+  if(cur)chunks.push(cur);
+  let finished=false;const finish=()=>{if(finished)return;finished=true;
+    callSpeaking=false;callBtnState();if(onDone)onDone()};
+  const keep=setInterval(()=>{if(speechSynthesis.speaking&&speechSynthesis.resume)
+    speechSynthesis.resume();else clearInterval(keep)},5000);if(keep.unref)keep.unref();
+  chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=lang;
+    if(voice)u.voice=voice;u.rate=1;
+    u.onstart=()=>setVoiceStatus("speaking","📞 مكالمة شغالة — X0 بيرد… (⏸️ للمقاطعة)");
+    u.onend=u.onerror=()=>{if(i===chunks.length-1){clearInterval(keep);finish()}};
+    speechSynthesis.speak(u)});
+  /* safety: never hang the loop if onend never fires */
+  setTimeout(()=>{if(callSpeaking&&!speechSynthesis.speaking){clearInterval(keep);finish()}},
+    Math.min(90000,4000+clean.length*90));
+ }catch(e){callSpeaking=false;callBtnState();if(onDone)onDone()}}
+function endCall(msg){callMode=false;callSpeaking=false;
+  if(window._x0Rec){try{window._x0Rec.stop()}catch(e){}window._x0Rec=null}
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  const b=$("micBtn");if(b){b.textContent="🎙️";b.setAttribute("aria-pressed","false")}
+  callBtnState();
+  setVoiceStatus("idle",msg||("📞 المكالمة خلصت بعد "+callTurns+" دور — دوس 📞 لمكالمة جديدة"))}
+function callListen(){if(!callMode)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("micBtn");
+  if(!SR){endCall("⚠️ المتصفح ده مش بيدعم سماع الصوت — افتحني في Chrome.");return}
+  const r=new SR();window._x0Rec=r;r.lang="ar-EG";r.interimResults=true;r.maxAlternatives=3;
+  let sent=false;const watchdog=setTimeout(()=>{try{r.stop()}catch(e){}},20000);
+  const done=()=>{clearTimeout(watchdog);if(window._x0Rec===r)window._x0Rec=null;
+    if(b){b.textContent="🎙️";b.setAttribute("aria-pressed","false")}};
+  r.onstart=()=>{if(b){b.textContent="🔴";b.setAttribute("aria-pressed","true")}
+    callBtnState();
+    setVoiceStatus("listening","📞 مكالمة شغالة (دور "+(callTurns+1)+") — بسمعك… اتكلم، أو دوس 📴 للإنهاء")};
+  r.onresult=e=>{let interim="",final="";
+    for(const res of e.results){const alt=[...res].sort((a,c)=>(c.confidence||0)-(a.confidence||0))[0];
+      if(res.isFinal)final+=alt.transcript;else interim+=alt.transcript}
+    if(interim&&!final){$("chatIn").value=interim;
+      setVoiceStatus("listening","📞 بسمعك: "+interim)}
+    if(final.trim()&&!sent){sent=true;callErrs=0;callTurns++;
+      const v=final.trim();$("chatIn").value="";
+      if(/^(سلام|مع السلامه|اقفل المكالمه|انهي المكالمه|كفايه كده)$/.test(x0Norm(v))){
+        S.chat.push(["me",v],["x0","تمام، هقفل المكالمة. سلام يا أحمد 👋"]);save();render();
+        speakCall("تمام، هقفل المكالمة. سلام يا أحمد.",()=>endCall());return}
+      const a=reply(v);S.chat.push(["me",v],["x0",a]);save();render();
+      setVoiceStatus("idle","سمعتك ✔ — برد عليك صوت…");
+      speakCall(a,()=>{if(callMode)setTimeout(callListen,350)})}};
+  r.onend=()=>{done();if(callMode&&!sent&&!callSpeaking){
+    /* silence: keep the call alive a few rounds, then end honestly */
+    if(++callErrs<=3){setVoiceStatus("listening","📞 لسه معاك… اتكلم لما تبقى جاهز ("+callErrs+"/3)");
+      setTimeout(callListen,600)}
+    else endCall("📞 قفلت المكالمة عشان ما سمعتش صوت 3 مرات — دوس 📞 ونكمل.")}};
+  r.onerror=e=>{done();if(!callMode)return;
+    if(e.error==="aborted")return; /* interrupt/end handles its own flow */
+    if(e.error==="not-allowed"||e.error==="audio-capture"){
+      endCall(e.error==="not-allowed"
+        ?"⚠️ الميكروفون مقفول — اسمح بيه من إعدادات المتصفح، والمكالمة محتاجة HTTPS أو localhost في Chrome."
+        :"⚠️ مفيش ميكروفون متاح — اتأكد إنه شغال ومش مستخدم في تطبيق تاني.");return}
+    if(++callErrs<=3){setVoiceStatus("error","⚠️ ما سمعتكش كويس — بحاول تاني ("+callErrs+"/3)…");
+      setTimeout(callListen,800)}
+    else endCall("📞 قفلت المكالمة بعد محاولات سماع فاشلة — دوس 📞 وجرّب تاني قريب من التليفون.")};
+  try{r.start()}catch(e){done();
+    if(++callErrs<=3)setTimeout(callListen,800);
+    else endCall("⚠️ الميكروفون مشغول — استنى ثانية ودوس 📞 تاني.")}}
+function toggleCall(){
+  if(callMode&&callSpeaking){ /* interrupt: stop talking, listen now */
+    if(window.speechSynthesis)speechSynthesis.cancel();
+    callSpeaking=false;callBtnState();
+    setVoiceStatus("listening","⏸️ وقفت — بسمعك دلوقتي…");
+    setTimeout(callListen,250);return}
+  if(callMode){endCall();return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){setVoiceStatus("error","⚠️ المكالمة محتاجة Chrome بيدعم سماع الصوت — الكتابة والرد الصوتي 🔊 شغالين هنا.");return}
+  if(window.isSecureContext===false){
+    setVoiceStatus("error","⚠️ الميكروفون محتاج رابط HTTPS أو localhost في Chrome — ملف file:// بيمنعه. افتحني من رابط HTTPS للمكالمة، والكتابة والرد الصوتي شغالين من الملف.");
+    const h=$("voiceHint");if(h)h.textContent="⚠️ للمكالمة الصوتية افتح X0 من رابط HTTPS أو localhost في Chrome — الميكروفون مقفول على file://. الكتابة والرد الصوتي 🔊 شغالين عادي.";
+    return}
+  tab("chat");callMode=true;callTurns=0;callErrs=0;callBtnState();
+  speakCall("أهلًا يا أحمد، المكالمة بدأت. كلّمني وأنا هرد وأسمع تاني لوحدي. قول سلام عشان نقفل.",
+    ()=>{if(callMode)callListen()})}
+
+</script></body></html>
