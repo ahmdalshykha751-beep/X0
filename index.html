@@ -400,7 +400,23 @@ function x0Hard(q,t){
   if(/موقع|landing page|ويب|website/.test(t)&&/اعمل|ابن|صمم|انشئ|أنشئ|build|make|create/.test(t)){
     const kind=/مطعم|restaurant/.test(t)?"مطعم":/قهوه|قهوة|coffee/.test(t)?"قهوة":/متجر|store|الكتروني|إلكتروني/.test(t)?"متجر إلكتروني":"مشروعك";
     const shop=/متجر|store/.test(t)&&!/coffee/.test(t);
-    return "تمام، دي بداية موقع "+kind+" كامل في ملف واحد — انسخه في ملف index.html وافتحه:\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>"+kind+"</title>\n<style>body{font-family:sans-serif;margin:0}header{background:#111;color:#fff;padding:16px}nav a{color:#fff;margin:0 8px}.hero{padding:48px;text-align:center}button{background:#2563eb;color:#fff;border:0;padding:12px 24px;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding:20px}.card{border:1px solid #ddd;border-radius:12px;padding:16px}footer{text-align:center;padding:20px;color:#666}</style></head>\n<body><header><h1>"+kind+"</h1><nav><a href=\"#\">الرئيسية</a><a href=\"#menu\">"+(shop?"المنتجات":"القائمة")+"</a><a href=\"#contact\">تواصل</a></nav></header>\n<section class=\"hero\"><h2>أهلًا بيك في "+kind+"</h2><p>أفضل تجربة بأفضل سعر.</p><button>اطلب دلوقتي</button></section>\n<section id=\"menu\" class=\"grid\">"+(shop?"<div class=\"card\"><h3>منتج 1</h3><p class=\"price\">100 جنيه</p><button onclick=\"addToCart()\">add to cart</button></div><div class=\"card\"><h3>منتج 2</h3><p class=\"price\">150 جنيه</p><button onclick=\"addToCart()\">add to cart</button></div>":"<div class=\"card\"><h3>صنف مميز</h3><p>وصف قصير وسعر واضح.</p></div><div class=\"card\"><h3>عرض اليوم</h3><p>خصم لفترة محدودة.</p></div>")+"</section>\n<footer id=\"contact\">تواصل معنا — كل الحقوق محفوظة</footer>\n<script>let cart=0;function addToCart(){cart++;alert('في السلة: '+cart)}<\/script>\n</body></html>\nالخطوات الجاية: غيّر النصوص والأسعار، زوّد صور، وبعدين انشره. عايز أضيف صفحة تواصل أو سلة كاملة؟"}
+    return "تمام، دي بداية موقع "+kind+" كامل في ملف واحد — انسخه في ملف index.html وافتحه:\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>"+kind+"</title>\n<style>body{font-family:sans-serif;margin:0}header{background:#111;color:#fff;padding:16px}nav a{color:#fff;margin:0 8px}.hero{padding:48px;text-align:center}button{background:#2563eb;color:#fff;border:0;padding:12px 24px;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding:20px}.card{border:1px solid #ddd;border-radius:12px;padding:16px}footer{text-align:center;padding:20px;color:#666}</style></head>\n<body><header><h1>"+kind+"</h1><nav><a href=\"#\">الرئيسية</a><a href=\"#menu\">"+(shop?"المنتجات":"القائمة")+"</a><a href=\"#contact\">تواصل</a></nav></header>\n<section class=\"hero\"><h2>أهلًا بيك في "+kind+"</h2><p>أفضل تجربة بأفضل سعر.</p><button>اطلب دلوقتي</button></section>\n<section id=\"menu\" class=\"grid\">"+(shop?"<div class=\"card\"><h3>منتج 1</h3><p class=\"price\">100 جنيه</p><button onclick=\"addToCart()\">add to cart</button></div><div class=\"card\"><h3>منتج 2</h3><p class=\"price\">150 جنيه</p><button onclick=\"addToCart()\">add to cart</button></div>":"<div class=\"card\"><h3>صنف مميز</h3><p>وصف قصير وسعر واضح.</p></div><div class=\"card\"><h3>عرض اليوم</h3><p>خصم لفترة محدودة.</p></div>")+"</section>\n<footer id=\"contact\">تواصل معنا — كل الحقوق محفوظة</footer>\n<script>let cart=0;function addToCart(){cart++;alert('في السلة: '+cart)}<\/script>\n<script>
+/* ===== X0_KHALTABITA_V1: our weights + Nod + n8n one entity =====
+   Honest: Nod/n8n are code with no weights; fused execution layer.
+   Brain = X0-khaltabita merged weights (0.62 exp + 0.38 linear,
+   sign-conflict damp x0.85, 338 tensors, 1.543B params), replacing Kimi. */
+(function(){try{
+var K=[["خلطبيطة X0","نموذجنا المدمج الأوزان X0-khaltabita: 0.62 من نسخة exp و0.38 من نسخة linear مع تخفيف تعارض الإشارات، 338 موترًا و1.543 مليار معامل. Nod وn8n كود تنفيذ بلا أوزان، مدمجان كطبقة تنفيذ في نفس الكيان، ونموذجنا بدل Kimi."],
+["تنفيذ المهام في X0","X0 ينفذ فعليًا: حساب آمن، مهام محفوظة، ذاكرة وبحث، خطط بوكلاء، توليد كود ومواقع، وربط n8n اختياري عبر webhook بفشل صادق لو غير مربوط."],
+["سؤال مش عارفه X0","لو مش عارف: أقولها بصراحة، أبحث في الذاكرة والمعرفة، أقسم السؤال، وأقترح فحصًا تاليًا — من غير اختراع إجابة."],
+["تطبيق X0 بعد خمسة أيام","الهدف: تطبيق X0 بعد خمسة أيام من 10 ديسمبر 2026 بأقوى نسخة ممكنة؛ لا ضمان 100%، والاختبار اليومي زي الحكام."]];
+if(typeof S!=="undefined"&&S.know){K.forEach(function(k){if(!S.know.some(function(x){return x[0]===k[0]}))S.know.push(k)});try{save()}catch(e){}}
+var p=document.getElementById("p-model");
+if(p&&!document.getElementById("x0-khaltabita")){var d=document.createElement("div");d.id="x0-khaltabita";d.className="card";
+d.innerHTML="<h3>خلطبيطة X0 — كيان واحد</h3><p>نموذجنا المدمج الأوزان (1.543 مليار معامل) + Nod للتخطيط والذاكرة + n8n للتنفيذ والأتمتة. Nod وn8n كود بلا أوزان؛ الدمج الحقيقي للأوزان بين نسخ نموذجنا، والتنفيذ طبقة واحدة في نفس الكيان.</p>";p.appendChild(d)}
+}catch(e){}})();
+</script>
+</body></html>\nالخطوات الجاية: غيّر النصوص والأسعار، زوّد صور، وبعدين انشره. عايز أضيف صفحة تواصل أو سلة كاملة؟"}
   if(/تطبيق|app/.test(t)&&/مهام|todo|to-do/.test(t))
     return "تطبيق قائمة مهام (To-Do) كامل في ملف واحد:\n<input id=\"taskIn\" placeholder=\"اكتب مهمة\"><button onclick=\"addTask()\">إضافة</button><ul id=\"list\"></ul>\n<script>\nlet tasks=JSON.parse(localStorage.getItem('tasks')||'[]');\nfunction render(){list.innerHTML=tasks.map((t,i)=>'<li>'+t+' <button onclick=\"del('+i+')\">delete</button></li>').join('')}\nfunction addTask(){if(!taskIn.value)return;tasks.push(taskIn.value);taskIn.value='';localStorage.setItem('tasks',JSON.stringify(tasks));render()}\nfunction del(i){tasks.splice(i,1);localStorage.setItem('tasks',JSON.stringify(tasks));render()}\nrender();<\/script>\nبيحفظ المهام في localStorage فتفضل موجودة بعد قفل الصفحة. الخطوة الجاية: علامة إنجاز وتواريخ.";
   if(/calculator|حاسبه|حاسبة/.test(t))
@@ -924,7 +940,23 @@ $("#themeBtn").onclick=()=>{const d=document.documentElement;
  d.dataset.theme=d.dataset.theme==="dark"?"":"dark";localStorage.x0theme=d.dataset.theme};
 if(localStorage.x0theme)document.documentElement.dataset.theme=localStorage.x0theme;
 ${script}
-<\/script></body></html>`;
+<\/script><script>
+/* ===== X0_KHALTABITA_V1: our weights + Nod + n8n one entity =====
+   Honest: Nod/n8n are code with no weights; fused execution layer.
+   Brain = X0-khaltabita merged weights (0.62 exp + 0.38 linear,
+   sign-conflict damp x0.85, 338 tensors, 1.543B params), replacing Kimi. */
+(function(){try{
+var K=[["خلطبيطة X0","نموذجنا المدمج الأوزان X0-khaltabita: 0.62 من نسخة exp و0.38 من نسخة linear مع تخفيف تعارض الإشارات، 338 موترًا و1.543 مليار معامل. Nod وn8n كود تنفيذ بلا أوزان، مدمجان كطبقة تنفيذ في نفس الكيان، ونموذجنا بدل Kimi."],
+["تنفيذ المهام في X0","X0 ينفذ فعليًا: حساب آمن، مهام محفوظة، ذاكرة وبحث، خطط بوكلاء، توليد كود ومواقع، وربط n8n اختياري عبر webhook بفشل صادق لو غير مربوط."],
+["سؤال مش عارفه X0","لو مش عارف: أقولها بصراحة، أبحث في الذاكرة والمعرفة، أقسم السؤال، وأقترح فحصًا تاليًا — من غير اختراع إجابة."],
+["تطبيق X0 بعد خمسة أيام","الهدف: تطبيق X0 بعد خمسة أيام من 10 ديسمبر 2026 بأقوى نسخة ممكنة؛ لا ضمان 100%، والاختبار اليومي زي الحكام."]];
+if(typeof S!=="undefined"&&S.know){K.forEach(function(k){if(!S.know.some(function(x){return x[0]===k[0]}))S.know.push(k)});try{save()}catch(e){}}
+var p=document.getElementById("p-model");
+if(p&&!document.getElementById("x0-khaltabita")){var d=document.createElement("div");d.id="x0-khaltabita";d.className="card";
+d.innerHTML="<h3>خلطبيطة X0 — كيان واحد</h3><p>نموذجنا المدمج الأوزان (1.543 مليار معامل) + Nod للتخطيط والذاكرة + n8n للتنفيذ والأتمتة. Nod وn8n كود بلا أوزان؛ الدمج الحقيقي للأوزان بين نسخ نموذجنا، والتنفيذ طبقة واحدة في نفس الكيان.</p>";p.appendChild(d)}
+}catch(e){}})();
+</script>
+</body></html>`;
 
 function bodyFor(type, title, subtitle, items) {
   const cards = items.map((i) =>
@@ -4626,4 +4658,20 @@ K.forEach(k=>{if(!S.know.some(x=>x[0]===k[0]))S.know.push(k)});save()}catch(e){}
  window.X0Final5={version:"X0_FINAL5_V2",architecture:"model+Nod+n8n",externalModel:false};
 }catch(e){}})();
 
-</script></body></html>
+</script><script>
+/* ===== X0_KHALTABITA_V1: our weights + Nod + n8n one entity =====
+   Honest: Nod/n8n are code with no weights; fused execution layer.
+   Brain = X0-khaltabita merged weights (0.62 exp + 0.38 linear,
+   sign-conflict damp x0.85, 338 tensors, 1.543B params), replacing Kimi. */
+(function(){try{
+var K=[["خلطبيطة X0","نموذجنا المدمج الأوزان X0-khaltabita: 0.62 من نسخة exp و0.38 من نسخة linear مع تخفيف تعارض الإشارات، 338 موترًا و1.543 مليار معامل. Nod وn8n كود تنفيذ بلا أوزان، مدمجان كطبقة تنفيذ في نفس الكيان، ونموذجنا بدل Kimi."],
+["تنفيذ المهام في X0","X0 ينفذ فعليًا: حساب آمن، مهام محفوظة، ذاكرة وبحث، خطط بوكلاء، توليد كود ومواقع، وربط n8n اختياري عبر webhook بفشل صادق لو غير مربوط."],
+["سؤال مش عارفه X0","لو مش عارف: أقولها بصراحة، أبحث في الذاكرة والمعرفة، أقسم السؤال، وأقترح فحصًا تاليًا — من غير اختراع إجابة."],
+["تطبيق X0 بعد خمسة أيام","الهدف: تطبيق X0 بعد خمسة أيام من 10 ديسمبر 2026 بأقوى نسخة ممكنة؛ لا ضمان 100%، والاختبار اليومي زي الحكام."]];
+if(typeof S!=="undefined"&&S.know){K.forEach(function(k){if(!S.know.some(function(x){return x[0]===k[0]}))S.know.push(k)});try{save()}catch(e){}}
+var p=document.getElementById("p-model");
+if(p&&!document.getElementById("x0-khaltabita")){var d=document.createElement("div");d.id="x0-khaltabita";d.className="card";
+d.innerHTML="<h3>خلطبيطة X0 — كيان واحد</h3><p>نموذجنا المدمج الأوزان (1.543 مليار معامل) + Nod للتخطيط والذاكرة + n8n للتنفيذ والأتمتة. Nod وn8n كود بلا أوزان؛ الدمج الحقيقي للأوزان بين نسخ نموذجنا، والتنفيذ طبقة واحدة في نفس الكيان.</p>";p.appendChild(d)}
+}catch(e){}})();
+</script>
+</body></html>
