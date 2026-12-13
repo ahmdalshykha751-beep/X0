@@ -1,0 +1,19 @@
+{
+  "name": "X0",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [53682, 8090],
+  "portsAttributes": {
+    "53682": {
+      "label": "rclone-auth",
+      "onAutoForward": "openBrowser"
+    },
+    "8090": {
+      "label": "x0-brain",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "command -v rclone >/dev/null 2>&1 || curl -fsSL https://rclone.org/install.sh | sudo bash; pip install --user llama-cpp-python || pip3 install --user llama-cpp-python || true"
+}
