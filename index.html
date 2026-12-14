@@ -6,50 +6,43 @@
 <title>X0 | وكيلك الشخصي الذكي</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23070b18'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%237dd3fc' font-family='Arial' font-weight='bold'%3EX0%3C/text%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 480px at 50% -120px,#1c2a5e 0%,#070b18 62%);color:#eef1ff;display:flex;flex-direction:column}
-header{text-align:center;padding:22px 16px 8px}.credit{color:#fbbf24;font-weight:800;font-size:18px}
-h1{margin:2px 0 0;font-size:64px;line-height:1.05;letter-spacing:5px;font-weight:900}h1 span{color:#7dd3fc;text-shadow:0 0 28px #38bdf877}
-.tag{font-size:17px;font-weight:700;color:#dbeafe}.sub{color:#a5b4fc;font-size:13.5px;line-height:1.9;max-width:640px;margin:4px auto 0}
-.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}.chip{background:#121935cc;border:1px solid #2b3a70;color:#bfdbfe;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
-main{flex:1;width:100%;max-width:820px;margin:0 auto;padding:8px 14px 12px;display:flex;flex-direction:column;min-height:0}
-.suggest{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px 0}.suggest button{background:#1e2a55;color:#eef1ff;border:1px solid #33448a;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
-.suggest button:active{transform:scale(.97)}
-#chat{flex:1;overflow:auto;padding:8px 2px;min-height:180px}.msg{max-width:90%;padding:11px 14px;border-radius:18px;margin:8px 0;line-height:1.9;white-space:pre-wrap;word-break:break-word;font-size:15.5px}
-.me{background:#2563eb;margin-inline-start:auto;border-end-end-radius:6px}.x0{background:#141d3d;border:1px solid #26325f;border-end-start-radius:6px}
-.msg code{direction:ltr;display:block;text-align:left;background:#070b18;border:1px solid #26325f;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;overflow:auto;white-space:pre}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1a;color:#eef1ff;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:#7dd3fc}
+.credit{color:#94a3b8;font-size:12px;font-weight:600}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:0 16px 14px;display:flex;flex-direction:column;min-height:0}
+#chat{flex:1;overflow:auto;padding:10px 2px}.msg{max-width:88%;padding:11px 15px;border-radius:20px;margin:8px 0;line-height:1.85;white-space:pre-wrap;word-break:break-word;font-size:15.5px}
+.me{background:#2563eb;margin-inline-start:auto;border-end-end-radius:6px}.x0{background:#151c30;border-end-start-radius:6px}
+.msg code{direction:ltr;display:block;text-align:left;background:#070b18;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;overflow:auto;white-space:pre}
 .msg a{color:#7dd3fc;font-weight:700}
-.bar{display:flex;gap:8px;padding:10px 0 4px}input{flex:1;background:#121935;color:#fff;border:1px solid #2b3a70;border-radius:14px;padding:13px 14px;font-size:16px;font-family:inherit;min-width:0}
-input:focus{outline:2px solid #38bdf8}
-button.go{background:#2563eb;color:#fff;border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-button.ghost{background:#1e2a55}button.go[aria-pressed="true"]{background:#dc2626}
-.foot{text-align:center;color:#7c8cbd;font-size:12px;line-height:1.9;padding:4px 0 12px}.foot button{background:none;border:0;color:#7c8cbd;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:12px}
-@media(max-width:480px){h1{font-size:52px}.tag{font-size:15px}.msg{font-size:15px}}
+.suggest{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 0 10px}
+.suggest button{background:transparent;color:#cbd5e1;border:1px solid #26325f;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.bar{display:flex;gap:8px;align-items:center;background:#151c30;border:1px solid #26325f;border-radius:999px;padding:6px}
+input{flex:1;background:transparent;color:#fff;border:0;padding:10px 12px;font-size:16px;font-family:inherit;min-width:0;outline:none}
+.bar button{width:46px;height:46px;border-radius:50%;border:0;font-size:20px;cursor:pointer;flex:none;background:#1e2a55;color:#fff}
+.bar button.send{background:#2563eb;font-size:18px}
+.bar button[aria-pressed="true"]{background:#dc2626}
+.foot{text-align:center;padding:8px 0 2px}.foot button{background:none;border:0;color:#64748b;cursor:pointer;font-family:inherit;font-size:11.5px}
 </style></head>
 <body>
-<header>
-<div class="credit">عمل الطالب أحمد سامح الشيخ</div>
-<h1><span>X0</span></h1>
-<div class="tag">وكيلك الشخصي الذكي — كيان واحد، محادثة واحدة</div>
-<div class="sub">اطلب مني أي شيء هنا: فيديو، موقع، تطبيق، كود، خطة، حجز، إيميل، مذاكرة، أو حسابات. أشتغل معاك خطوة بخطوة وبصراحة.</div>
-<div class="chips"><span class="chip">🎬 فيديوهات</span><span class="chip">🌐 مواقع وتطبيقات</span><span class="chip">💻 كود</span><span class="chip">🎯 خطط ومهام</span><span class="chip">📅 حجوزات</span><span class="chip">✉️ إيميلات</span><span class="chip">🎙️ صوت عربي</span><span class="chip">🔒 خصوصيتك أولًا</span></div>
-</header>
+<header><div class="logo"><span>X0</span></div><div class="credit">عمل الطالب أحمد سامح الشيخ</div></header>
 <main>
 <div class="suggest" id="suggest"></div>
 <div id="chat" aria-live="polite"></div>
 <div class="bar">
-<input id="in" placeholder="اطلب أي شيء من X0…" aria-label="رسالتك إلى X0" onkeydown="if(event.key==='Enter')send()">
-<button class="go ghost" id="mic" onclick="voiceIn()" aria-pressed="false" title="اتكلم بصوتك">🎙️</button>
-<button class="go ghost" id="spk" onclick="toggleSpeak()" aria-pressed="false" title="الرد الصوتي">🔇</button>
-<button class="go" onclick="send()">ابعت</button>
+<input id="in" placeholder="اسأل X0 أي حاجة…" aria-label="رسالتك إلى X0" onkeydown="if(event.key==='Enter')send()">
+<button  id="mic" onclick="voiceIn()" aria-pressed="false" title="اتكلم بصوتك">🎙️</button>
+<button  id="spk" onclick="toggleSpeak()" aria-pressed="false" title="الرد الصوتي">🔇</button>
+<button class="send" onclick="send()" title="ابعت" aria-label="ابعت">➤</button>
 </div>
-<div class="foot">بياناتك محفوظة على جهازك أنت فقط، ولا تُرسل لأي مكان. <button onclick="clearAll()">مسح المحادثة والذاكرة</button></div>
+<div class="foot"><button onclick="clearAll()">مسح المحادثة</button></div>
 </main>
 <script>
-/* X0_ONE_ENTITY_V3 */
+/* X0_SIMPLE_V4 */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let S;try{S=JSON.parse(localStorage.getItem("x0-one-v1"))||null}catch(e){S=null}
-if(!S)S={chat:[["x0","أهلًا بيك 👋 أنا X0، وكيلك الشخصي الذكي.\nاطلب مني أي شيء في المحادثة دي: «اعمل لي موقع»، «اكتب كود»، «اعمل خطة»، «احجز لي بكرة ٥:٣٠»، «اكتب إيميل»، أو اسألني أي سؤال."]],mem:[],bookings:[],tasks:[]};
+if(!S)S={chat:[["x0","أهلًا 👋 أقدر أساعدك في إيه؟"]],mem:[],bookings:[],tasks:[]};
 const save=()=>{try{localStorage.setItem("x0-one-v1",JSON.stringify(S))}catch(e){}};
 let speakAlways=false;
 function render(){$("chat").innerHTML=S.chat.map(([w,t])=>`<div class="msg ${w==="me"?"me":"x0"}">${t}</div>`).join("");$("chat").scrollTop=1e9}
@@ -64,8 +57,8 @@ function voiceIn(){const SR=window.SpeechRecognition||window.webkitSpeechRecogni
  r.onend=()=>$("mic").setAttribute("aria-pressed","false");
  r.onerror=()=>{$("mic").setAttribute("aria-pressed","false");say("ما سمعتكش كويس. دوس الميكروفون واتكلم تاني، وتأكد إنك سامح بالميكروفون.")};
  r.start()}
-function clearAll(){S={chat:[["x0","اتمسحت المحادثة والذاكرة من جهازك. نبدأ من جديد؟ اطلب أي شيء."]],mem:[],bookings:[],tasks:[]};save();render()}
-const SUGGEST=["إنت مين؟","اعمل لي موقع لمحل حلويات","اكتب كود بايثون يحسب المتوسط","اعمل خطة أتعلم مونتاج في شهر","سكريبت فيديو عن أداة ذكاء اصطناعي","احجز لي بكرة ٥:٣٠","اكتب إيميل شكر لعميل","كام ١٥٪ من ٤٠٠٠؟"];
+function clearAll(){S={chat:[["x0","أهلًا 👋 أقدر أساعدك في إيه؟"]],mem:[],bookings:[],tasks:[]};save();render()}
+const SUGGEST=["اعمل لي موقع","اكتب كود","اعمل خطة","كام ١٥٪ من ٤٠٠٠؟"];
 $("suggest").innerHTML=SUGGEST.map(s=>`<button onclick="ask(this.textContent)">${s}</button>`).join("");
 function ask(t){$("in").value=t;send()}
 const norm=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/٪/g,"%").toLowerCase().trim();
@@ -106,7 +99,25 @@ function videoReply(q){const idea=q.replace(/.*(فيديو|سكريبت)( عن| 
 function codeReply(q,t){if(/جافا|javascript|js/.test(t))return`كود JavaScript جاهز:\n<code>function average(nums){\n  return nums.reduce((a,b)=>a+b,0)/nums.length;\n}\nconsole.log(average([10,20,30])); // 20</code>\nقولّي وظيفة الكود بالظبط وأنا أكتبه لك كامل ومختبر.`;
  return`كود Python جاهز:\n<code>def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([10, 20, 30]))  # 20.0</code>\nقولّي وظيفة الكود بالظبط (حساب، موقع، ملفات، لعبة…) وأنا أكتبه لك كامل ومختبر.`}
 function siteReply(q){const name=(q.replace(/.*(موقع|تطبيق)( ل| عن)?/,"").trim()||"مشروعي").slice(0,50);
- const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:0;background:#0b1020;color:#fff;text-align:center}header{padding:60px 20px}h1{font-size:44px;color:#7dd3fc}.card{background:#151c38;border-radius:16px;padding:20px;margin:14px auto;max-width:640px;line-height:1.9}button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:12px 24px;font-size:16px;cursor:pointer}</style></head><body><header><h1>${esc(name)}</h1><p>أهلًا بيك في ${esc(name)} — جودة وخدمة تليق بيك.</p><button onclick="alert('شكرًا لتواصلك!')">تواصل معنا</button></header><div class="card">✨ خدماتنا: جودة عالية، أسعار واضحة، وتسليم في الموعد.</div><div class="card">📞 للتواصل: اكتب رقمك هنا</div></body></html>`;
+ const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title><style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1a;color:#eef1ff;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:#7dd3fc}
+.credit{color:#94a3b8;font-size:12px;font-weight:600}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:0 16px 14px;display:flex;flex-direction:column;min-height:0}
+#chat{flex:1;overflow:auto;padding:10px 2px}.msg{max-width:88%;padding:11px 15px;border-radius:20px;margin:8px 0;line-height:1.85;white-space:pre-wrap;word-break:break-word;font-size:15.5px}
+.me{background:#2563eb;margin-inline-start:auto;border-end-end-radius:6px}.x0{background:#151c30;border-end-start-radius:6px}
+.msg code{direction:ltr;display:block;text-align:left;background:#070b18;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;overflow:auto;white-space:pre}
+.msg a{color:#7dd3fc;font-weight:700}
+.suggest{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 0 10px}
+.suggest button{background:transparent;color:#cbd5e1;border:1px solid #26325f;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.bar{display:flex;gap:8px;align-items:center;background:#151c30;border:1px solid #26325f;border-radius:999px;padding:6px}
+input{flex:1;background:transparent;color:#fff;border:0;padding:10px 12px;font-size:16px;font-family:inherit;min-width:0;outline:none}
+.bar button{width:46px;height:46px;border-radius:50%;border:0;font-size:20px;cursor:pointer;flex:none;background:#1e2a55;color:#fff}
+.bar button.send{background:#2563eb;font-size:18px}
+.bar button[aria-pressed="true"]{background:#dc2626}
+.foot{text-align:center;padding:8px 0 2px}.foot button{background:none;border:0;color:#64748b;cursor:pointer;font-family:inherit;font-size:11.5px}
+</style></head><body><header><div class="logo"><span>X0</span></div><div class="credit">عمل الطالب أحمد سامح الشيخ</div></header><div class="card">✨ خدماتنا: جودة عالية، أسعار واضحة، وتسليم في الموعد.</div><div class="card">📞 للتواصل: اكتب رقمك هنا</div></body></html>`;
  const url=URL.createObjectURL(new Blob([html],{type:"text/html"}));
  push("x0",`عملت لك موقع «${esc(name)}» جاهز 🎉\n<a href="${url}" download="website.html">⬇️ نزّل الموقع (ملف HTML)</a>\nافتحه في المتصفح وشوفه، وقولّي التعديلات: الألوان، الأقسام، الأسعار، رقم التواصل — وأنا أظبطه لك.`);
  if(speakAlways)speak("عملت لك الموقع، نزّله من الرابط اللي في المحادثة")}
