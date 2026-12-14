@@ -2,65 +2,65 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b18"><meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="X0 — وكيلك الشخصي الذكي. محادثة واحدة تطلب منها أي شيء.">
-<title>X0 | وكيلك الشخصي الذكي</title>
+<title>X0</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23070b18'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%237dd3fc' font-family='Arial' font-weight='bold'%3EX0%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1a;color:#eef1ff;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:#7dd3fc}
-.credit{color:#94a3b8;font-size:12px;font-weight:600}
 main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:0 16px 14px;display:flex;flex-direction:column;min-height:0}
 #chat{flex:1;overflow:auto;padding:10px 2px}.msg{max-width:88%;padding:11px 15px;border-radius:20px;margin:8px 0;line-height:1.85;white-space:pre-wrap;word-break:break-word;font-size:15.5px}
 .me{background:#2563eb;margin-inline-start:auto;border-end-end-radius:6px}.x0{background:#151c30;border-end-start-radius:6px}
 .msg code{direction:ltr;display:block;text-align:left;background:#070b18;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;overflow:auto;white-space:pre}
 .msg a{color:#7dd3fc;font-weight:700}
-.suggest{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 0 10px}
-.suggest button{background:transparent;color:#cbd5e1;border:1px solid #26325f;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
 .bar{display:flex;gap:8px;align-items:center;background:#151c30;border:1px solid #26325f;border-radius:999px;padding:6px}
 input{flex:1;background:transparent;color:#fff;border:0;padding:10px 12px;font-size:16px;font-family:inherit;min-width:0;outline:none}
 .bar button{width:46px;height:46px;border-radius:50%;border:0;font-size:20px;cursor:pointer;flex:none;background:#1e2a55;color:#fff}
 .bar button.send{background:#2563eb;font-size:18px}
 .bar button[aria-pressed="true"]{background:#dc2626}
-.foot{text-align:center;padding:8px 0 2px}.foot button{background:none;border:0;color:#64748b;cursor:pointer;font-family:inherit;font-size:11.5px}
+#menu{display:none;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 2px}
+#menu.open{display:grid}
+#menu button{background:#151c30;color:#eef1ff;border:1px solid #26325f;border-radius:16px;padding:12px 4px;font-size:22px;cursor:pointer;font-family:inherit}
+#menu small{display:block;font-size:11px;color:#94a3b8;margin-top:4px}
 </style></head>
 <body>
-<header><div class="logo"><span>X0</span></div><div class="credit">عمل الطالب أحمد سامح الشيخ</div></header>
 <main>
-<div class="suggest" id="suggest"></div>
 <div id="chat" aria-live="polite"></div>
-<div class="bar">
-<input id="in" placeholder="اسأل X0 أي حاجة…" aria-label="رسالتك إلى X0" onkeydown="if(event.key==='Enter')send()">
-<button  id="mic" onclick="voiceIn()" aria-pressed="false" title="اتكلم بصوتك">🎙️</button>
-<button  id="spk" onclick="toggleSpeak()" aria-pressed="false" title="الرد الصوتي">🔇</button>
-<button class="send" onclick="send()" title="ابعت" aria-label="ابعت">➤</button>
+<div id="menu">
+<button onclick="ask('اعمل لي فيديو عن ')">🎬<small>فيديو</small></button>
+<button onclick="ask('مهامي اليوم')">🎯<small>مهام يومية</small></button>
+<button onclick="ask('اعمل لي موقع ل')">🌐<small>موقع</small></button>
+<button onclick="ask('اعمل لي تطبيق ل')">📱<small>تطبيق</small></button>
+<button onclick="ask('اكتب كود ')">💻<small>كود</small></button>
+<button onclick="ask('احجز لي ')">📅<small>حجز</small></button>
+<button onclick="ask('اكتب إيميل عن ')">✉️<small>إيميل</small></button>
+<button onclick="voiceIn()">🎙️<small>صوت</small></button>
 </div>
-<div class="foot"><button onclick="clearAll()">مسح المحادثة</button></div>
+<div class="bar">
+<button id="plus" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="+">+</button>
+<input id="in" aria-label="رسالتك" onkeydown="if(event.key==='Enter')send()">
+<button class="send" onclick="send()" aria-label="إرسال">➤</button>
+</div>
 </main>
 <script>
-/* X0_SIMPLE_V4 */
+/* X0_BARE_V5 */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let S;try{S=JSON.parse(localStorage.getItem("x0-one-v1"))||null}catch(e){S=null}
-if(!S)S={chat:[["x0","أهلًا 👋 أقدر أساعدك في إيه؟"]],mem:[],bookings:[],tasks:[]};
+if(!S)S={chat:[],mem:[],bookings:[],tasks:[]};
 const save=()=>{try{localStorage.setItem("x0-one-v1",JSON.stringify(S))}catch(e){}};
 let speakAlways=false;
 function render(){$("chat").innerHTML=S.chat.map(([w,t])=>`<div class="msg ${w==="me"?"me":"x0"}">${t}</div>`).join("");$("chat").scrollTop=1e9}
 function push(w,t){S.chat.push([w,t]);if(S.chat.length>300)S.chat=S.chat.slice(-300);save();render()}
 function say(t){push("x0",esc(t));if(speakAlways)speak(t)}
 function speak(t){try{const u=new SpeechSynthesisUtterance(t.replace(/[*#`]/g,""));u.lang="ar-EG";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function toggleSpeak(){speakAlways=!speakAlways;$("spk").textContent=speakAlways?"🔊":"🔇";$("spk").setAttribute("aria-pressed",speakAlways);if(speakAlways)speak("الرد الصوتي اشتغل")}
+function toggleSpeak(){speakAlways=!speakAlways}
 function voiceIn(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){say("الإدخال الصوتي مش متاح في المتصفح ده. جرّب كروم، واسمح باستخدام الميكروفون.");return}
- const r=new SR();r.lang="ar-EG";r.interimResults=false;$("mic").setAttribute("aria-pressed","true");
+ const r=new SR();r.lang="ar-EG";r.interimResults=false;speakAlways=true;
  r.onresult=e=>{$("in").value=e.results[0][0].transcript;send()};
- r.onend=()=>$("mic").setAttribute("aria-pressed","false");
- r.onerror=()=>{$("mic").setAttribute("aria-pressed","false");say("ما سمعتكش كويس. دوس الميكروفون واتكلم تاني، وتأكد إنك سامح بالميكروفون.")};
+ r.onend=()=>{};
+ r.onerror=()=>{say("ما سمعتكش كويس. دوس الميكروفون واتكلم تاني، وتأكد إنك سامح بالميكروفون.")};
  r.start()}
-function clearAll(){S={chat:[["x0","أهلًا 👋 أقدر أساعدك في إيه؟"]],mem:[],bookings:[],tasks:[]};save();render()}
-const SUGGEST=["اعمل لي موقع","اكتب كود","اعمل خطة","كام ١٥٪ من ٤٠٠٠؟"];
-$("suggest").innerHTML=SUGGEST.map(s=>`<button onclick="ask(this.textContent)">${s}</button>`).join("");
-function ask(t){$("in").value=t;send()}
+function ask(t){$("menu").classList.remove("open");$("in").value=t;if(/ $/.test(t)){$("in").focus()}else send()}
 const norm=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/٪/g,"%").toLowerCase().trim();
 const nums=t=>(t.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
 const fmt=n=>{const r=Math.round(n*10000)/10000;return String(r)};
@@ -101,23 +101,21 @@ function codeReply(q,t){if(/جافا|javascript|js/.test(t))return`كود JavaSc
 function siteReply(q){const name=(q.replace(/.*(موقع|تطبيق)( ل| عن)?/,"").trim()||"مشروعي").slice(0,50);
  const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title><style>
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1a;color:#eef1ff;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:#7dd3fc}
-.credit{color:#94a3b8;font-size:12px;font-weight:600}
 main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:0 16px 14px;display:flex;flex-direction:column;min-height:0}
 #chat{flex:1;overflow:auto;padding:10px 2px}.msg{max-width:88%;padding:11px 15px;border-radius:20px;margin:8px 0;line-height:1.85;white-space:pre-wrap;word-break:break-word;font-size:15.5px}
 .me{background:#2563eb;margin-inline-start:auto;border-end-end-radius:6px}.x0{background:#151c30;border-end-start-radius:6px}
 .msg code{direction:ltr;display:block;text-align:left;background:#070b18;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;overflow:auto;white-space:pre}
 .msg a{color:#7dd3fc;font-weight:700}
-.suggest{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 0 10px}
-.suggest button{background:transparent;color:#cbd5e1;border:1px solid #26325f;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
 .bar{display:flex;gap:8px;align-items:center;background:#151c30;border:1px solid #26325f;border-radius:999px;padding:6px}
 input{flex:1;background:transparent;color:#fff;border:0;padding:10px 12px;font-size:16px;font-family:inherit;min-width:0;outline:none}
 .bar button{width:46px;height:46px;border-radius:50%;border:0;font-size:20px;cursor:pointer;flex:none;background:#1e2a55;color:#fff}
 .bar button.send{background:#2563eb;font-size:18px}
 .bar button[aria-pressed="true"]{background:#dc2626}
-.foot{text-align:center;padding:8px 0 2px}.foot button{background:none;border:0;color:#64748b;cursor:pointer;font-family:inherit;font-size:11.5px}
-</style></head><body><header><div class="logo"><span>X0</span></div><div class="credit">عمل الطالب أحمد سامح الشيخ</div></header><div class="card">✨ خدماتنا: جودة عالية، أسعار واضحة، وتسليم في الموعد.</div><div class="card">📞 للتواصل: اكتب رقمك هنا</div></body></html>`;
+#menu{display:none;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 2px}
+#menu.open{display:grid}
+#menu button{background:#151c30;color:#eef1ff;border:1px solid #26325f;border-radius:16px;padding:12px 4px;font-size:22px;cursor:pointer;font-family:inherit}
+#menu small{display:block;font-size:11px;color:#94a3b8;margin-top:4px}
+</style></head><body><div class="card">✨ خدماتنا: جودة عالية، أسعار واضحة، وتسليم في الموعد.</div><div class="card">📞 للتواصل: اكتب رقمك هنا</div></body></html>`;
  const url=URL.createObjectURL(new Blob([html],{type:"text/html"}));
  push("x0",`عملت لك موقع «${esc(name)}» جاهز 🎉\n<a href="${url}" download="website.html">⬇️ نزّل الموقع (ملف HTML)</a>\nافتحه في المتصفح وشوفه، وقولّي التعديلات: الألوان، الأقسام، الأسعار، رقم التواصل — وأنا أظبطه لك.`);
  if(speakAlways)speak("عملت لك الموقع، نزّله من الرابط اللي في المحادثة")}
@@ -133,10 +131,9 @@ function bookingReply(q,t){const tm=t.match(/(\d{1,2})(?::(\d{2}))?\s*(صباح�
 function emailReply(q){const topic=q.replace(/.*(ايميل|إيميل|رساله|رسالة)( ل| عن)?/,"").trim()||"الموضوع";
  return`مسودة إيميل جاهزة عن «${topic.slice(0,60)}»:\n\nالسلام عليكم،\nأتمنى أن تكون بخير. أكتب إليك بخصوص ${topic.slice(0,60)}، ويسعدني أن نتفق على الخطوة التالية في أقرب وقت يناسبك.\nشكرًا لوقتك، وفي انتظار ردك.\nمع خالص التحية\n\nراجعها قبل الإرسال، وقولّي لو عايزها رسمية أكتر أو أقصر.`}
 function reply(q){const t=norm(q);
- if(/^(سلام|اهلا|هلا|مرحبا|صباح|مساء)/.test(t))return"أهلًا بيك 👋 أنا X0. اطلب أي شيء: فيديو، موقع، تطبيق، كود، خطة، حجز، إيميل، أو سؤال.";
- if(/انت مين|من انت|عرف نفسك|اسمك/.test(t))return"أنا X0، وكيلك الشخصي الذكي — كيان واحد لا ينفصل، من عمل الطالب أحمد سامح الشيخ.\nأقدر أساعدك في: الفيديوهات، المواقع والتطبيقات، الكود، الخطط والمهام، الحجوزات، الإيميلات، المذاكرة، والحسابات — كل ده من المحادثة دي.";
- if(/تقدر تعمل ايه|قدراتك|بتعمل ايه|مميزاتك/.test(t))return"قدراتي:\n🎬 سكريبتات فيديو بخطّاف ومشاهد\n🌐 بناء موقع/تطبيق وتنزيله ملف جاهز\n💻 كتابة كود وتصحيحه\n🎯 خطط ومهام يومية\n📅 حجوزات مع منع التعارض\n✉️ مسودات إيميلات ورسائل\n🧠 ذاكرة: قول «افتكر إن…»\n📚 مذاكرة وشرح خطوة بخطوة\n🔢 حسابات ونسب ومتوسطات\n🎙️ كلام صوتي رايح جاي\nجرّب أي واحدة دلوقتي.";
- if(/افتكر ان|احفظ ان|تذكر ان/.test(t)){const m=q.replace(/.*(افتكر إن|افتكر ان|احفظ إن|احفظ ان|تذكر إن|تذكر ان)/,"").trim();if(m){S.mem.push(m);save();return`حفظتها في ذاكرتي ✔\n🧠 ${m}`}}
+ if(/^(سلام|اهلا|هلا|مرحبا|صباح|مساء)/.test(t))return"أهلًا 👋";
+ if(/انت مين|من انت|عرف نفسك|اسمك/.test(t))return"أنا X0.";
+  if(/افتكر ان|احفظ ان|تذكر ان/.test(t)){const m=q.replace(/.*(افتكر إن|افتكر ان|احفظ إن|احفظ ان|تذكر إن|تذكر ان)/,"").trim();if(m){S.mem.push(m);save();return`حفظتها في ذاكرتي ✔\n🧠 ${m}`}}
  if(/فاكر ايه|ذاكرتك|ايه اللي فاكره/.test(t))return S.mem.length?"اللي فاكره عنك:\n"+S.mem.map(m=>"🧠 "+m).join("\n"):"لسه ذاكرتي فاضية. قولّي «افتكر إن…» وأنا أحفظها على جهازك.";
  if(/حجوزاتي|مواعيدي/.test(t))return S.bookings.length?"حجوزاتك:\n"+S.bookings.map(b=>"📅 "+b).join("\n"):"مفيش حجوزات مسجلة. قول «احجز لي بكرة ٥:٣٠».";
  if(/مهامي|مهام اليوم|يومي/.test(t))return S.tasks.length?"مهامك وخططك:\n"+S.tasks.map(x=>"🎯 "+x).join("\n")+"\nابدأ بأهم واحدة، وخلّصها قبل ما تبدأ غيرها.":"مفيش مهام مسجلة. قول «اعمل خطة…» وأنا أرتّبها لك.";
