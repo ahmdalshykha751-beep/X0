@@ -273,7 +273,7 @@ textarea::placeholder{color:var(--faint)}
     <span>المحادثات</span>
     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
   </button>
-</header>
+<button id="authBtn" class="pill" type="button">تسجيل الدخول</button></header>
 
 <main id="main">
   <div class="wrap" id="wrap"></div>
@@ -359,134 +359,6 @@ textarea::placeholder{color:var(--faint)}
   </div>
 </section>
 
-<script>
-/*__ENGINE_START__*/
-"use strict";
-/* محرك ردود محلي صادق: ذاكرة جلسة + حساب آمن + قوالب معلنة + حدود صريحة */
-function normalizeAr(s){
-  return String(s||"")
-    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
-    .replace(/[ً-ٰٟ]/g,"")
-    .replace(/إ|أ|آ/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
-    .trim();
-}
-function fmtNum(n){
-  if(!isFinite(n)) return String(n);
-  var r=Math.round(n*1e10)/1e10;
-  return Number.isInteger(r)?String(r):String(r);
-}
-/* محلل حسابي آمن: أرقام و + - * / وأقواس فقط، بلا eval */
-function safeCalc(expr){
-  var s=String(expr).replace(/×/g,"*").replace(/÷/g,"/").replace(/−|–/g,"-").replace(/,/g,".");
-  if(!/^[0-9+\-*/().\s]+$/.test(s)) return null;
-  var i=0;
-  function peek(){while(s[i]===" ")i++;return s[i];}
-  function parseExpr(){
-    var v=parseTerm(); if(v===null)return null;
-    for(;;){var c=peek(); if(c==="+"||c==="-"){i++;var t=parseTerm(); if(t===null)return null; v=(c==="+")?v+t:v-t;} else return v;}
-  }
-  function parseTerm(){
-    var v=parseFactor(); if(v===null)return null;
-    for(;;){var c=peek(); if(c==="*"||c==="/"){i++;var t=parseFactor(); if(t===null)return null; if(c==="/"&&t===0)return null; v=(c==="*")?v*t:v/t;} else return v;}
-  }
-  function parseFactor(){
-    var c=peek();
-    if(c==="-"){i++;var v=parseFactor();return v===null?null:-v;}
-    if(c==="+"){i++;return parseFactor();}
-    if(c==="("){i++;var e=parseExpr(); if(e===null||peek()!==")")return null; i++; return e;}
-    var m=/^\d+(\.\d+)?/.exec(s.slice(i));
-    if(!m)return null;
-    i+=m[0].length; return parseFloat(m[0]);
-  }
-  var out=parseExpr();
-  if(out===null||peek()!==undefined) return null;
-  return out;
-}
-function extractCalc(raw,norm){
-  var s=norm.replace(/×/g,"*").replace(/÷/g,"/").replace(/−|–/g,"-")
-    .replace(/احسب|حساب|كام يساوي|يساوي كام|الناتج/g," ")
-    .replace(/(^|\s)في(\s|$)/g,"$1*$2").replace(/ضرب/g,"*").replace(/علي/g,"/")
-    .replace(/زائد/g,"+").replace(/ناقص/g,"-").replace(/قسمة/g,"/")
-    .replace(/×/g,"*").replace(/÷/g,"/");
-  /* مسألة لفظية: أ علب/مجموعات، كل واحدة ب، وشلت ج */
-  var wm=/(\d+(?:\.\d+)?)[^\d]{0,30}كل[^\d]{0,20}(\d+(?:\.\d+)?)[^\d]{0,30}(?:شلت|نقصت|اخدت|طرحت)[^\d]{0,10}(\d+(?:\.\d+)?)/.exec(s);
-  if(wm){
-    var a=+wm[1],b=+wm[2],c=+wm[3];
-    return {expr:a+" × "+b+" − "+c,value:a*b-c};
-  }
-  var m=/[(0-9][0-9+\-*/().\s]*[0-9)]/.exec(s);
-  if(!m) return null;
-  var expr=m[0].trim();
-  if(!/[+\-*/]/.test(expr)) return null;
-  var v=safeCalc(expr);
-  if(v===null) return null;
-  return {expr:expr.replace(/\*/g,"×").replace(/\//g,"÷").replace(/-/g,"−"),value:v};
-}
-function createEngine(){
-  var state={remembered:null};
-  function reply(raw){
-    var text=String(raw||"").trim();
-    var n=normalizeAr(text);
-    if(!text) return "اكتب رسالة الأول وبعدين ابعتها.";
-    /* طلب ملف/تنفيذ: حد صريح بلا ادعاء */
-    if(/pdf|ملف|رابط تحميل|حمل|نزل|ابعت لي ملف|اعمل لي ملف/.test(n)){
-      return "مش بقدر أنشئ أو أبعت ملفات من الواجهة دي، فمش هادّعي إني عملت ملف. أقدر أكتب لك أي ملخص هنا نصيًا لو تحب.";
-    }
-    /* استرجاع الكلمة قبل الحفظ حتى لا يلتقط سؤال الاسترجاع كحفظ */
-    if(/(ايه|ما هي|فاكر|افتكرت).*(الكلمه|كلمه السر)|الكلمه اللي (طلبت|اتفقنا)/.test(n)){
-      return state.remembered
-        ? "الكلمة اللي طلبت أفتكرها في المحادثة دي هي: «"+state.remembered+"»."
-        : "لسه ما طلبتش مني أفتكر كلمة في المحادثة دي. قول لي: افتكر كلمة: …";
-    }
-    var rem=/(?:افتكر|احفظ|خليك فاكر)\s+(?:كلم[ةه])?\s*[:：]?\s*[«"']?([^\s«»"']+)/.exec(text)
-      || /كلم[ةه] السر[^«"']*[«"']([^»"']+)[»"']/.exec(text)
-      || /كلم[ةه] السر.*(?:هي|هى)\s*[«"']?([^\s«»"']+)/.exec(text);
-    if(rem && rem[1] && !/^(ايه|ما|اللي)$/.test(normalizeAr(rem[1]))){
-      state.remembered=rem[1].replace(/[.!؟،]+$/,"");
-      return "حفظتها في المحادثة دي: «"+state.remembered+"». اسألني عنها أي وقت هنا.";
-    }
-    /* ملخص المحادثة نصيًا: يعمل محليًا بصدق */
-    if(/لخص|ملخص/.test(n)){
-      return "أقدر ألخص هنا نصيًا بس، من غير ملف. ابعت لي النص أو قول لي ألخص كلامنا، وأنا أكتبهولك في المحادثة.";
-    }
-    /* حساب */
-    var calc=extractCalc(text,n);
-    if(calc && (/احسب|كام|يساوي|علب|شلت/.test(n)||/^[0-9+\-*/().×÷\s]+$/.test(text))){
-      return calc.expr+" = "+fmtNum(calc.value)+".";
-    }
-    /* كتابة بالمصري: قالب محلي معلن */
-    if(/اكتب|اعلان|رساله|بوست/.test(n)){
-      var topic="اللي طلبته";
-      var tm=/عن\s+(.+?)(?:،|في\s+\d|بس|$)/.exec(text);
-      if(tm) topic=tm[1].trim();
-      return "دي صياغة بسيطة من قالب محلي عندي، عدّلها على ذوقك:\nيا أهل الحتة، "+topic+" مستنيكم من بدري!\nجودة على أصولها وسعر على قد الإيد.\nتعالوا جرّبوا بنفسكم، وهترجعوا تاني أكيد.";
-    }
-    /* هوية */
-    if(/انت مين|عرفني بنفسك|انت ايه|مين انت/.test(n)){
-      return "أنا واجهة محادثة بسيطة بتشتغل محليًا في الصفحة دي. أقدر أحسب حسابًا بسيطًا، وأفتكر كلمة تطلبها في نفس المحادثة، وأكتب صياغات قصيرة من قوالب جاهزة. غير كده هقول لك بصراحة إني مش قادر.";
-    }
-    if(/^(سلام|اهلا|مرحبا|هاي|صباح الخير|مساء الخير)/.test(n)){
-      return "أهلًا بيك. اكتب حسابًا بسيطًا، أو قول لي «افتكر كلمة: …» وأنا أفتكرها في المحادثة دي.";
-    }
-    if(/شكرا|تسلم|ممتاز|تمام/.test(n)) return "العفو، تحت أمرك في اللي أقدر عليه هنا.";
-    if(/مع السلامه|باي|سلام عليكم ورحمه/.test(n)) return "مع السلامة.";
-    if(/الساعه كام|الوقت/.test(n)){
-      var d=new Date();
-      return "الساعة دلوقتي على جهازك: "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})+".";
-    }
-    return "مش عارف إجابة مؤكدة عن ده، ومش هخترع إجابة. اللي أقدر أعمله هنا فعلًا: حساب بسيط، أو أفتكر كلمة في المحادثة دي، أو صياغة قصيرة من قالب جاهز.";
-  }
-  return {
-    reply:reply,
-    getRemembered:function(){return state.remembered;},
-    setRemembered:function(w){state.remembered=w||null;}
-  };
-}
-if(typeof module!=="undefined"&&module.exports){
-  module.exports={createEngine:createEngine,safeCalc:safeCalc,normalizeAr:normalizeAr};
-}
-/*__ENGINE_END__*/
-</script>
 
 <script>
 (function(){
@@ -500,7 +372,7 @@ try{
   var saved=JSON.parse(localStorage.getItem(storeKey)||"null");
   if(saved&&Array.isArray(saved.chats)) data=saved;
 }catch(e){}
-var engine=createEngine();
+
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function activeChat(){
@@ -568,7 +440,6 @@ function addTurn(role,text,isError){
 function renderChat(){
   wrap.innerHTML="";
   var chat=activeChat();
-  engine.setRemembered(chat?chat.remembered:null);
   if(!chat||!chat.messages.length){renderEmpty();return;}
   chat.messages.forEach(function(m){addTurn(m.role,m.text);});
   scrollDown();
@@ -632,18 +503,16 @@ function send(preset){
   turn.innerHTML='<div class="avatar">'+MARK+'</div>'+
     '<div class="typing" aria-label="بيكتب…"><i></i><i></i><i></i></div>';
   wrap.appendChild(turn);scrollDown();
-  setTimeout(function(){
+  window.X0Remote.send(text).then(function(ans){
     turn.remove();
-    try{
-      var ans=engine.reply(text);
-      chat.remembered=engine.getRemembered();
-      chat.messages.push({role:"bot",text:ans});
-      addTurn("bot",ans);
-    }catch(err){
-      addTurn("bot","حصل خطأ عندي وأنا بجهّز الرد. جرّب تاني.",true);
-    }
+    chat.messages.push({role:"bot",text:ans});
+    addTurn("bot",ans);
+  }).catch(function(err){
+    turn.remove();
+    addTurn("bot",err&&err.message?err.message:"حصل خطأ في الاتصال. جرّب تاني.",true);
+  }).finally(function(){
     save();sending=false;sendBtn.disabled=false;input.focus();
-  },450);
+  });
 }
 function autoGrow(){
   input.style.height="auto";
@@ -685,7 +554,6 @@ $("clearBtn").addEventListener("click",function(){
   closePlus();
   var chat=activeChat();
   if(chat){chat.messages=[];chat.remembered=null;chat.title="محادثة جديدة";}
-  engine.setRemembered(null);save();renderChat();renderList();
   toast("اتمسحت المحادثة الحالية.");
 });
 
@@ -777,6 +645,37 @@ fitHeight();
 
 renderChat();renderList();autoGrow();
 })();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBEI03y5_UqOnC1CCjHFdqYN3T1uv6zXCE",authDomain:"x0-queue.firebaseapp.com",projectId:"x0-queue",storageBucket:"x0-queue.firebasestorage.app",messagingSenderId:"700254309610",appId:"1:700254309610:web:b46c7d2d7009e5f9759b93"});
+const auth=getAuth(app), db=getFirestore(app), provider=new GoogleAuthProvider();
+const authBtn=document.getElementById("authBtn");
+onAuthStateChanged(auth,u=>{authBtn.textContent=u?"متصل":"تسجيل الدخول";});
+authBtn.addEventListener("click",async()=>{if(!auth.currentUser){try{await signInWithPopup(auth,provider);}catch(e){alert("تعذر تسجيل الدخول.");}}});
+window.X0Remote={async send(text){
+  if(!auth.currentUser){await signInWithPopup(auth,provider);}
+  const user=auth.currentUser;
+  let st;
+  try{st=await getDoc(doc(db,"status","worker"));}catch(e){throw new Error("الحساب ده مش مسموح له يستخدم الخدمة.");}
+  const s=st.exists()?st.data():null;
+  if(!s||s.accepting===false) throw new Error("الخدمة متوقفة مؤقتًا.");
+  if(!s.heartbeat_at||(Date.now()/1000-s.heartbeat_at)>90) throw new Error("الخدمة غير متصلة دلوقتي. جرّب بعد شوية.");
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  const ref=doc(db,"jobs",id);
+  try{await setDoc(ref,{owner:user.uid,status:"queued",payload:text,idempotency_key:id,created_at:serverTimestamp()});}
+  catch(e){throw new Error("الحساب ده مش مسموح له يستخدم الخدمة.");}
+  return await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{unsub();reject(new Error("انتهت مهلة الانتظار من غير رد."));},200000);
+    const unsub=onSnapshot(ref,async snap=>{
+      const d=snap.data(); if(!d) return;
+      if(d.status==="done"){clearTimeout(timer);unsub();try{await setDoc(doc(db,"acks",id),{owner:user.uid,acked_at:serverTimestamp()});}catch(e){} resolve(d.result||"");}
+      else if(d.status==="failed"||d.status==="expired"){clearTimeout(timer);unsub();reject(new Error("المهمة ما كملتش: "+(d.error||d.status)));}
+    },err=>{clearTimeout(timer);reject(new Error("انقطع الاتصال أثناء الانتظار."));});
+  });
+}};
 </script>
 </body>
 </html>
